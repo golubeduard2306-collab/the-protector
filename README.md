@@ -96,7 +96,7 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
     * Niveau affiché en haut à droite (ex: 1-1).
     * Vaisseau sur la partie inférieure de l'écran.
     * Décors en arrière-plan.
-* **Écran de mort**
+* **Écran de mort : mode histoire**
     * Niveau affiché en haut à droite.
     * Affichage "You Lose".
     * Affichage du score fait / score nécessaire pour passer le niveau.
@@ -104,6 +104,17 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
     * Affichage nom du monde et niveau.
     * Arrière-plan flouté.
     * Trois boutons (Level Choice, Try Again, Upgrade).
+* **Écran de mort : mode infini et duo**
+    * afficher "you lose"
+    * afficher le score effectuer
+    * un champ pour pouvoir rentrer le nom du joueur
+    * bouton pour aller au menu
+    * bouton pour quitter
+    * bouton pour recommencer
+* **Pause**
+    * un bouton pour sauvegarder
+    * un bouton pour sauvegarder et quitter
+    * un bouton pour retourner au jeu
 
 * **Menu principal**
 ![menu principal](images/menu.png "Menu principal")
@@ -117,6 +128,12 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
 ![choix du monde](images/choix_monde.png "Choix du monde")
 * **Choix du niveau**
 ![choix du niveau](images/choix_niveaux.png "Choix du niveau")
+* **écran de pause**
+![choix du mode](images/pause.png "Choix du mode")
+* **Choix de mort mode histoire**
+![choix du mode](images/ecran_defaite.png "Choix du mode")
+* **Choix de mort mode infini/duo**
+![choix du mode](images/ecran_mort_infini.png "Choix du mode")
 
 ***
 
@@ -132,7 +149,7 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
 
 ## 6. Système de Progression et Difficulté
 
-* **Progression Inter-Niveaux :** Atteinte d'un score seuil.
+* **Progression Inter-Niveaux :** Atteinte d'un score seuil/détruire toutes les météorites.
 * **Difficulté Croissante :**
     * Augmentation progressive des points de vie des astéroïdes au fil des niveaux.
     * Augmentation du nombre d'astéroïdes apparaissant simultanément ou en vagues successives.
@@ -148,8 +165,8 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
 * **Vulnérabilité :** Détruit en un coup (sauf amélioration bouclier).
 
 ### 7.2 Astéroïdes
-* **Apparition :** Entrent dans l'aire de jeu depuis les bords de l'écran.
-* **Comportement :** Se déplacent avec la gravité en rebondissant sur le sol ; ils peuvent entrer en collision avec d'autres astéroïdes. Leur hauteur dépend de leurs points de vie. Ils ne peuvent pas sortir de l'écran.
+* **Apparition :** Entrent dans l'aire de jeu depuis les bords de l'écran dans un ordre aléatoire.
+* **Comportement :** Se déplacent avec la gravité en rebondissant sur le sol, ils peuvent entrer en collision avec d'autres astéroïdes. Leur hauteur dépend de leurs points de vie (a une hauteur maximum de 90% de l'écran et a une hauteur minimum de 30% de l'écran). Ils ne peuvent pas sortir de l'écran. Quand un astéroïde de taille > 1 se brise il se sépare en deux aurtes astéroïdes qui se disperce l'un a droite, l'autre a gauche.
 * **Types et Fragmentation :**
     * **Taille 3 (Grande) :** En se brisant, génère 2 astéroïdes de Taille 2.
     * **Taille 2 (Moyenne) :** En se brisant, génère 2 astéroïdes de Taille 1.
@@ -302,7 +319,7 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
 
 ## 11. Système de Sauvegarde
 
-* **Système de Sauvegarde :** La progression (score, améliorations) est sauvegardée. Le joueur peut créer une nouvelle sauvegarde ou en commencer une nouvelle. Il peut aussi sauvegarder des sauvegardes déjà existantes.
+* **Système de Sauvegarde :** La progression (score, améliorations) est sauvegardée. Le joueur peut créer une nouvelle sauvegarde ou en commencer une nouvelle. Il peut aussi charger des sauvegardes déjà existantes. le joueur peut sauvegarder a tous moment depuis le menu pause accéssible partout.
 
 ***
 
@@ -336,9 +353,9 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
 ## 14. Versions attendues
 
 * **v1**
-    * Avoir le monde 1 fonctionnel, avec les menus, avec le système d'amélioration de l'arme 1, sauvegarde v1.
+    * Avoir le monde 1 fonctionnel, avec les menus, avec le système d'amélioration de l'arme 1, sauvegarde v1 (comprends uniquement la sauvegarde de la progression de la partie.
 * **v2**
-    * Système d'amélioration complet, sauvegarde v2, mondes 2 et 3, mise en place du mode infini et multijoueur.
+    * Système d'amélioration complet, sauvegarde v2 (comprend en plus les améliorations et les scores des modes duo et infini), mondes 2 et 3, mise en place du mode infini et multijoueur.
 
 ***
 
