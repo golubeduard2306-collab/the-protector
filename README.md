@@ -106,17 +106,17 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
     * Trois boutons (Level Choice, Try Again, Upgrade).
 
 * **Menu principal**
-![menu principal](/SuperSAE/menu.png "Menu principal")
+![menu principal](./menu.png "Menu principal")
 * **Choix du mode**
-![choix du mode](/SuperSAE/choix_mode.png "Choix du mode")
+![choix du mode](./choix_mode.png "Choix du mode")
 * **Choix de la sauvegarde (vide)**
-![choix de la sauvegarde vide](/SuperSAE/choix_sauvegarde_vide.png "Choix de la sauvegarde vide")
+![choix de la sauvegarde vide](./choix_sauvegarde_vide.png "Choix de la sauvegarde vide")
 * **Choix de la sauvegarde (remplie)**
-![choix de la sauvegarde remplie](/SuperSAE/choix_sauvegarde_plein.png "Choix de la sauvegarde remplie")
+![choix de la sauvegarde remplie](./choix_sauvegarde_plein.png "Choix de la sauvegarde remplie")
 * **Choix du monde**
-![choix du monde](/SuperSAE/choix_monde.png "Choix du monde")
+![choix du monde](.E/choix_monde.png "Choix du monde")
 * **Choix du niveau**
-![choix du niveau](/SuperSAE/choix_niveaux.png "Choix du niveau")
+![choix du niveau](./choix_niveaux.png "Choix du niveau")
 
 ***
 
@@ -158,7 +158,7 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
 * **Dangerosité :** Tout contact avec un astéroïde, quelle que soit sa taille, est létal pour le joueur.
 
 * **Vue du jeu**
-![vue du jeu](/SuperSAE/jeu.png "Vue du jeu")
+![vue du jeu](./jeu.png "Vue du jeu")
 
 ### 7.3 Boss
 * **Généralités :**
@@ -185,7 +185,7 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
         2.  *Phases Multiples :* À définir.
 
 * **Vue du dernier boss**
-![vue du dernier boss](/SuperSAE/boss.png "Vue du dernier boss")
+![vue du dernier boss](./boss.png "Vue du dernier boss")
 
 ***
 
@@ -267,9 +267,9 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
             * Ajout d'un troisième canon (90 de chaque couleur)
 
 * **Arbre vaisseau**
-![arbre vaisseau](/SuperSAE/arbre_vaisseau.png "Arbre du vaisseau")
+![arbre vaisseau](./arbre_vaisseau.png "Arbre du vaisseau")
 * **Arbre fusil à pompe**
-![arbre fusil à pompe](/SuperSAE/arbre_pompe.png "Arbre du fusil à pompe")
+![arbre fusil à pompe](./arbre_pompe.png "Arbre du fusil à pompe")
 
 ***
 
