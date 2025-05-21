@@ -114,7 +114,7 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
 * **Choix de la sauvegarde (remplie)**
 ![choix de la sauvegarde remplie](./choix_sauvegarde_plein.png "Choix de la sauvegarde remplie")
 * **Choix du monde**
-![choix du monde](.E/choix_monde.png "Choix du monde")
+![choix du monde](./choix_monde.png "Choix du monde")
 * **Choix du niveau**
 ![choix du niveau](./choix_niveaux.png "Choix du niveau")
 
