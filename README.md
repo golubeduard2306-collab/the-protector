@@ -228,6 +228,8 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
             * Augmentation de la vitesse de déplacement du vaisseau III (115 jaune)
             * Augmentation de la vitesse de déplacement du vaisseau IV (145 jaune)
     * **Mitraillette**
+        * **Description**
+            * Arme de base du jeu, qui tire des missiles automatiquement en continue.
         * **Branche bleue**
             * Augmentation de la cadence de tir I (15 bleu)
             * Augmentation de la cadence de tir II (40 bleu)
@@ -243,6 +245,8 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
             * Ajout d'un troisième canon (90 de chaque couleur)
             * Ajout d'un quatrième canon (150 de chaque couleur)
     * **Sniper (1 or)**
+        * **Description**
+            * Arme avec une faible cadence de tir, les degats de base sont assez élevé, plus la cible est loin du vaisseau plus les dégats sont grands
         * **Branche bleue**
             * Augmentation de la cadence de tir I (15 bleu)
             * Augmentation de la cadence de tir II (40 bleu)
@@ -257,6 +261,8 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
             * Ajout d'un second canon (40 de chaque couleur)
             * Ajout d'un troisième canon (90 de chaque couleur)
     * **Laser orbital (1 or)**
+        * **Description**
+            * arme qui tire un laser qui tire en continue, l'arme peut surchauffer si elle tire trop longtemps sans interuption.
         * **Branche bleue**
             * Diminution de la surchauffe I (15 bleu)
             * Diminution de la surchauffe II (40 bleu)
@@ -270,6 +276,8 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
             * Ajout d'un second canon (40 de chaque couleur)
             * Ajout d'un troisième canon (90 de chaque couleur)
     * **Fusil à pompe (1 or)**
+        * **Description**
+            * arme qui tire plusieurs balles en meme temps dans des directions diff"rentes, chaque balle ne fais pas énormément de dégats (mais si toutes les balles touches leur cibles alors les dégats seront énorme)
         * **Branche bleue**
             * Augmentation de la cadence de tir I (80 rouge)
             * Augmentation de la cadence de tir II (130 rouge)
