@@ -32,7 +32,7 @@
 ## 1. Introduction et Concept Général
 
 * **Titre :** The Protector
-* **Concept :** Jeu de tir spatial (shoot'em up) en 2D au style visuel épuré rappelant les jeux Flash. Le joueur pilote un vaisseau spatial vulnérable (détruit en un coup) et doit survivre à des vagues d'astéroïdes de plus en plus dangereuses et affronter des boss imposants. Le jeu adopte une structure de type roguelite : chaque partie est une nouvelle tentative, avec des améliorations acquises via un système de "pierres" (monnaie) qui ne persistent que pour la durée de la session en cours. L'objectif principal est d'atteindre le score le plus élevé et de progresser le plus loin possible.
+* **Concept :** Jeu de tir spatial (shoot'em up) en 2D au style visuel épuré rappelant les jeux Flash. Le joueur pilote un vaisseau spatial vulnérable (détruit en un coup) et doit survivre à des vagues d'astéroïdes de plus en plus dangereuses et affronter des boss imposants. Le jeu adopte une structure de type roguelite : chaque partie est une nouvelle tentative, avec des améliorations acquises via un système de "pierres" (monnaie). L'objectif principal est d'atteindre le score le plus élevé et de progresser le plus loin possible.
 
 ***
 
@@ -166,7 +166,7 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
 
 ### 7.2 Astéroïdes
 * **Apparition :** Entrent dans l'aire de jeu depuis les bords de l'écran dans un ordre aléatoire.
-* **Comportement :** Se déplacent avec la gravité en rebondissant sur le sol, ils peuvent entrer en collision avec d'autres astéroïdes. Leur hauteur dépend de leurs points de vie (a une hauteur maximum de 90% de l'écran et a une hauteur minimum de 30% de l'écran). Ils ne peuvent pas sortir de l'écran. Quand un astéroïde de taille > 1 se brise il se sépare en deux aurtes astéroïdes qui se disperce l'un a droite, l'autre a gauche.
+* **Comportement :** Se déplacent avec la gravité en rebondissant sur le sol, ils peuvent entrer en collision avec d'autres astéroïdes. Leur hauteur dépend de leurs points de vie (a une hauteur maximum de 90% de l'écran et a une hauteur minimum de 30% de l'écran). On applique la gravité sur tous les astéroïdes. Ils ne peuvent pas sortir de l'écran. Quand un astéroïde de taille > 1 se brise il se sépare en deux aurtes astéroïdes qui se disperce l'un a droite, l'autre a gauche.
 * **Types et Fragmentation :**
     * **Taille 3 (Grande) :** En se brisant, génère 2 astéroïdes de Taille 2.
     * **Taille 2 (Moyenne) :** En se brisant, génère 2 astéroïdes de Taille 1.
@@ -181,7 +181,7 @@ Nous sommes une équipe de quatre développeurs unis par une passion commune pou
 * **Généralités :**
     * La barre de vie des boss n'est jamais affichée au joueur. La progression des phases ou la défaite est indiquée par des changements visuels et sonores.
     * La défaite d'un boss permet de passer au niveau ou à la section suivante.
-    * Chaque boss lâche des "pierres" d'une couleur spécifiques (voir section 8).
+    * Chaque boss lâche une "pierre" d'une couleur spécifiques (une seul fois par boss)(voir section 8).
 * **Boss 1 : "Le Titan Tombeur"** (Nom provisoire)
     * **Apparence :** Imposante, mécanique ou rocheuse.
     * **Comportement :**
