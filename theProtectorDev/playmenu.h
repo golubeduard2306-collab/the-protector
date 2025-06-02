@@ -1,15 +1,45 @@
 #ifndef PLAYMENU_H
 #define PLAYMENU_H
 
+
 #include <QWidget>
+#include <QVBoxLayout>
+#include <QLabel>
+#include <QPushButton>
 
 class playMenu : public QWidget
 {
     Q_OBJECT
 public:
-    explicit playMenu(QWidget *parent = nullptr);
+    explicit playMenu(QWidget *parent = nullptr); // Constructeur
+    ~playMenu(); // Destructeur
+
+
+
+private:
+
+    QLabel *chooseMode;
+    QPushButton *storyMode;
+    QPushButton *duoMode;
+    QPushButton *endlessMode;
+
+    // Le layout principal de cette page
+    QVBoxLayout *mainLayout; // Par exemple, un layout vertical
+
+    // Méthode pour configurer l'interface de cette page
+    void setupUi();
+
+private slots:
+    void goToSaveMenuSignal();
+    void goToDuoMenuSignal();
+    void goToEndlessMenuSignal();
 
 signals:
+
+    void SaveMenu();
+    void DuoMenu();
+    void EndlessMenu();
+
 };
 
 #endif // PLAYMENU_H
