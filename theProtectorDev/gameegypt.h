@@ -2,6 +2,9 @@
 #define GAMEEGYPT_H
 
 #include <QWidget>
+#include <QTimer>
+#include <QKeyEvent>
+#include <QDebug>
 
 class gameEgypt : public QWidget
 {
@@ -9,7 +12,12 @@ class gameEgypt : public QWidget
 public:
     explicit gameEgypt(QWidget *parent = nullptr);
 
+protected:
+    void keyPressEvent(QKeyEvent *event) override;
+
 signals:
+    void goToPause();
+
 };
 
 #endif // GAMEEGYPT_H
