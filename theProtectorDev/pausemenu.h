@@ -26,7 +26,7 @@ signals:
 private slots:
     void resumeGameSignal();
     void restartGameSignal();
-    void quitLevel();
+    void quitLevelSignal();
 };
 
 #endif // PAUSEMENU_H

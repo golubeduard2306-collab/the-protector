@@ -13,5 +13,29 @@ pauseMenu::pauseMenu(QWidget *parent)
     restartButton = new QPushButton("Restart");
     quitLevelButton = new QPushButton("Quit Level");
 
+    connect(resumeButton, SIGNAL(clicked(bool)), this, SLOT(resumeGameSignal()));
+    connect(restartButton, SIGNAL(clicked(bool)), this, SLOT(restartGameSignal()));
+    connect(quitLevelButton, SIGNAL(clicked(bool)), this, SLOT(quitLevelSignal()));
 
+    layout->addWidget(resumeButton);
+    layout->addWidget(restartButton);
+    layout->addWidget(quitLevelButton);
+
+    setLayout(layout);
+
+}
+
+void pauseMenu::resumeGameSignal()
+{
+    emit goToResumeGame();
+}
+
+void pauseMenu::restartGameSignal()
+{
+    emit goToRestartGame();
+}
+
+void pauseMenu::quitLevelSignal()
+{
+    emit goToQuitLevel();
 }
