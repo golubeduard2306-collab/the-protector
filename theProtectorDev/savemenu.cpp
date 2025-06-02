@@ -35,7 +35,7 @@ SaveMenu::~SaveMenu()
 void SaveMenu::setBackground()
 {
     // Utilise l'image de fond étoilée comme sur l'image
-    QString backgroundImagePath = ":/images/backMenuImage.jpg"; // Tu peux réutiliser l'image du playMenu
+    QString backgroundImagePath = ":/images/images/backMenuImage.jpg";
     QPixmap backgroundPixmap(backgroundImagePath);
 
     if (backgroundPixmap.isNull()) {

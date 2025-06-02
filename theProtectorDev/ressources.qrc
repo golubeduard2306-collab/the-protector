@@ -2,6 +2,7 @@
     <qresource prefix="/images">
         <file>images/backMenuImage.jpg</file>
         <file>images/backUpgradeMenu.jpg</file>
+        <file>images/backEgypt.jpg</file>
     </qresource>
     <qresource prefix="/new/prefix1"/>
 </RCC>
