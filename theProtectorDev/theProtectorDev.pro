@@ -10,9 +10,11 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
+    startmenu.cpp \
     viewmanager.cpp
 
 HEADERS += \
+    startmenu.h \
     viewmanager.h
 
 # Default rules for deployment.
