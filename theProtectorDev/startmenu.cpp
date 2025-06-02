@@ -24,7 +24,7 @@ startMenu::startMenu(QWidget *parent)
     layout->addWidget(settButton);
     layout->addWidget(quitButton);
 
-    this->setLayout(layout);
+    setLayout(layout);
 }
 
 void startMenu::playSignal()
