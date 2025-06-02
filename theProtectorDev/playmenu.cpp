@@ -37,7 +37,7 @@ playMenu::~playMenu()
 void playMenu::setupUi()
 {
 
-    QString backgroundImagePath = ":/images/backMenuImage.jpg"; // Ton chemin de ressource
+    QString backgroundImagePath = ":/images/images/backMenuImage.jpg"; // Ton chemin de ressource
     QPixmap backgroundPixmap(backgroundImagePath);
 
     if (backgroundPixmap.isNull()) {
