@@ -32,7 +32,7 @@ UpgradeMenu::~UpgradeMenu()
 
 void UpgradeMenu::setBackground()
 {
-    QString backgroundImagePath = ":/images/backUpgradeMenu"; // Chemin de l'image de fond pour ce menu (à ajouter au .qrc)
+    QString backgroundImagePath = ":/images/images/backUpgradeMenu"; // Chemin de l'image de fond pour ce menu (à ajouter au .qrc)
     QPixmap backgroundPixmap(backgroundImagePath);
 
     if (backgroundPixmap.isNull()) {
