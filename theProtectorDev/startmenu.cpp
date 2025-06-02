@@ -4,9 +4,9 @@
 startMenu::startMenu(QWidget *parent)
     : QWidget(parent)
 {
-    setFixedSize(960, 540); // Taille fixe du jeu
+    setFixedSize(960, 540); // Fixe la taille de la fenetre à 960x540 px
 
-    //Création du layout
+    // Génère le layout qui contient les éléments de la fenêtre
     QVBoxLayout *layout = new QVBoxLayout();
 
     //Création des Boutons

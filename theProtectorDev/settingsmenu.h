@@ -24,7 +24,7 @@ private:
 
 
 private slots:
-    // void goToBackSignal();
+    void goToBackSignal();
 };
 
 #endif // SETTINGSMENU_H
