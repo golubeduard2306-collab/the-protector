@@ -10,11 +10,13 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
+    pausemenu.cpp \
     settingsmenu.cpp \
     startmenu.cpp \
     viewmanager.cpp
 
 HEADERS += \
+    pausemenu.h \
     settingsmenu.h \
     startmenu.h \
     viewmanager.h
