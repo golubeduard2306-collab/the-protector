@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QWidget>
+#include <QVBoxLayout>
 #include <QPushButton>
 
 class startMenu : public QWidget
