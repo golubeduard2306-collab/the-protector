@@ -4,4 +4,7 @@ ViewManager::ViewManager(QWidget *parent)
     : QWidget(parent)
 {}
 
-ViewManager::~ViewManager() {}
+ViewManager::~ViewManager() {
+
+
+}

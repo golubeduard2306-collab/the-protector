@@ -1,12 +1,11 @@
 #include "viewmanager.h"
-#include "startmenu.h"
 
 #include <QApplication>
 
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
-    startMenu w;
+    ViewManager w;
     w.show();
     return a.exec();
 }
