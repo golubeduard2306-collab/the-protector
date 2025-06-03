@@ -3,7 +3,7 @@
 #define ASTEROID_H
 
 #include <QObject>
-#include <QRectF> // Pour la forme de l'astéroïde
+#include <QRectF>              // Pour la forme de l'astéroïde
 #include <QTimer>              // Pour le mouvement
 #include <QBrush>              // Pour la couleur
 #include <QGraphicsScene>      // Pour pouvoir se retirer de la scène
@@ -17,6 +17,11 @@ private:
     int pv;
     int xSpeed;
     int ySpeed;
+    QPointF position;
+    QPointF velocity;
+
+    const float gravity = 9.8; // 9.8 gravité terrestre
+    const float reboundHeight = 500;
 
 public:
     // Constructeur corrigé et complété :
@@ -28,9 +33,8 @@ public:
 
     void destroyAsteroid();
     void takeDamage(int damage);
-    void moveAsteroid();
+    void updateAsteroid();
     QRectF getQRectF();
-    //void updatePosition();
 
 
 

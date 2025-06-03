@@ -10,7 +10,7 @@ asteroid::asteroid(float initialX, float initialY, int size, int speedX, int spe
 }
 
 
-void asteroid::moveAsteroid()
+void asteroid::updateAsteroid()
 {
 
 }
