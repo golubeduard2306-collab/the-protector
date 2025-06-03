@@ -3,7 +3,7 @@
 Game::Game(QObject *parent)
     : QObject{parent}
 {
-    itsShip = new Ship(480, 10, 40, 20);
+    itsShip = new Ship(480, 510, 40, 20);
     // Set up the game loop timer
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(gameLoop()));
