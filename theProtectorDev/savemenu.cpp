@@ -2,6 +2,10 @@
 #include <QDebug>    // Pour les messages de débogage
 #include <QPixmap>   // Pour les images
 #include <QPalette>  // Pour l'arrière-plan
+#include <QGridLayout> // <-- NOUVEAU : Pour superposer le GIF et le contenu
+#include <QMovie>
+
+
 
 SaveMenu::SaveMenu(QWidget *parent)
     : QWidget(parent)
@@ -9,11 +13,14 @@ SaveMenu::SaveMenu(QWidget *parent)
     setFixedSize(960, 540); // Taille fixe de la fenêtre comme les autres menus
     setAutoFillBackground(true); // Nécessaire pour QPalette
 
-    // Initialisation du layout principal
-    mainLayout = new QVBoxLayout(this);
+    // Initialise les widgets membres
+    backgroundGifLabel = new QLabel(this); // Le label pour le GIF
+    backgroundMovie = new QMovie(this);    // Le QMovie
+
+
+    // 1. Crée un layout pour ton contenu actuel (titre, boutons)
+    mainLayout = new QVBoxLayout();
     mainLayout->setAlignment(Qt::AlignCenter); // Centre les éléments verticalement
-    mainLayout->setContentsMargins(50, 50, 50, 50); // Marges autour du contenu
-    setLayout(mainLayout);
 
     // Initialisation des widgets membres
     titleLabel = new QLabel(this);
@@ -22,8 +29,27 @@ SaveMenu::SaveMenu(QWidget *parent)
     saveSlot3Button = new QPushButton(this);
     backButton = new QPushButton(this);
 
-    // Appel des méthodes de configuration
-    setBackground();
+    // 2. Crée un widget "conteneur" pour tes éléments de l'UI
+    QWidget *contentContainer = new QWidget(this);
+    contentContainer->setLayout(mainLayout); // Définit ton mainLayout comme layout de ce conteneur
+    contentContainer->setStyleSheet("background-color: transparent;"); // TRÈS IMPORTANT: Rend ce conteneur transparent pour voir le GIF derrière
+
+    // 3. Crée le QGridLayout qui va superposer le GIF et ton conteneur de contenu
+    QGridLayout *rootLayout = new QGridLayout(this);
+    rootLayout->setContentsMargins(0, 0, 0, 0); // Pas de marges pour le layout racine pour que le GIF prenne toute la place
+    rootLayout->setSpacing(0); // Pas d'espacement entre les cellules de la grille
+
+    // Ajoute le QLabel du GIF à la première cellule (0,0) du QGridLayout
+    rootLayout->addWidget(backgroundGifLabel, 0, 0);
+
+    // Ajoute le widget de contenu à la MÊME cellule (0,0) pour le superposer
+    rootLayout->addWidget(contentContainer, 0, 0);
+
+    // Définit ce QGridLayout comme le layout principal de ta fenêtre playMenu
+    setLayout(rootLayout);
+
+
+
     setupUi();
 }
 
@@ -32,41 +58,24 @@ SaveMenu::~SaveMenu()
     // Qt gère la mémoire des enfants.
 }
 
-void SaveMenu::setBackground()
-{
-    // Utilise l'image de fond étoilée comme sur l'image
-    QString backgroundImagePath = ":/images/images/backMenuImage.jpg";
-    QPixmap backgroundPixmap(backgroundImagePath);
 
-    if (backgroundPixmap.isNull()) {
-        qWarning() << "ERREUR: L'image de fond du menu de sauvegarde n'a pas pu être chargée. Vérifiez le chemin et le .qrc :" << backgroundImagePath;
-    } else {
-        QPixmap scaledPixmap = backgroundPixmap.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
-        QPalette palette;
-        palette.setBrush(QPalette::Window, scaledPixmap);
-        setPalette(palette);
-    }
-}
 
 void SaveMenu::setupUi()
 {
 
-    // --- Arrière-Plan ---
-    QString backgroundImagePath = ":/images/images/backMenuImage.jpg"; // Ton chemin de ressource
-    QPixmap backgroundPixmap(backgroundImagePath);
+    // --- Configuration du GIF de fond ---
+    QString gifPath = ":/images/images/gifbackstar.gif"; // Chemin de ton GIF dans le .qrc
+    backgroundMovie->setFileName(gifPath);
 
-    if (backgroundPixmap.isNull()) {
-        qWarning() << "ERREUR: L'image de fond n'a pas pu être chargée. Vérifiez le chemin et le .qrc :" << backgroundImagePath;
+    if (!backgroundMovie->isValid()) {
+        qWarning() << "ERREUR: Le GIF de fond n'a pas pu être chargé ou est invalide. Vérifiez le chemin et le .qrc :" << gifPath;
     } else {
-        // Redimensionne l'image pour qu'elle corresponde exactement à la taille fixe de ta fenêtre.
-        // Qt::KeepAspectRatioByExpanding garantit que l'image couvre toute la zone,
-        // et Qt::SmoothTransformation pour une meilleure qualité de redimensionnement.
-        QPixmap scaledPixmap = backgroundPixmap.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
-
-        QPalette palette;
-        palette.setBrush(QPalette::Window, scaledPixmap); // Applique le pixmap à la couleur de fond de la fenêtre
-        setPalette(palette); // Applique la palette à ton widget playMenu
+        backgroundGifLabel->setMovie(backgroundMovie);
+        backgroundGifLabel->setScaledContents(true); // Redimensionne le GIF pour remplir le label
+        backgroundMovie->start(); // Démarre l'animation du GIF
+        // backgroundGifLabel->show(); // Pas besoin de show() ici car il est déjà dans le layout
     }
+
 
     // --- 1. Titre ---
     titleLabel->setText("CHOOSE YOUR SAVE");
@@ -78,34 +87,32 @@ void SaveMenu::setupUi()
     mainLayout->addStretch();
 
     // --- 2. Boutons de sauvegarde ---
-    QString saveButtonStyle = "QPushButton {"
-                              "background-color: white;"
-                              "color: black;"
-                              "font-size: 24px;"
-                              "font-weight: bold;"
-                              "border: none;"
-                              "border-radius: 25px;" // Pour les coins arrondis comme sur l'image
-                              "padding: 10px 20px;"
-                              "}"
-                              "QPushButton:hover { background-color: lightgray; }";
+    QString buttonStyle = "QPushButton {"
+                          "background-color: transparent;"
+                          "color: white;"
+                          "border: 2px solid white;"
+                          "border-radius: 5px;"
+                          "}"
+                          "QPushButton:hover { background-color: rgba(255, 255, 255, 50); }"; // Léger éclaircissement au survol
+
 
     saveSlot1Button->setText("NEW SAVE");
     saveSlot1Button->setFixedSize(400, 70); // Taille des boutons de sauvegarde
-    saveSlot1Button->setStyleSheet(saveButtonStyle);
+    saveSlot1Button->setStyleSheet(buttonStyle);
     mainLayout->addWidget(saveSlot1Button, 0, Qt::AlignCenter);
 
     mainLayout->addSpacing(20); // Espace entre les boutons
 
     saveSlot2Button->setText("NEW SAVE");
     saveSlot2Button->setFixedSize(400, 70);
-    saveSlot2Button->setStyleSheet(saveButtonStyle);
+    saveSlot2Button->setStyleSheet(buttonStyle);
     mainLayout->addWidget(saveSlot2Button, 0, Qt::AlignCenter);
 
     mainLayout->addSpacing(20);
 
     saveSlot3Button->setText("NEW SAVE");
     saveSlot3Button->setFixedSize(400, 70);
-    saveSlot3Button->setStyleSheet(saveButtonStyle);
+    saveSlot3Button->setStyleSheet(buttonStyle);
     mainLayout->addWidget(saveSlot3Button, 0, Qt::AlignCenter);
 
     // Ajoute un espace après les boutons de sauvegarde

@@ -40,6 +40,7 @@ signals:
 private:
     void setupUi();
     void applyStyling();
+    void setbackground();
 
     // Membres UI comme définis dans le diagramme de classe (image_90beb6.png)
     QPushButton *itsWorldEgypt;
@@ -53,6 +54,7 @@ private:
     QVBoxLayout *mainLayout;
     QVBoxLayout *worldsLayout;
     QHBoxLayout *bottomButtonsLayout;
+
 
 };
 
