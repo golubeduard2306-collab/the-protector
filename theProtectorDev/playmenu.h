@@ -4,6 +4,7 @@
 
 #include <QWidget>
 #include <QVBoxLayout>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
 #include <QMovie>
@@ -27,9 +28,11 @@ private:
     QPushButton *storyMode;
     QPushButton *duoMode;
     QPushButton *endlessMode;
+    QPushButton *itsBackButton;
 
     // Le layout principal de cette page
     QVBoxLayout *mainLayout; // Par exemple, un layout vertical
+    QHBoxLayout *bottomButtonsLayout;
 
     // Méthode pour configurer l'interface de cette page
     void setupUi();
@@ -39,6 +42,7 @@ private slots:
     void goToSaveMenuSignal();
     void goToDuoMenuSignal();
     void goToEndlessMenuSignal();
+    void goToStartMenu(); //back
 
 
 signals:
@@ -46,6 +50,7 @@ signals:
     void SaveMenu();
     void DuoMenu();
     void EndlessMenu();
+    void StartMenu();
 
 };
 

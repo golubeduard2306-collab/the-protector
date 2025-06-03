@@ -22,6 +22,9 @@ playMenu::playMenu(QWidget *parent)
     endlessMode = new QPushButton(this); //
 
 
+    itsBackButton = new QPushButton("BACK", this); // Correctement parenté à 'this'
+    bottomButtonsLayout = new QHBoxLayout(); // Pas besoin de parent ici, il sera ajouté à un layout
+
 
     // 1. Crée un layout pour ton contenu actuel (titre, boutons)
     mainLayout = new QVBoxLayout();
@@ -45,6 +48,7 @@ playMenu::playMenu(QWidget *parent)
 
     // Définit ce QGridLayout comme le layout principal de ta fenêtre playMenu
     setLayout(rootLayout);
+
 
 
 
@@ -94,7 +98,7 @@ void playMenu::setupUi()
                           "border: 2px solid white;"
                           "border-radius: 5px;"
                           "}"
-                          "QPushButton:hover { background-color: rgba(255, 255, 255, 50); }"; // Léger éclaircissement au survol
+                          "QPushButton:hover { background-color: rgba(225, 255, 255, 50); }"; // Léger éclaircissement au survol
 
     storyMode->setStyleSheet(buttonStyle);
     duoMode->setStyleSheet(buttonStyle);
@@ -113,10 +117,36 @@ void playMenu::setupUi()
     mainLayout->addStretch(); //
 
 
+    // --- AJOUT DU BOUTON BACK ET DE SON LAYOUT EN BAS À GAUCHE ---
+
+    // Style du bouton "BACK"
+    itsBackButton->setFixedSize(120, 40);
+    QString backButtonStyle = "QPushButton {"
+                              "background-color: transparent;"
+                              "color: white;"
+                              "font-size: 18px;"
+                              "border: 2px solid white;"
+                              "border-radius: 10px;"
+                              "}"
+                              "QPushButton:hover { background-color: rgba(255, 255, 255, 50); }";
+    itsBackButton->setStyleSheet(backButtonStyle);
+
+    // Ajoute le bouton "BACK" au bottomButtonsLayout
+    bottomButtonsLayout->addWidget(itsBackButton, 0, Qt::AlignBottom | Qt::AlignLeft);
+    bottomButtonsLayout->addStretch(); // Pousse le bouton vers la gauche
+
+    // Ajoute un stretch AVANT le bottomButtonsLayout pour pousser le contenu principal vers le haut
+    mainLayout->addStretch();
+
+    // Ajoute le bottomButtonsLayout au mainLayout (qui est un QVBoxLayout)
+    mainLayout->addLayout(bottomButtonsLayout);
+
+
     // --- Connexions des signaux (comme avant) ---
     connect(storyMode, &QPushButton::clicked, this, &playMenu::goToSaveMenuSignal); //
     connect(duoMode, &QPushButton::clicked, this, &playMenu::goToDuoMenuSignal); //
     connect(endlessMode, &QPushButton::clicked, this, &playMenu::goToEndlessMenuSignal); //
+    connect(itsBackButton, &QPushButton::clicked, this, &playMenu::goToStartMenu);
 
     // connect(this, SIGNAL(SaveMenu()), this, SLOT(onSignalDetected())); //
 }
@@ -136,3 +166,6 @@ void playMenu::goToEndlessMenuSignal() {
 }
 
 
+void playMenu::goToStartMenu() {
+    emit StartMenu();
+}

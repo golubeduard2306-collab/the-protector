@@ -2,60 +2,58 @@
 #define CHOOSEWORLDMENU_H
 
 #include <QWidget>
-#include <QPushButton> // S'assurer que QpushButton est bien QPushButton
-#include <QVBoxLayout>
-#include <QHBoxLayout>
-#include <QLabel>
-#include <QSpacerItem>
-
-// Forward declaration si nécessaire pour d'autres classes
-// class Game;
+#include <QVBoxLayout> // Pour l'organisation verticale générale
+#include <QHBoxLayout> // Pour organiser les boutons dans les rangées
+#include <QLabel>      // Pour le titre et les images
+#include <QPushButton> // Pour les boutons de niveau et les boutons de navigation
+#include <QMovie>      // <-- NOUVEAU : Pour le GIF
+#include <QGridLayout> // <-- NOUVEAU : Pour la superposition du GIF et du contenu
 
 class ChooseWorldMenu : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit ChooseWorldMenu(QWidget *parent = nullptr);
+    ChooseWorldMenu(QWidget *parent = nullptr);
     ~ChooseWorldMenu();
 
-    // Les slots doivent être déclarés dans une section public slots ou private slots
-    // La convention Qt est de les mettre en private slots s'ils ne sont pas appelés de l'extérieur
-    // ou public slots si c'est le cas. Le diagramme les montre comme publics.
-private slots:
-    void GoToEgyptMenu();
-    void GoToAlaskaMenu();
-    void GoToParisMenu();
-    void GoToGameMenu(); // Pour le bouton "BACK"
-    void GoToUpgrade();  // Pour le bouton "UPGRADE"
-
-signals:
-    // Signaux pour notifier le gestionnaire de fenêtres/menus
-    void egyptMenuRequested();
-    void alaskaMenuRequested();
-    void parisMenuRequested(); // Même si le bouton est potentiellement désactivé
-    void gameMenuRequested();  // Émis par GoToGameMenu (BACK)
-    void upgradeRequested();   // Émis par GoToUpgrade
-
 private:
-    void setupUi();
-    void applyStyling();
-    void setbackground();
+    // NOUVEAU : Membres pour le fond animé
+    QLabel *backgroundGifLabel;
+    QMovie *backgroundMovie;
 
-    // Membres UI comme définis dans le diagramme de classe (image_90beb6.png)
+    QLabel *titleLabel;
     QPushButton *itsWorldEgypt;
     QPushButton *itsWorldAlaska;
     QPushButton *itsWorldParis;
     QPushButton *itsBackButton;
-    QPushButton *itsUpgrade; // Nommé 'itsUpgrade' dans le diagramme, c'est un QPushButton
+    QPushButton *itsUpgrade;
 
-    // Éléments additionnels pour la mise en page et le style inspirés du PDF
-    QLabel *titleLabel;
-    QVBoxLayout *mainLayout;
+    QVBoxLayout *mainLayout; // Layout principal pour le contenu (sera dans contentContainer)
     QVBoxLayout *worldsLayout;
-    QHBoxLayout *bottomButtonsLayout;
+    // Si tu as d'autres layouts de type QHBoxLayout pour des rangées, déclare-les ici
+    // QHBoxLayout *topButtonsLayout;    // Par exemple, si tu as une rangée pour Level 1, 2, 3
+    // QHBoxLayout *middleButtonsLayout; // Par exemple, pour Level 4, Boss
+    QHBoxLayout *bottomButtonsLayout; // Pour les boutons BACK et UPGRADE
 
+    // NOUVEAU : Méthode utilitaire pour configurer le fond animé
+    void setupAnimatedBackground(const QString &gifPath);
+    void setupUi();
+    void applyStyling(); // Pour les styles des widgets
 
+private slots:
+    void GoToEgyptMenu();
+    void GoToAlaskaMenu();
+    void GoToParisMenu();
+    void GoToGameMenu(); // Correspond au bouton "BACK"
+    void GoToUpgrade();
+
+signals:
+    void egyptMenuRequested();
+    void alaskaMenuRequested();
+    void parisMenuRequested();
+    void gameMenuRequested();
+    void upgradeRequested();
 };
 
 #endif // CHOOSEWORLDMENU_H
