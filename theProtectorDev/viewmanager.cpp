@@ -16,7 +16,7 @@ ViewManager::ViewManager(QWidget *parent)
     winUI = new WinMenu();
 
     this->close();
-    startMenuUI->show();
+    EgyptGameUI->show();
     connect(startMenuUI, &startMenu::goToPlaySignal, this, &ViewManager::goToPlay);
 
 }
