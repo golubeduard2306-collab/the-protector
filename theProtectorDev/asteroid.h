@@ -3,13 +3,21 @@
 #define ASTEROID_H
 
 #include <QObject>
-#include <QGraphicsEllipseItem> // Pour la forme de l'astéroïde
+#include <QRectF> // Pour la forme de l'astéroïde
 #include <QTimer>              // Pour le mouvement
 #include <QBrush>              // Pour la couleur
 #include <QGraphicsScene>      // Pour pouvoir se retirer de la scène
 
-class asteroid : public QGraphicsEllipseItem
+
+class asteroid
 {
+
+private:
+    QRectF itsAsteroid;
+    int pv;
+    int xSpeed;
+    int ySpeed;
+
 public:
     // Constructeur corrigé et complété :
     // - initialX, initialY : position de départ
@@ -18,21 +26,14 @@ public:
     // - hp : points de vie
     asteroid(float initialX, float initialY, int size, int speedX, int speedY, int hp);
 
-    QGraphicsEllipseItem itsAsteroid;
     void destroyAsteroid();
     void takeDamage(int damage);
     void moveAsteroid();
-    QGraphicsEllipseItem* getEllipse();
+    QRectF getQRectF();
     //void updatePosition();
 
-private:
-    int pv;
-    int xSpeed;
-    int ySpeed;
 
-private slots:
 
-signals:
 };
 
 #endif // ASTEROID_H

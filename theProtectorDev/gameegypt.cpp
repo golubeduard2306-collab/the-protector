@@ -89,6 +89,6 @@ void gameEgypt::drawAsteroid(QPainter * aPainter)
     aPainter->setPen(Qt::red);
     aPainter->setBrush(Qt::SolidPattern);
 
-    aPainter->drawEllipse(itsGame->getItsAsteroid()->getEllipse());
+    aPainter->drawEllipse(itsGame->getItsAsteroid()->getQRectF());
 }
 
