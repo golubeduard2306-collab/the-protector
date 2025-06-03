@@ -8,6 +8,8 @@ Game::Game(QObject *parent)
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(gameloop()));
     itsTimer->start(17); // Start the game loop with a 10 ms interval
+
+
 }
 
 Ship* Game::getItsShip()
