@@ -72,6 +72,7 @@ void gameEgypt::paintEvent(QPaintEvent *event)
     QPainter painter(this);
 
     drawShip(&painter);
+    drawAsteroid(&painter);
 }
 
 void gameEgypt::drawShip(QPainter * aPainter)
@@ -80,5 +81,14 @@ void gameEgypt::drawShip(QPainter * aPainter)
     aPainter->setBrush(Qt::SolidPattern);
 
     aPainter->drawRect(itsGame->getItsShip()->getRect());
+}
+
+
+void gameEgypt::drawAsteroid(QPainter * aPainter)
+{
+    aPainter->setPen(Qt::red);
+    aPainter->setBrush(Qt::SolidPattern);
+
+    aPainter->drawEllipse(itsGame->getItsAsteroid()->getEllipse());
 }
 

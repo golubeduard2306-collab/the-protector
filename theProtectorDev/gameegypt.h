@@ -49,6 +49,7 @@ private:
      * @param aPainter The QPainter object used for drawing.
      */
     void drawShip(QPainter * aPainter);
+    void drawAsteroid(QPainter * aPainter);
 };
 
 #endif // GAMEEGYPT_H

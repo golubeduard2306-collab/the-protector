@@ -22,6 +22,8 @@ public:
     void destroyAsteroid();
     void takeDamage(int damage);
     void moveAsteroid();
+    QGraphicsEllipseItem* getEllipse();
+    //void updatePosition();
 
 private:
     int pv;

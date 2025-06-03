@@ -22,6 +22,8 @@ void asteroid::moveAsteroid()
     }
 }
 
+
+
 void asteroid::takeDamage(int damage)
 {
     pv -= damage;
@@ -30,4 +32,9 @@ void asteroid::takeDamage(int damage)
     // if (this->pv <= 0) {
     //     destroyAsteroid();
     // }
+}
+
+QGraphicsEllipseItem* asteroid::getEllipse()
+{
+    return &itsAsteroid;
 }
