@@ -8,6 +8,7 @@
 gameEgypt::gameEgypt(QWidget *parent)
     : QWidget(parent)
 {
+    itsGame = new Game();
     setFixedSize(960, 540);
     setAutoFillBackground(true); // Indispensable pour que la QPalette applique le fond
 
@@ -27,6 +28,9 @@ gameEgypt::gameEgypt(QWidget *parent)
         setPalette(palette); // Applique cette palette à ton widget gameEgypt
     }
     // --- Fin de la configuration de l'arrière-plan ---
+    itsTimer = new QTimer(this);
+    connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
+    itsTimer->start(40); // Update every 40 milliseconds. 25 times per second
 }
 
 void gameEgypt::keyPressEvent(QKeyEvent *event) {
@@ -34,8 +38,47 @@ void gameEgypt::keyPressEvent(QKeyEvent *event) {
         qDebug() << "Escape pressé !";
         emit goToPause();
     }
-    // Appel la méthode de base pour propager l'événement si nécessaire
-    QWidget::keyPressEvent(event);
+    if (event->key() == Qt::Key_Right) {
+        qDebug() << "Right pressé !";
+        itsGame->getItsShip()->moveRight(true);
+    }
+    if (event->key() == Qt::Key_Left) {
+        qDebug() << "Left pressé !";
+        itsGame->getItsShip()->moveLeft(true);
+    }
 }
 
+/**
+ * @brief Handles key release events.
+ *
+ * @param event The key event.
+ */
+void gameEgypt::keyReleaseEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_Left)
+    {
+        itsGame->getItsShip()->moveLeft(false);
+    }
+    if (event->key() == Qt::Key_Right)
+    {
+        itsGame->getItsShip()->moveRight(false);
+    }
+}
+
+void gameEgypt::paintEvent(QPaintEvent *event)
+{
+    Q_UNUSED(event);
+
+    QPainter painter(this);
+
+    drawShip(&painter);
+}
+
+void gameEgypt::drawShip(QPainter * aPainter)
+{
+    aPainter->setPen(Qt::blue);
+    aPainter->setBrush(Qt::SolidPattern);
+
+    aPainter->drawRect(itsGame->getItsShip()->getRect());
+}
 

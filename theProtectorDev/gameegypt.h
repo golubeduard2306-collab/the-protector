@@ -5,6 +5,9 @@
 #include <QTimer>
 #include <QKeyEvent>
 #include <QDebug>
+#include <QPainter>
+#include <QTimer>
+#include "game.h"
 
 class gameEgypt : public QWidget
 {
@@ -13,11 +16,39 @@ public:
     explicit gameEgypt(QWidget *parent = nullptr);
 
 protected:
-    void keyPressEvent(QKeyEvent *event) override;
+    /**
+     * @brief Overrides the paint event to draw the GUI components.
+     *
+     * @param event The paint event.
+     */
+    void paintEvent(QPaintEvent *event) override;
+
+    /**
+     * @brief Overrides the key press event to handle user input.
+     *
+     * @param event The key event.
+     */
+    void keyPressEvent(QKeyEvent * event) override;
+
+    /**
+     * @brief Overrides the key release event to handle user input.
+     *
+     * @param event The key event.
+     */
+    void keyReleaseEvent(QKeyEvent *event) override;
 
 signals:
     void goToPause();
 
+private:
+    Game *itsGame;
+    QTimer *itsTimer;
+    /**
+     * @brief Draws the obstacles on the GUI.
+     *
+     * @param aPainter The QPainter object used for drawing.
+     */
+    void drawShip(QPainter * aPainter);
 };
 
 #endif // GAMEEGYPT_H
