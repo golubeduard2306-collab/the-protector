@@ -1,13 +1,30 @@
 #include "chooseworldmenu.h"
 #include <QFont> // Pour la gestion des polices
 #include <QDebug> // Pour le débogage si nécessaire
+#include <QPalette>
 
 ChooseWorldMenu::ChooseWorldMenu(QWidget *parent)
     : QWidget(parent)
 {
     setFixedSize(960, 540);
+    setAutoFillBackground(true);
+    setbackground();
     setupUi();
     applyStyling();
+}
+
+void ChooseWorldMenu::setbackground()
+{
+    QString backgroundImagePath = ":/images/images/backMenuImage.jpg"; // Assure-toi que cette image est dans ton .qrc
+    QPixmap backgroundPixmap(backgroundImagePath);
+    if (backgroundPixmap.isNull()) {
+        qWarning() << "ERREUR: L'image de fond 'backEgypt.png' n'a pas pu être chargée. Vérifiez le chemin et le .qrc :" << backgroundImagePath;
+    } else {
+        QPixmap scaledPixmap = backgroundPixmap.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+        QPalette palette;
+        palette.setBrush(QPalette::Window, scaledPixmap);
+        setPalette(palette);
+    }
 }
 
 ChooseWorldMenu::~ChooseWorldMenu()
@@ -64,7 +81,7 @@ void ChooseWorldMenu::applyStyling()
 {
     // Style de base inspiré du PDF (157.pdf, page 5)
     this->setStyleSheet(
-        "QWidget { background-color: black; color: white; }"
+        //"QWidget { background-color: black; color: white; }"
         "QLabel { font-size: 28px; font-weight: bold; color: white; margin-bottom: 20px; }"
         "QPushButton { "
         "   background-color: white; color: black; border: 2px solid #555555;"
@@ -90,7 +107,6 @@ void ChooseWorldMenu::applyStyling()
 }
 
 // --- Implémentation des Slots ---
-
 void ChooseWorldMenu::GoToEgyptMenu()
 {
     qDebug() << "Slot GoToEgyptMenu called";

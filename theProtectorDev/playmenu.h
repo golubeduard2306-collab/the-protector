@@ -6,6 +6,7 @@
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QMovie>
 
 class playMenu : public QWidget
 {
@@ -17,6 +18,10 @@ public:
 
 
 private:
+    // Ajoute un QLabel pour le fond animé et un QMovie
+    QLabel *backgroundGifLabel; // Le label qui affichera le GIF
+    QMovie *backgroundMovie;    // L'objet QMovie pour gérer l'animation
+
 
     QLabel *chooseMode;
     QPushButton *storyMode;
@@ -30,9 +35,11 @@ private:
     void setupUi();
 
 private slots:
+
     void goToSaveMenuSignal();
     void goToDuoMenuSignal();
     void goToEndlessMenuSignal();
+
 
 signals:
 

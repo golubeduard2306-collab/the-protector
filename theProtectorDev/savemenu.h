@@ -15,6 +15,10 @@ public:
     ~SaveMenu();
 
 private:
+
+    // Ajoute un QLabel pour le fond animé et un QMovie
+    QLabel *backgroundGifLabel; // Le label qui affichera le GIF
+    QMovie *backgroundMovie;    // L'objet QMovie pour gérer l'animation
     QLabel *titleLabel; // "CHOOSE YOUR SAVE"
     QPushButton *saveSlot1Button; // Bouton "NEW SAVE" 1
     QPushButton *saveSlot2Button; // Bouton "NEW SAVE" 2
@@ -27,7 +31,6 @@ private:
 
     // Méthodes
     void setupUi();
-    void setBackground(); // Pour l'image de fond
 
 private slots:
     // Slots pour les clics des boutons de sauvegarde
