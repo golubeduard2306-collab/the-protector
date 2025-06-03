@@ -11,9 +11,11 @@ class Game : public QObject
 private:
     Ship *itsShip;
     QTimer* itsTimer;
+    int itsLevelWidth;
+    int itsLevelBottom;
 
 public:
-    Game(QObject *parent = nullptr);
+    Game(int LevelWidth, int LevelBottom, QObject *parent = nullptr);
     Ship *getItsShip();
 
 private slots:

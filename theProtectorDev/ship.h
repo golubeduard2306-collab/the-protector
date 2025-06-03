@@ -10,11 +10,12 @@ class Ship
 private:
     QRect itsShip; ///< The bounding rectangle representing the avatar.
     int itsXSpeed; ///< The horizontal speed of the avatar.
-    int itsY = 510; ///< The vertical speed of the avatar.
+    int itsLevelWidth;
     bool itsRight = false; ///< Flag indicating whether the avatar is moving right.
     bool itsLeft = false; ///< Flag indicating whether the avatar is moving left.
+
 public:
-    Ship(int aX, int aY, int aWidth, int aHeight);
+    Ship(int aX, int aY, int aWidth, int aHeight, int levelWidth);
 
     void updatePosition();
 
