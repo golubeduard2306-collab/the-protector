@@ -30,20 +30,20 @@ gameEgypt::gameEgypt(QWidget *parent)
     // --- Fin de la configuration de l'arrière-plan ---
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
-    itsTimer->start(40); // Update every 40 milliseconds. 25 times per second
+    itsTimer->start(17); // Update every 40 milliseconds. 25 times per second
 }
 
 void gameEgypt::keyPressEvent(QKeyEvent *event) {
     if (event->key() == Qt::Key_Escape) {
-        qDebug() << "Escape pressé !";
+        // qDebug() << "Escape pressé !";
         emit goToPause();
     }
     if (event->key() == Qt::Key_Right) {
-        qDebug() << "Right pressé !";
+        // qDebug() << "Right pressé !";
         itsGame->getItsShip()->moveRight(true);
     }
     if (event->key() == Qt::Key_Left) {
-        qDebug() << "Left pressé !";
+        // qDebug() << "Left pressé !";
         itsGame->getItsShip()->moveLeft(true);
     }
 }

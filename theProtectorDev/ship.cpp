@@ -1,4 +1,5 @@
 #include "ship.h"
+#include "iostream"
 
 Ship::Ship(int aX, int aY, int aWidth, int aHeight)
     : itsShip(aX, aY, aWidth, aHeight)
@@ -8,8 +9,8 @@ Ship::Ship(int aX, int aY, int aWidth, int aHeight)
 
 void Ship::updatePosition()
 {
-    itsXSpeed = itsRight - itsLeft;
-    itsShip.translate(itsXSpeed, itsY);
+    itsXSpeed = (itsRight - itsLeft)*5;
+    itsShip.translate(itsXSpeed, 0);
 }
 
 /**
