@@ -5,6 +5,7 @@
         <file>images/backEgypt.jpg</file>
         <file>images/gifbackstar.gif</file>
         <file>images/gifstartmenu.gif</file>
+        <file>images/backEgyptGame.jpg</file>
     </qresource>
     <qresource prefix="/new/prefix1"/>
 </RCC>
