@@ -26,10 +26,12 @@ ViewManager::ViewManager(QWidget *parent)
     connect(savedUI, &SaveMenu::saveSlotSelected, this, &ViewManager::goToChooseWorld);
     connect(WorldChoiceUI, &ChooseWorldMenu::gameMenuRequested, this, &ViewManager::goToBackChooseWorld);
     connect(WorldChoiceUI, &ChooseWorldMenu::upgradeRequested, this, &ViewManager::goToUpgradeCW);
-    connect(upgradeUI, &UpgradeMenu::backToPreviousPage, this, &ViewManager::goToBackUpgradeCW);
+    connect(upgradeUI, &UpgradeMenu::backToPreviousPage, this, &ViewManager::goToBackUpgrade);
     connect(WorldChoiceUI, &ChooseWorldMenu::egyptMenuRequested, this, &ViewManager::goToChooseLvlEgypt);
     connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::backToWorldSelection, this, &ViewManager::goToBackChooseEgypt);
-
+    connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::goToUpgradeMenu, this, &ViewManager::goToUpgradeE);
+    connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::levelSelected, this, &ViewManager::goToLvl11);
+    connect(EgyptGameUI, &gameEgypt::goToPause, this, &ViewManager::goToPause);
 
 }
 
@@ -90,12 +92,22 @@ void ViewManager::goToUpgradeCW()
 {
     WorldChoiceUI->close();
     upgradeUI->show();
+    parentMenuUI = 0;
 }
 
-void ViewManager::goToBackUpgradeCW()
+void ViewManager::goToBackUpgrade()
 {
     upgradeUI->close();
-    WorldChoiceUI->show();
+    switch (parentMenuUI)
+    {
+    case 0:
+        WorldChoiceUI->show();
+        break;
+    case 1:
+        EgyptChoiceUI->show();
+    default:
+        break;
+    }
 }
 
 void ViewManager::goToChooseLvlEgypt()
@@ -114,4 +126,17 @@ void ViewManager::goToUpgradeE()
 {
     EgyptChoiceUI->close();
     upgradeUI->show();
+    parentMenuUI = 1;
+}
+
+void ViewManager::goToLvl11()
+{
+    EgyptChoiceUI->close();
+    EgyptGameUI->show();
+}
+
+void ViewManager::goToPause()
+{
+    EgyptGameUI->close();
+    pausedUI->show();
 }
