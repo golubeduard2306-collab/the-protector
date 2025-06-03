@@ -27,4 +27,5 @@ asteroid* Game::getItsAsteroid()
 void Game::gameloop()
 {
     itsShip->updatePosition();
+    itsAsteroid->updateAsteroid();
 }

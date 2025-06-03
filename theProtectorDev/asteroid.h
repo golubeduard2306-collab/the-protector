@@ -6,8 +6,14 @@
 #include <QRectF>              // Pour la forme de l'astéroïde
 #include <QTimer>              // Pour le mouvement
 #include <QBrush>              // Pour la couleur
-#include <QGraphicsScene>      // Pour pouvoir se retirer de la scène
+#include <QGraphicsScene>
+#include <cmath> // pour sqrt()// Pour pouvoir se retirer de la scène
 
+// taille des niveaux
+
+const int GroundLvl = 0;
+const int HeightLvl = 540;
+const int WeightLvl = 960;
 
 class asteroid
 {

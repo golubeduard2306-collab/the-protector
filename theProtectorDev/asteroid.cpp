@@ -12,7 +12,14 @@ asteroid::asteroid(float initialX, float initialY, int size, int speedX, int spe
 
 void asteroid::updateAsteroid()
 {
+    // velocity = std::sqrt(2 * gravity * itsAsteroid.x());
+    //double speed = qSqrt(2 * gravity * itsAsteroid.y());
+    velocity = QPointF(0, 2);
 
+    QPointF currentTopLeft = itsAsteroid.topLeft();
+    QPointF newTopLeft = currentTopLeft + velocity;
+
+    itsAsteroid.moveTo(newTopLeft);
 }
 
 
