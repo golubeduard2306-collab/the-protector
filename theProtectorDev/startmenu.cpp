@@ -29,6 +29,7 @@ startMenu::startMenu(QWidget *parent)
 
 void startMenu::playSignal()
 {
+    qDebug("emit signal");
     emit goToPlaySignal(); // Emmet le signal goToPlaySignal
 }
 
