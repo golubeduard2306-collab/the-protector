@@ -110,7 +110,7 @@ void ChooseWorldMenu::applyStyling()
 void ChooseWorldMenu::GoToEgyptMenu()
 {
     qDebug() << "Slot GoToEgyptMenu called";
-    if (itsWorldParis->isEnabled()) { // Bonne pratique de vérifier si le bouton est actif
+    if (itsWorldEgypt->isEnabled()) { // Bonne pratique de vérifier si le bouton est actif
         emit egyptMenuRequested();
     }
 }

@@ -32,6 +32,19 @@ private:
 
 private slots:
     void goToPlay();
+    void goToSettings();
+    void goToQuit();
+    void goToSaveMenu();
+    void goToBackSettings();
+    void goToBackSave();
+    void goToChooseWorld();
+    void goToBackChooseWorld();
+    void goToUpgradeCW();
+    void goToBackUpgradeCW();
+    void goToChooseLvlEgypt();
+    void goToBackChooseEgypt();
+    void goToUpgradeE();
+
 public:
     ViewManager(QWidget *parent = nullptr);
     ~ViewManager();
