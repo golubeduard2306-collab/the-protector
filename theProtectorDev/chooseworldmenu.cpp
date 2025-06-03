@@ -182,19 +182,26 @@ void ChooseWorldMenu::applyStyling()
 void ChooseWorldMenu::GoToEgyptMenu()
 {
     qDebug() << "Slot GoToEgyptMenu called";
-    emit egyptMenuRequested();
+    if (itsWorldEgypt->isEnabled()) { // Bonne pratique de vérifier si le bouton est actif
+        emit egyptMenuRequested();
+    }
 }
 
 void ChooseWorldMenu::GoToAlaskaMenu()
 {
     qDebug() << "Slot GoToAlaskaMenu called";
-    emit alaskaMenuRequested();
+    if (itsWorldAlaska->isEnabled()) { // Bonne pratique de vérifier si le bouton est actif
+        emit alaskaMenuRequested();
+    }
 }
 
 void ChooseWorldMenu::GoToParisMenu()
 {
+    // Ce slot pourrait être appelé si le monde "Paris" (visuellement USA) est débloqué
     qDebug() << "Slot GoToParisMenu called";
-    emit parisMenuRequested();
+    if (itsWorldParis->isEnabled()) { // Bonne pratique de vérifier si le bouton est actif
+        emit parisMenuRequested();
+    }
 }
 
 void ChooseWorldMenu::GoToGameMenu() // Correspond au bouton "BACK"
