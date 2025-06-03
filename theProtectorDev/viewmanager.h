@@ -36,14 +36,10 @@ private slots:
     void goToSettings();
     void goToQuit();
     void goToSaveMenu();
-    void goToBackSettings();
-    void goToBackSave();
     void goToChooseWorld();
-    void goToBackChooseWorld();
     void goToUpgradeCW();
-    void goToBackUpgrade();
+    void goToBack();
     void goToChooseLvlEgypt();
-    void goToBackChooseEgypt();
     void goToUpgradeE();
     void goToLvl11();
     void goToPause();
