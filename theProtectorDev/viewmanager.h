@@ -18,6 +18,7 @@ class ViewManager : public QWidget
 {
     Q_OBJECT
 private:
+    int parentMenuUI;
     ChooseLevelEgyptMenu *EgyptChoiceUI;
     ChooseWorldMenu *WorldChoiceUI;
     gameEgypt *EgyptGameUI;
@@ -32,6 +33,24 @@ private:
 
 private slots:
     void goToPlay();
+    void goToSettings();
+    void goToQuit();
+    void goToSaveMenu();
+    void goToBackSettings();
+    void goToBackSave();
+    void goToChooseWorld();
+    void goToBackChooseWorld();
+    void goToUpgradeCW();
+    void goToBackUpgrade();
+    void goToChooseLvlEgypt();
+    void goToBackChooseEgypt();
+    void goToUpgradeE();
+    void goToLvl11();
+    void goToPause();
+    void goToResume();
+    void goToQuitLvl();
+
+
 public:
     ViewManager(QWidget *parent = nullptr);
     ~ViewManager();
