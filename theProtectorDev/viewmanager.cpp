@@ -32,6 +32,8 @@ ViewManager::ViewManager(QWidget *parent)
     connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::goToUpgradeMenu, this, &ViewManager::goToUpgradeE);
     connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::levelSelected, this, &ViewManager::goToLvl11);
     connect(EgyptGameUI, &gameEgypt::goToPause, this, &ViewManager::goToPause);
+    connect(pausedUI, &pauseMenu::goToResumeGame, this, &ViewManager::goToResume);
+    connect(pausedUI, &pauseMenu::goToQuitLevel, this, &ViewManager::goToQuitLvl);
 
 }
 
@@ -139,4 +141,16 @@ void ViewManager::goToPause()
 {
     EgyptGameUI->close();
     pausedUI->show();
+}
+
+void ViewManager::goToResume()
+{
+    pausedUI->close();
+    EgyptGameUI->show();
+}
+
+void ViewManager::goToQuitLvl()
+{
+    pausedUI->close();
+    EgyptChoiceUI->show();
 }

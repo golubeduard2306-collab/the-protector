@@ -47,6 +47,8 @@ private slots:
     void goToUpgradeE();
     void goToLvl11();
     void goToPause();
+    void goToResume();
+    void goToQuitLvl();
 
 
 public:
