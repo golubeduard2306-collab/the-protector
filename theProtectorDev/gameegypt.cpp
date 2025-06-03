@@ -8,8 +8,8 @@
 gameEgypt::gameEgypt(QWidget *parent)
     : QWidget(parent)
 {
-    itsGame = new Game();
     setFixedSize(960, 540);
+    itsGame = new Game(width(), height());
     setAutoFillBackground(true); // Indispensable pour que la QPalette applique le fond
 
     // --- Configuration de l'arrière-plan avec l'image backEgypt ---

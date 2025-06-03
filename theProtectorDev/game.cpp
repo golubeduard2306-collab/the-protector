@@ -1,9 +1,9 @@
 #include "game.h"
 
-Game::Game(QObject *parent)
-    : QObject{parent}
+Game::Game(int LevelWidth, int LevelBottom, QObject *parent)
+    : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom)
 {
-    itsShip = new Ship(480, 510, 40, 20);
+    itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 30, 40, 20, itsLevelWidth);
     // Set up the game loop timer
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(gameloop()));
