@@ -1,98 +1,127 @@
-// playmenu.cpp
+// playMenu.cpp
 #include "playmenu.h"
 #include <QDebug> // Pour le débogage (utile pour vérifier le chargement des images)
 #include <QPixmap> // Pour charger des images
-#include <QPalette> //pour l'arrière plan
-
+#include <QPalette> // Pour l'arrière plan
+#include <QApplication> // Pour QApplication::quit() si besoin
+#include <QGridLayout> // <-- NOUVEAU : Pour superposer le GIF et le contenu
 
 playMenu::playMenu(QWidget *parent)
     : QWidget(parent) // Utilise la syntaxe QWidget(parent) plus commune
 {
-    // C'est ici que tu initialises les layouts et widgets.
-    // L'ordre est important : d'abord le layout principal, puis les widgets.
-    setFixedSize(960, 540);
-    mainLayout = new QVBoxLayout(this);
-    mainLayout->setAlignment(Qt::AlignCenter);
-    setLayout(mainLayout); // Définit ce layout comme le layout de playMenu
+    setFixedSize(960, 540); // Fixe la taille de la fenêtre
+    setAutoFillBackground(true); // Utile pour que la QPalette fonctionne si utilisée, ou pour la transparence de certains fonds.
 
-    // Initialise les widgets déclarés dans le .h
-    chooseMode = new QLabel(this);
-    storyMode = new QPushButton(this);
-    duoMode = new QPushButton(this);
-    endlessMode = new QPushButton(this);
+    // Initialise les widgets membres
+    backgroundGifLabel = new QLabel(this); // Le label pour le GIF
+    backgroundMovie = new QMovie(this);    // Le QMovie
 
-    // Prend tout l'arriere plan de l'image
-    setAutoFillBackground(true);
+    chooseMode = new QLabel(this); //
+    storyMode = new QPushButton(this); //
+    duoMode = new QPushButton(this); //
+    endlessMode = new QPushButton(this); //
 
-    // Appelle la méthode pour configurer les éléments visuels de la page
+
+
+    // 1. Crée un layout pour ton contenu actuel (titre, boutons)
+    mainLayout = new QVBoxLayout();
+    mainLayout->setAlignment(Qt::AlignCenter); // Centre les éléments verticalement
+
+    // 2. Crée un widget "conteneur" pour tes éléments de l'UI
+    QWidget *contentContainer = new QWidget(this);
+    contentContainer->setLayout(mainLayout); // Définit ton mainLayout comme layout de ce conteneur
+    contentContainer->setStyleSheet("background-color: transparent;"); // TRÈS IMPORTANT: Rend ce conteneur transparent pour voir le GIF derrière
+
+    // 3. Crée le QGridLayout qui va superposer le GIF et ton conteneur de contenu
+    QGridLayout *rootLayout = new QGridLayout(this);
+    rootLayout->setContentsMargins(0, 0, 0, 0); // Pas de marges pour le layout racine pour que le GIF prenne toute la place
+    rootLayout->setSpacing(0); // Pas d'espacement entre les cellules de la grille
+
+    // Ajoute le QLabel du GIF à la première cellule (0,0) du QGridLayout
+    rootLayout->addWidget(backgroundGifLabel, 0, 0);
+
+    // Ajoute le widget de contenu à la MÊME cellule (0,0) pour le superposer
+    rootLayout->addWidget(contentContainer, 0, 0);
+
+    // Définit ce QGridLayout comme le layout principal de ta fenêtre playMenu
+    setLayout(rootLayout);
+
+
+
     setupUi();
 }
 
 playMenu::~playMenu()
 {
-
 }
 
 
 void playMenu::setupUi()
 {
+    // --- Configuration du GIF de fond ---
+    QString gifPath = ":/images/images/gifbackstar.gif"; // Chemin de ton GIF dans le .qrc
+    backgroundMovie->setFileName(gifPath);
 
-    QString backgroundImagePath = ":/images/images/backMenuImage.jpg"; // Ton chemin de ressource
-    QPixmap backgroundPixmap(backgroundImagePath);
-
-    if (backgroundPixmap.isNull()) {
-        qWarning() << "ERREUR: L'image de fond n'a pas pu être chargée. Vérifiez le chemin et le .qrc :" << backgroundImagePath;
+    if (!backgroundMovie->isValid()) {
+        qWarning() << "ERREUR: Le GIF de fond n'a pas pu être chargé ou est invalide. Vérifiez le chemin et le .qrc :" << gifPath;
     } else {
-        // Redimensionne l'image pour qu'elle corresponde exactement à la taille fixe de ta fenêtre.
-        // Qt::KeepAspectRatioByExpanding garantit que l'image couvre toute la zone,
-        // et Qt::SmoothTransformation pour une meilleure qualité de redimensionnement.
-        QPixmap scaledPixmap = backgroundPixmap.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
-
-        QPalette palette;
-        palette.setBrush(QPalette::Window, scaledPixmap); // Applique le pixmap à la couleur de fond de la fenêtre
-        setPalette(palette); // Applique la palette à ton widget playMenu
+        backgroundGifLabel->setMovie(backgroundMovie);
+        backgroundGifLabel->setScaledContents(true); // Redimensionne le GIF pour remplir le label
+        backgroundMovie->start(); // Démarre l'animation du GIF
+        // backgroundGifLabel->show(); // Pas besoin de show() ici car il est déjà dans le layout
     }
 
 
-    // Label de titre
+    // --- Label de titre ---
     chooseMode->setText("CHOOSE YOUR GAMEMODE");
-    chooseMode->setStyleSheet("font-size: 48px; font-weight: bold; color: white; background-color: transparent;");
-    mainLayout->addWidget(chooseMode);
+    chooseMode->setStyleSheet("font-size: 48px; font-weight: bold; color: white; background-color: transparent;"); //
+    // mainLayout->addWidget(chooseMode); // Ceci est déjà géré par l'initialisation du contentOverlayLayout dans le constructeur
 
 
-
+    // --- Boutons ---
     storyMode->setText("STORY MODE");
     duoMode->setText("DUO MODE");
-    endlessMode->setText("ENDLESS MODE");
+    endlessMode->setText("ENDLESS MODE"); // Assure-toi que c'est bien "ENDLESS MODE" et non "DUO MODE"
 
     storyMode->setFixedSize(200, 50);
     duoMode->setFixedSize(200, 50);
     endlessMode->setFixedSize(200, 50);
 
-    mainLayout->addStretch();
-    mainLayout->addWidget(storyMode, 0, Qt::AlignCenter);
-    mainLayout->addStretch();
-    mainLayout->addWidget(duoMode, 0, Qt::AlignCenter);
-    mainLayout->addStretch(); //on ajoute des l'espace entre les boutons
-    mainLayout->addWidget(endlessMode, 0, Qt::AlignCenter);
-    mainLayout->addStretch();
+    // Style commun pour les boutons (fonds transparents)
+    QString buttonStyle = "QPushButton {"
+                          "background-color: transparent;"
+                          "color: white;"
+                          "border: 2px solid white;"
+                          "border-radius: 5px;"
+                          "}"
+                          "QPushButton:hover { background-color: rgba(255, 255, 255, 50); }"; // Léger éclaircissement au survol
+
+    storyMode->setStyleSheet(buttonStyle);
+    duoMode->setStyleSheet(buttonStyle);
+    endlessMode->setStyleSheet(buttonStyle);
+
+    // --- Ajout des widgets au mainLayout (qui est maintenant le layout de contentContainer) ---
+    // Ces lignes sont déplacées ici pour suivre la structure du nouveau contentContainer
+    mainLayout->addWidget(chooseMode, 0, Qt::AlignCenter); // Ajoute le titre
+    mainLayout->addStretch(); //
+    mainLayout->addWidget(storyMode, 0, Qt::AlignCenter); //
+    mainLayout->addStretch(); //
+    mainLayout->addWidget(duoMode, 0, Qt::AlignCenter); //
+    mainLayout->addStretch(); //
+    mainLayout->addWidget(endlessMode, 0, Qt::AlignCenter); //
+    mainLayout->addStretch(); //
+    mainLayout->addStretch(); //
 
 
-    // Quand storyMode est cliqué, il appelle le slot goToSaveMenuSignal()
+    // --- Connexions des signaux (comme avant) ---
     connect(storyMode, &QPushButton::clicked, this, &playMenu::goToSaveMenuSignal); //
-
-    // Quand duoMode est cliqué, il appelle le slot goToDuoMenuSignal()
     connect(duoMode, &QPushButton::clicked, this, &playMenu::goToDuoMenuSignal); //
-
-    // Quand endlessMode est cliqué, il appelle le slot goToEndlessMenuSignal()
     connect(endlessMode, &QPushButton::clicked, this, &playMenu::goToEndlessMenuSignal); //
 
-    connect(this, SIGNAL(SaveMenu()), this, SLOT(onSignalDetected()));
-
-
-
-
+    // connect(this, SIGNAL(SaveMenu()), this, SLOT(onSignalDetected())); //
 }
+
+// ... (Le reste des implémentations de slots est identique)
 
 void playMenu::goToSaveMenuSignal() {
     emit SaveMenu();
