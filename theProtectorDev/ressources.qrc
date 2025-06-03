@@ -3,6 +3,8 @@
         <file>images/backMenuImage.jpg</file>
         <file>images/backUpgradeMenu.jpg</file>
         <file>images/backEgypt.jpg</file>
+        <file>images/gifbackstar.gif</file>
+        <file>images/gifstartmenu.gif</file>
     </qresource>
     <qresource prefix="/new/prefix1"/>
 </RCC>
