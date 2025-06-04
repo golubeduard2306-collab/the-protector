@@ -3,11 +3,17 @@
 #define ASTEROID_H
 
 #include <QObject>
-#include <QRectF> // Pour la forme de l'astéroïde
+#include <QRectF>              // Pour la forme de l'astéroïde
 #include <QTimer>              // Pour le mouvement
 #include <QBrush>              // Pour la couleur
-#include <QGraphicsScene>      // Pour pouvoir se retirer de la scène
+#include <QGraphicsScene>
+#include <cmath> // pour sqrt()// Pour pouvoir se retirer de la scène
 
+// taille des niveaux
+
+const int GroundLvl = 540;
+const int HeightLvl = 0;
+const int WeightLvl = 960;
 
 class asteroid
 {
@@ -17,6 +23,13 @@ private:
     int pv;
     int xSpeed;
     int ySpeed;
+    QPointF position;
+    QPointF velocity;
+    float bounceFactor = 0.9;
+    float mass;
+
+    const float gravity = 1;
+    const float reboundHeight = 350;
 
 public:
     // Constructeur corrigé et complété :
@@ -28,9 +41,8 @@ public:
 
     void destroyAsteroid();
     void takeDamage(int damage);
-    void moveAsteroid();
+    void updateAsteroid();
     QRectF getQRectF();
-    //void updatePosition();
 
 
 

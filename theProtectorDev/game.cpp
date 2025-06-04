@@ -37,4 +37,5 @@ void Game::gameloop()
 {
     qDebug("itsUpdate");
     itsShip->updatePosition();
+    itsAsteroid->updateAsteroid();
 }
