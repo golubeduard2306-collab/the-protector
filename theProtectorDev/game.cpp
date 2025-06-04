@@ -10,11 +10,8 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     itsAsteroidTimer = new QTimer(this);
     connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloopShip()));
     connect(itsAsteroidTimer, SIGNAL(timeout()), this, SLOT(gameloopAsteroid()));
-<<<<<<< HEAD
-    itsAsteroidTimer->start(30);
-=======
+
     itsAsteroidTimer->start(20);
->>>>>>> DEV
     setupLevel(level);
 }
 
