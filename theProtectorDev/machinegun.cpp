@@ -1,13 +1,24 @@
 #include "machinegun.h"
 
 
-MachineGun::MachineGun(int shootSpeed, int damage, int canon)
-    : itsShootSpeed(shootSpeed), itsDamage(damage), itsCanon(canon)
+MachineGun::MachineGun(int shootSpeed, int damage, int canon, Ship* ship)
+    : itsShootSpeed(shootSpeed), itsDamage(damage), itsCanon(canon), itsShip(ship)
 {
 
 }
 
 void MachineGun::shoot()
 {
-    // itsBullet.x() = itsShip.x();
+    // On récupère la position du vaisseau
+    QRect shipRect = itsShip->getRect();
+    int bulletX = shipRect.x() + shipRect.width() / 2;  // Milieu du vaisseau
+    int bulletY = shipRect.y();
+
+    bullet* newBullet = new bullet(bulletX, bulletY);
+    itsBullets.push_back(newBullet);
+}
+
+const std::vector<bullet*>& MachineGun::getBullets() const
+{
+    return itsBullets;
 }

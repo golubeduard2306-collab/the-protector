@@ -9,8 +9,7 @@ private:
     QRect itsBullet;
     int width  = 2;
     int height = 4;
-    int itsDamage;
-    int itsYSpeed = 2;
+    int itsYSpeed = -2;
 
 
 
