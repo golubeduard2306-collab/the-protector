@@ -1,5 +1,4 @@
 #include "ship.h"
-#include "iostream"
 
 Ship::Ship(int aX, int aY, int aWidth, int aHeight, int levelWidth)
     : itsShip(aX, aY, aWidth, aHeight), itsLevelWidth(levelWidth)
