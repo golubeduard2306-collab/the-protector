@@ -14,7 +14,7 @@ class gameEgypt : public QWidget
     Q_OBJECT
 public:
     explicit gameEgypt(QWidget *parent = nullptr);
-    void startGame();
+    void startGame(int lvl);
     void restartGame();
 
 protected:
