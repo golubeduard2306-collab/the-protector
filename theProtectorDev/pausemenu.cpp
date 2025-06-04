@@ -39,3 +39,10 @@ void pauseMenu::quitLevelSignal()
 {
     emit goToQuitLevel();
 }
+
+void pauseMenu::keyPressEvent(QKeyEvent *event) {
+    if (event->key() == Qt::Key_Escape) {
+        // qDebug() << "Escape pressé !";
+        emit goToResumeGame();
+    }
+}
