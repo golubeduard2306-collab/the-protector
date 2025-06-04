@@ -101,11 +101,14 @@ void gameEgypt::drawShip(QPainter * aPainter)
 }
 
 
-void gameEgypt::drawAsteroid(QPainter * aPainter)
+void gameEgypt::drawAsteroid(QPainter* aPainter)
 {
     aPainter->setPen(Qt::red);
     aPainter->setBrush(Qt::red);
 
-    aPainter->drawEllipse(itsGame->getItsAsteroid()->getQRectF());
+    for (asteroid* ast : *itsGame->getItsAsteroids())
+    {
+        if (ast)
+            aPainter->drawEllipse(ast->getQRectF());
+    }
 }
-

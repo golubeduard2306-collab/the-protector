@@ -9,30 +9,7 @@ asteroid::asteroid(AsteroidSize size, int hp) : pv(hp)
     if(size == LARGE) {
         std::random_device rd;
         std::mt19937 gen(rd());
-        std::uniform_int_distribution<> disY(-200, -50);
-
-        int spawnYAleatoire = disY(gen);
-
-        int initialY = spawnYAleatoire;
-
-        std::uniform_int_distribution<> disX(0, 960);
-
-        int spawnXAleatoire = disX(gen);
-
-        int initialX = spawnXAleatoire;
-
-
-        std::uniform_int_distribution<> disXSpeed(5, 20);
-
-        int speedXAleatoire = disXSpeed(gen);
-        xSpeed = speedXAleatoire;
-        itsAsteroid = QRectF(initialX, initialY, size, size);
-    }
-
-    if(size == MEDIUM) {
-        std::random_device rd;
-        std::mt19937 gen(rd());
-        std::uniform_int_distribution<> disY(-100, 0);
+        std::uniform_int_distribution<> disY(-110, -100);
 
         int spawnYAleatoire = disY(gen);
 
@@ -45,7 +22,30 @@ asteroid::asteroid(AsteroidSize size, int hp) : pv(hp)
         int initialX = spawnXAleatoire;
 
 
-        std::uniform_int_distribution<> disXSpeed(3, 15);
+        std::uniform_int_distribution<> disXSpeed(5, 10);
+
+        int speedXAleatoire = disXSpeed(gen);
+        xSpeed = speedXAleatoire;
+        itsAsteroid = QRectF(initialX, initialY, size, size);
+    }
+
+    if(size == MEDIUM) {
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_int_distribution<> disY(-110, -100);
+
+        int spawnYAleatoire = disY(gen);
+
+        int initialY = spawnYAleatoire;
+
+        std::uniform_int_distribution<> disX(300, 660);
+
+        int spawnXAleatoire = disX(gen);
+
+        int initialX = spawnXAleatoire;
+
+
+        std::uniform_int_distribution<> disXSpeed(8, 12);
 
         int speedXAleatoire = disXSpeed(gen);
         xSpeed = speedXAleatoire;
@@ -55,20 +55,20 @@ asteroid::asteroid(AsteroidSize size, int hp) : pv(hp)
     if(size == SMALL) {
         std::random_device rd;
         std::mt19937 gen(rd());
-        std::uniform_int_distribution<> disY(-200, -50);
+        std::uniform_int_distribution<> disY(-110, -100);
 
         int spawnYAleatoire = disY(gen);
 
         int initialY = spawnYAleatoire;
 
-        std::uniform_int_distribution<> disX(0, 960);
+        std::uniform_int_distribution<> disX(300, 660);
 
         int spawnXAleatoire = disX(gen);
 
         int initialX = spawnXAleatoire;
 
 
-        std::uniform_int_distribution<> disXSpeed(20, 35);
+        std::uniform_int_distribution<> disXSpeed(8, 15);
 
         int speedXAleatoire = disXSpeed(gen);
         xSpeed = speedXAleatoire;
