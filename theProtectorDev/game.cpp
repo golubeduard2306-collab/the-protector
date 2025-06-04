@@ -7,9 +7,10 @@ Game::Game(int LevelWidth, int LevelBottom, QObject *parent)
     itsAsteroid = new asteroid(460, 120, 100, 15, 15, 3);
     // Set up the game loop timer
     itsShipTimer = new QTimer(this);
-    connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloop()));
-    itsShipTimer->start(1); // Start the game loop with a 10 ms interval
-
+    itsAsteroidTimer = new QTimer(this);
+    connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloopShip()));
+    connect(itsAsteroidTimer, SIGNAL(timeout()), this, SLOT(gameloopAsteroid()));
+    itsAsteroidTimer->start(20);
 }
 
 Ship* Game::getItsShip()
@@ -23,19 +24,38 @@ asteroid* Game::getItsAsteroid()
     return itsAsteroid;
 }
 
-void Game::setItsMoveLeft(bool aValue)
+void Game::moveLeft(bool itsAction)
 {
-    itsMoveLeft = aValue;
+    if(itsAction)
+    {
+        itsShipTimer->start(3); // Start the game loop with a 10 ms interval
+    }
+    else
+    {
+        itsShipTimer->stop();
+    }
+    itsShip->moveLeft(itsAction);
 }
 
-void Game::setItsMoveRight(bool aValue)
+void Game::moveRight(bool itsAction)
 {
-    itsMoveRight = aValue;
+    if(itsAction)
+    {
+        itsShipTimer->start(3); // Start the game loop with a 10 ms interval
+    }
+    else
+    {
+        itsShipTimer->stop();
+    }
+    itsShip->moveRight(itsAction);
 }
 
-void Game::gameloop()
+void Game::gameloopShip()
 {
-    qDebug("itsUpdate");
     itsShip->updatePosition();
+}
+
+void Game::gameloopAsteroid()
+{
     itsAsteroid->updateAsteroid();
 }

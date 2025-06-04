@@ -14,6 +14,7 @@ private:
     Ship *itsShip;
     asteroid *itsAsteroid;
     QTimer* itsShipTimer;
+    QTimer* itsAsteroidTimer;
     int itsLevelWidth;
     int itsLevelBottom;
 
@@ -25,7 +26,8 @@ public:
     void moveRight(bool itsAction);
 
 private slots:
-    void gameloop();
+    void gameloopShip();
+    void gameloopAsteroid();
 };
 
 #endif // GAME_H

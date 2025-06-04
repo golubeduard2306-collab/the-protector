@@ -35,7 +35,7 @@ void gameEgypt::startGame()
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
-    itsTimer->start(17); // Update every 40 milliseconds. 25 times per second
+    itsTimer->start(10); // Update every 40 milliseconds. 25 times per second
 }
 
 void gameEgypt::restartGame()
@@ -57,13 +57,11 @@ void gameEgypt::keyPressEvent(QKeyEvent *event) {
     }
     if (event->key() == Qt::Key_Right) {
         // qDebug() << "Right pressé !";
-        itsGame->getItsShip()->moveRight(true);
-        itsGame->setItsMoveRight(true);
+        itsGame->moveRight(true);
     }
     if (event->key() == Qt::Key_Left) {
         // qDebug() << "Left pressé !";
-        itsGame->getItsShip()->moveLeft(true);
-        itsGame->setItsMoveLeft(true);
+        itsGame->moveLeft(true);
     }
 }
 
@@ -76,13 +74,11 @@ void gameEgypt::keyReleaseEvent(QKeyEvent *event)
 {
     if (event->key() == Qt::Key_Left)
     {
-        itsGame->getItsShip()->moveLeft(false);
-        itsGame->setItsMoveLeft(0);
+        itsGame->moveLeft(false);
     }
     if (event->key() == Qt::Key_Right)
     {
-        itsGame->getItsShip()->moveRight(false);
-        itsGame->setItsMoveRight(0);
+        itsGame->moveRight(false);
     }
 }
 
