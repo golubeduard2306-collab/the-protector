@@ -11,6 +11,7 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloopShip()));
     connect(itsAsteroidTimer, SIGNAL(timeout()), this, SLOT(gameloopAsteroid()));
     itsAsteroidTimer->start(20);
+    setupLevel(level);
 }
 
 Ship* Game::getItsShip()
@@ -76,13 +77,28 @@ void Game::setupLevel(int level)
         itsAsteroidVector[4] = new asteroid(LARGE, 10);
         break;
     case 2:
-
+        itsAsteroidVector.resize(5);
+        itsAsteroidVector[0] = new asteroid(LARGE, 100);
+        itsAsteroidVector[1] = new asteroid(MEDIUM, 50);
+        itsAsteroidVector[2] = new asteroid(MEDIUM, 50);
+        itsAsteroidVector[3] = new asteroid(SMALL, 20);
+        itsAsteroidVector[4] = new asteroid(LARGE, 10);
         break;
     case 3:
-
+        itsAsteroidVector.resize(5);
+        itsAsteroidVector[0] = new asteroid(SMALL, 7);
+        itsAsteroidVector[1] = new asteroid(LARGE, 70);
+        itsAsteroidVector[2] = new asteroid(LARGE, 50);
+        itsAsteroidVector[3] = new asteroid(LARGE, 60);
+        itsAsteroidVector[4] = new asteroid(MEDIUM, 5);
         break;
     case 4:
-
+        itsAsteroidVector.resize(5);
+        itsAsteroidVector[0] = new asteroid(MEDIUM, 20);
+        itsAsteroidVector[1] = new asteroid(MEDIUM, 50);
+        itsAsteroidVector[2] = new asteroid(MEDIUM, 70);
+        itsAsteroidVector[3] = new asteroid(MEDIUM, 100);
+        itsAsteroidVector[4] = new asteroid(MEDIUM, 150);
         break;
     case 5:
 

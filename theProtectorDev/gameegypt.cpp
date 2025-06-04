@@ -29,9 +29,9 @@ gameEgypt::gameEgypt(QWidget *parent)
     // --- Fin de la configuration de l'arrière-plan ---
 }
 
-void gameEgypt::startGame()
+void gameEgypt::startGame(int lvl)
 {
-    itsGame = new Game(width(), height(), 1);
+    itsGame = new Game(width(), height(), lvl);
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
