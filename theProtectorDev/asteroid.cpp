@@ -9,19 +9,48 @@ asteroid::asteroid(float initialX, float initialY, int size, int speedX, int spe
 
 }
 
+void asteroid::updateAsteroid() {
+    // La gravité s'applique toujours (accélère vers le bas)
+    ySpeed += gravity;
 
-void asteroid::updateAsteroid()
-{
-    // velocity = std::sqrt(2 * gravity * itsAsteroid.x());
-    //double speed = qSqrt(2 * gravity * itsAsteroid.y());
-    velocity = QPointF(0, 2);
+    // Déplacer l'astéroïde en X et Y
+    itsAsteroid.moveLeft(itsAsteroid.left() + xSpeed);
+    itsAsteroid.moveTop(itsAsteroid.top() + ySpeed);
 
-    QPointF currentTopLeft = itsAsteroid.topLeft();
-    QPointF newTopLeft = currentTopLeft + velocity;
+    // Collision avec les murs gauche et droit
+    if (itsAsteroid.left() <= 0) {
+        itsAsteroid.moveLeft(0);
+        xSpeed = -xSpeed;
+    }
+    else if (itsAsteroid.right() >= WeightLvl) {
+        itsAsteroid.moveRight(WeightLvl);
+        xSpeed = -xSpeed;
+    }
 
-    itsAsteroid.moveTo(newTopLeft);
+    // Collision avec le sol
+    if (itsAsteroid.bottom() >= GroundLvl) {
+        itsAsteroid.moveBottom(GroundLvl);
+
+        // Calculer si on peut encore atteindre la hauteur cible
+        float vitesseNecessaire = sqrt(2 * gravity * reboundHeight);
+
+        if (abs(ySpeed) > vitesseNecessaire) {
+            // Rebond normal avec amortissement
+            ySpeed = -ySpeed * bounceFactor;
+        } else {
+            // Rebond parfait vers la hauteur cible
+            ySpeed = -vitesseNecessaire;
+        }
+
+
+    }
+
+    // Collision avec le plafond (optionnel)
+    if (itsAsteroid.top() <= HeightLvl) {
+        itsAsteroid.moveTop(HeightLvl);
+        ySpeed = abs(ySpeed) * bounceFactor;  // Rebond vers le bas
+    }
 }
-
 
 
 void asteroid::takeDamage(int damage)

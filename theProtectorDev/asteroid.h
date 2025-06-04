@@ -11,8 +11,8 @@
 
 // taille des niveaux
 
-const int GroundLvl = 0;
-const int HeightLvl = 540;
+const int GroundLvl = 540;
+const int HeightLvl = 0;
 const int WeightLvl = 960;
 
 class asteroid
@@ -25,9 +25,11 @@ private:
     int ySpeed;
     QPointF position;
     QPointF velocity;
+    float bounceFactor = 0.9;
+    float mass;
 
-    const float gravity = 9.8; // 9.8 gravité terrestre
-    const float reboundHeight = 500;
+    const float gravity = 1;
+    const float reboundHeight = 350;
 
 public:
     // Constructeur corrigé et complété :
