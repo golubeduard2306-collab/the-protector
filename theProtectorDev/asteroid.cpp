@@ -1,10 +1,79 @@
 #include "asteroid.h"
-#include <QDebug> // Optionnel, pour les messages de débogage
+#include <QDebug>
 
-// Définition du constructeur corrigée
-asteroid::asteroid(float initialX, float initialY, int size, int speedX, int speedY, int hp)
-    : itsAsteroid(initialX, initialY, size, size), pv(hp), xSpeed(speedX), ySpeed(speedY)
+
+asteroid::asteroid(AsteroidSize size, int hp) : pv(hp)
 {
+
+
+    if(size == LARGE) {
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_int_distribution<> disY(-110, -100);
+
+        int spawnYAleatoire = disY(gen);
+
+        int initialY = spawnYAleatoire;
+
+        std::uniform_int_distribution<> disX(300, 660);
+
+        int spawnXAleatoire = disX(gen);
+
+        int initialX = spawnXAleatoire;
+
+
+        std::uniform_int_distribution<> disXSpeed(5, 10);
+
+        int speedXAleatoire = disXSpeed(gen);
+        xSpeed = speedXAleatoire;
+        itsAsteroid = QRectF(initialX, initialY, size, size);
+    }
+
+    if(size == MEDIUM) {
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_int_distribution<> disY(-110, -100);
+
+        int spawnYAleatoire = disY(gen);
+
+        int initialY = spawnYAleatoire;
+
+        std::uniform_int_distribution<> disX(300, 660);
+
+        int spawnXAleatoire = disX(gen);
+
+        int initialX = spawnXAleatoire;
+
+
+        std::uniform_int_distribution<> disXSpeed(8, 12);
+
+        int speedXAleatoire = disXSpeed(gen);
+        xSpeed = speedXAleatoire;
+        itsAsteroid = QRectF(initialX, initialY, size, size);
+    }
+
+    if(size == SMALL) {
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_int_distribution<> disY(-110, -100);
+
+        int spawnYAleatoire = disY(gen);
+
+        int initialY = spawnYAleatoire;
+
+        std::uniform_int_distribution<> disX(300, 660);
+
+        int spawnXAleatoire = disX(gen);
+
+        int initialX = spawnXAleatoire;
+
+
+        std::uniform_int_distribution<> disXSpeed(8, 15);
+
+        int speedXAleatoire = disXSpeed(gen);
+        xSpeed = speedXAleatoire;
+        itsAsteroid = QRectF(initialX, initialY, size, size);
+    }
 
 
 }
@@ -46,10 +115,10 @@ void asteroid::updateAsteroid() {
     }
 
     // Collision avec le plafond (optionnel)
-    if (itsAsteroid.top() <= HeightLvl) {
-        itsAsteroid.moveTop(HeightLvl);
-        ySpeed = abs(ySpeed) * bounceFactor;  // Rebond vers le bas
-    }
+    // if (itsAsteroid.top() <= HeightLvl) {
+    //     itsAsteroid.moveTop(HeightLvl);
+    //     ySpeed = abs(ySpeed) * bounceFactor;  // Rebond vers le bas
+    // }
 }
 
 
@@ -62,6 +131,7 @@ void asteroid::takeDamage(int damage)
     //     destroyAsteroid();
     // }
 }
+
 
 QRectF asteroid::getQRectF()
 {
