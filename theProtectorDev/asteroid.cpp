@@ -6,6 +6,26 @@ asteroid::asteroid(float initialX, float initialY, int size, int speedX, int spe
     : itsAsteroid(initialX, initialY, size, size), pv(hp), xSpeed(speedX), ySpeed(speedY)
 {
 
+    switch(level){
+    case 1:
+        size = 25;
+        reboundHeight = 300;
+
+        break;
+
+    case 2:
+        size = 50;
+        reboundHeight = 350;
+
+        break;
+
+    case 3:
+        size = 100;
+        reboundHeight = 400;
+
+        break;
+    }
+
 
 }
 
@@ -62,6 +82,7 @@ void asteroid::takeDamage(int damage)
     //     destroyAsteroid();
     // }
 }
+
 
 QRectF asteroid::getQRectF()
 {

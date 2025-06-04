@@ -23,13 +23,15 @@ private:
     int pv;
     int xSpeed;
     int ySpeed;
+    int size;
+    int level;
     QPointF position;
     QPointF velocity;
     float bounceFactor = 0.9;
     float mass;
 
     const float gravity = 1;
-    const float reboundHeight = 350;
+    float reboundHeight = 350;
 
 public:
     // Constructeur corrigé et complété :
