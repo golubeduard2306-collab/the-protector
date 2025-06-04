@@ -260,15 +260,32 @@ QGroupBox* UpgradeMenu::createVesselUpgradesGroup_Internal() {
 QGroupBox* UpgradeMenu::createArmamentUpgradesGroup_Internal() {
     QGroupBox *armamentGroup = new QGroupBox("ARMEMENT", this);
     armamentGroup->setStyleSheet("QGroupBox { font-size: 14pt; font-weight: bold; color: white; border: 2px solid white; border-radius: 8px; margin-top: 1ex; padding-top: 15px; background-color: rgba(0,0,0,0.3);} QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top center; padding: 0 10px; background-color: #333;}");
-    QVBoxLayout *armamentMainLayout = new QVBoxLayout(armamentGroup);
 
-    QLabel* placeholder = new QLabel("Améliorations d'armement à venir...", armamentGroup);
-    placeholder->setAlignment(Qt::AlignCenter);
-    placeholder->setStyleSheet("font-size: 10pt; color: #aaa; background-color: transparent;");
-    armamentMainLayout->addWidget(placeholder);
+    QVBoxLayout *armamentMainLayout = new QVBoxLayout(armamentGroup);
+    armamentMainLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
+    armamentMainLayout->setSpacing(15);
+
+    // Vider la liste au cas où cette fonction serait appelée plusieurs fois (peu probable ici mais bonne pratique)
+    weaponChoiceButtons_st.clear();
+
+    // Instanciation des boutons de CHOIX D'ARME avec UpgradeNodeButton
+    // Le texte sera formaté pour aller sur plusieurs lignes si besoin par le constructeur de UpgradeNodeButton
+    vaisseauWeaponChoiceButton = new UpgradeNodeButton("Arme Vaisseau", armamentGroup); // Texte adapté
+    armamentMainLayout->addWidget(vaisseauWeaponChoiceButton, 0, Qt::AlignCenter);
+    connect(vaisseauWeaponChoiceButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::vaisseauWeaponChoiceClicked);
+    weaponChoiceButtons_st.append(vaisseauWeaponChoiceButton); // Ajout à la liste
+
+    machineGunWeaponChoiceButton = new UpgradeNodeButton("Mitrailleuse", armamentGroup);
+    armamentMainLayout->addWidget(machineGunWeaponChoiceButton, 0, Qt::AlignCenter);
+    connect(machineGunWeaponChoiceButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::machineGunWeaponChoiceClicked);
+    weaponChoiceButtons_st.append(machineGunWeaponChoiceButton); // Ajout à la liste
+
+    // TODO: Si tu ajoutes d'autres boutons de choix d'arme, crée-les comme UpgradeNodeButton
+    //       et ajoute-les à armamentMainLayout et à la liste weaponChoiceButtons_st.
+
+    armamentMainLayout->addStretch();
 
     armamentGroup->setLayout(armamentMainLayout);
-    armamentGroup->setMinimumWidth(150);
     armamentGroup->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     return armamentGroup;
 }
@@ -304,9 +321,35 @@ void UpgradeMenu::setupSkillTreeUI(QVBoxLayout* targetLayout)
 }
 
 
+void UpgradeMenu::vaisseauWeaponChoiceClicked() {
+    // Désélectionner tous les boutons de choix d'arme
+    for (UpgradeNodeButton* btn : weaponChoiceButtons_st) {
+        if (btn) { // Sécurité au cas où un pointeur serait nul
+            btn->setPurchased(false); // Utilise l'état "non acheté" pour "non sélectionné"
+        }
+    }
+    // Sélectionner le bouton cliqué
+    if (vaisseauWeaponChoiceButton) {
+        vaisseauWeaponChoiceButton->setPurchased(true); // Utilise l'état "acheté" (vert) pour "sélectionné"
+    }
+    qDebug("Choix 'Arme Vaisseau' sélectionné !");
+    // TODO: Logique pour afficher les améliorations de l'arme du vaisseau
+}
 
-
-
+void UpgradeMenu::machineGunWeaponChoiceClicked() {
+    // Désélectionner tous les boutons de choix d'arme
+    for (UpgradeNodeButton* btn : weaponChoiceButtons_st) {
+        if (btn) {
+            btn->setPurchased(false);
+        }
+    }
+    // Sélectionner le bouton cliqué
+    if (machineGunWeaponChoiceButton) {
+        machineGunWeaponChoiceButton->setPurchased(true);
+    }
+    qDebug("Choix 'Mitrailleuse' sélectionné !");
+    // TODO: Logique pour afficher les améliorations de la mitrailleuse
+}
 
 
 

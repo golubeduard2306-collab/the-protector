@@ -56,7 +56,9 @@ private:
     UpgradeNodeButton *speedTier4Button_st;
 
     // Colonne ARME (préparation)
-    // TODO: Déclarer les boutons pour ARMEMENT ici
+    UpgradeNodeButton *vaisseauWeaponChoiceButton; // Renommé pour plus de clarté
+    UpgradeNodeButton *machineGunWeaponChoiceButton; // Renommé pour plus de clarté
+    QList<UpgradeNodeButton*> weaponChoiceButtons_st; // <<< AJOUT : Liste pour gérer la sélection exclusive
 
     // Méthode pour configurer l'UI
     void setupUi();
@@ -84,6 +86,9 @@ private slots:
     void onSpeedTier2_st_Clicked();
     void onSpeedTier3_st_Clicked();
     void onSpeedTier4_st_Clicked();
+
+    void vaisseauWeaponChoiceClicked();  // Renommé pour correspondre au bouton
+    void machineGunWeaponChoiceClicked();
 signals:
     // Signal pour revenir à la page précédente (ex: menu principal ou écran de jeu)
     void backToPreviousPage();
