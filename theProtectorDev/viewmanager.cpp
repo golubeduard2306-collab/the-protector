@@ -92,10 +92,12 @@ void ViewManager::goToBack()
     case 0:
         upgradeUI->close();
         WorldChoiceUI->show();
+        parentMenuUI = 5;
         break;
     case 1:
         upgradeUI->close();
         EgyptChoiceUI->show();
+        parentMenuUI = 6;
         break;
     case 2:
         playedUI->close();
