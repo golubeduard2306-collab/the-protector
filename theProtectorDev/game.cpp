@@ -4,7 +4,7 @@ Game::Game(int LevelWidth, int LevelBottom, QObject *parent)
     : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom)
 {
     itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 30, 40, 20, itsLevelWidth);
-    itsAsteroid = new asteroid(460, 270, 100, 15, 15, 3);
+    itsAsteroid = new asteroid(460, 120, 100, 15, 15, 3);
     // Set up the game loop timer
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(gameloop()));

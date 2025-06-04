@@ -6,12 +6,21 @@
 #include <QVBoxLayout>
 #include <QPushButton>
 #include <QDebug>
+#include <QKeyEvent>
 
 class pauseMenu : public QWidget
 {
     Q_OBJECT
 public:
     explicit pauseMenu(QWidget *parent = nullptr);
+
+protected:
+    /**
+     * @brief Overrides the key press event to handle user input.
+     *
+     * @param event The key event.
+     */
+    void keyPressEvent(QKeyEvent * event) override;
 
 private:
     QPushButton *resumeButton;
