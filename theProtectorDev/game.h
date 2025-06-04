@@ -17,15 +17,17 @@ private:
     QTimer* itsAsteroidTimer;
     int itsLevelWidth;
     int itsLevelBottom;
+    int itsLevel;
     std::vector<asteroid *> itsAsteroidVector;
 
 public:
-    Game(int LevelWidth, int LevelBottom, QObject *parent = nullptr);
+    Game(int LevelWidth, int LevelBottom, int level, QObject *parent = nullptr);
     Ship *getItsShip();
     asteroid *getItsAsteroid();
     void moveLeft(bool itsAction);
     void moveRight(bool itsAction);
     std::vector<asteroid *> *getItsAsteroids() const;
+    void setupLevel(int level);
 
 
 private slots:

@@ -1,27 +1,16 @@
 #include "game.h"
 
-Game::Game(int LevelWidth, int LevelBottom, QObject *parent)
-    : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom)
+Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
+    : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level)
 {
     itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 30, 40, 20, itsLevelWidth);
-<<<<<<< HEAD
-    itsAsteroid = new asteroid(460, -120, 100, 15, 15, 3);
-=======
->>>>>>> DEV
+
     // Set up the game loop timer
     itsShipTimer = new QTimer(this);
     itsAsteroidTimer = new QTimer(this);
     connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloopShip()));
     connect(itsAsteroidTimer, SIGNAL(timeout()), this, SLOT(gameloopAsteroid()));
     itsAsteroidTimer->start(20);
-
-    itsAsteroidVector.resize(5);;
-
-    for(size_t i = 0; i < itsAsteroidVector.size(); i++)
-    {
-        itsAsteroidVector[i] = new asteroid(MEDIUM, 10);
-    }
-
 }
 
 Ship* Game::getItsShip()
@@ -73,3 +62,54 @@ void Game::gameloopAsteroid()
         ast->updateAsteroid();
     }
 }
+
+void Game::setupLevel(int level)
+{
+    itsAsteroidVector.clear();
+    switch (level) {
+    case 1:
+        itsAsteroidVector.resize(5);
+        itsAsteroidVector[0] = new asteroid(MEDIUM, 20);
+        itsAsteroidVector[1] = new asteroid(MEDIUM, 50);
+        itsAsteroidVector[2] = new asteroid(SMALL, 10);
+        itsAsteroidVector[3] = new asteroid(SMALL, 20);
+        itsAsteroidVector[4] = new asteroid(LARGE, 10);
+        break;
+    case 2:
+
+        break;
+    case 3:
+
+        break;
+    case 4:
+
+        break;
+    case 5:
+
+        break;
+    default:
+        break;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
