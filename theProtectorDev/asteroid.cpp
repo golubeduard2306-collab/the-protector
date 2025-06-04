@@ -4,7 +4,7 @@
 
 asteroid::asteroid(AsteroidSize size, int hp) : pv(hp)
 {
-
+    // valeur aleatoire pour l'apparition des asteroide et leurs vitesse X
 
     if(size == LARGE) {
         std::random_device rd;

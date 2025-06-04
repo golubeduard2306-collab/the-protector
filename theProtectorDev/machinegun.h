@@ -1,6 +1,7 @@
 #ifndef MACHINEGUN_H
 #define MACHINEGUN_H
 #include <ship.h>
+#include <bullet.h>
 
 class MachineGun
 {
