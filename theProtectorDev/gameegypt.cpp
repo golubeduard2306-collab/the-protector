@@ -32,7 +32,7 @@ gameEgypt::gameEgypt(QWidget *parent)
 void gameEgypt::startGame(int lvl)
 {
     itsGame = new Game(width(), height(), lvl);
-
+    itsLevel = lvl;
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
     itsTimer->start(10); // Update every 40 milliseconds. 25 times per second
@@ -43,7 +43,7 @@ void gameEgypt::restartGame()
     delete itsGame;
     delete itsTimer;
 
-    itsGame = new Game(width(), height(), 1);
+    itsGame = new Game(width(), height(), itsLevel);
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
@@ -90,6 +90,7 @@ void gameEgypt::paintEvent(QPaintEvent *event)
 
     drawShip(&painter);
     drawAsteroid(&painter);
+    drawTitanBoss(&painter);
 }
 
 void gameEgypt::drawShip(QPainter * aPainter)
@@ -111,4 +112,12 @@ void gameEgypt::drawAsteroid(QPainter* aPainter)
         if (ast)
             aPainter->drawEllipse(ast->getQRectF());
     }
+}
+
+void gameEgypt::drawTitanBoss(QPainter *aPainter)
+{
+    aPainter->setPen(Qt::blue);
+    aPainter->setBrush(Qt::blue);
+
+    aPainter->drawEllipse(itsGame->getItsTitanBoss()->getItsTitanBoss());
 }

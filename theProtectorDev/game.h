@@ -6,6 +6,7 @@
 #include <vector>
 #include "ship.h"
 #include "asteroid.h"
+#include "titanboss.h"
 
 
 class Game : public QObject
@@ -13,6 +14,7 @@ class Game : public QObject
     Q_OBJECT
 private:
     Ship *itsShip;
+    TitanBoss *itsTitanBoss;
     QTimer* itsShipTimer;
     QTimer* itsAsteroidTimer;
     int itsLevelWidth;
@@ -23,7 +25,7 @@ private:
 public:
     Game(int LevelWidth, int LevelBottom, int level, QObject *parent = nullptr);
     Ship *getItsShip();
-    asteroid *getItsAsteroid();
+    TitanBoss *getItsTitanBoss();
     void moveLeft(bool itsAction);
     void moveRight(bool itsAction);
     std::vector<asteroid *> *getItsAsteroids() const;

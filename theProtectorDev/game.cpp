@@ -23,7 +23,10 @@ std::vector<asteroid *> *Game::getItsAsteroids() const {
     return const_cast<std::vector<asteroid *>*>(&itsAsteroidVector);
 }
 
-
+TitanBoss* Game::getItsTitanBoss()
+{
+    return itsTitanBoss;
+}
 
 void Game::moveLeft(bool itsAction)
 {
@@ -101,7 +104,7 @@ void Game::setupLevel(int level)
         itsAsteroidVector[4] = new asteroid(MEDIUM, 150);
         break;
     case 5:
-
+        itsTitanBoss = new TitanBoss();
         break;
     default:
         break;
