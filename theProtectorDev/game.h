@@ -13,7 +13,7 @@ class Game : public QObject
 private:
     Ship *itsShip;
     asteroid *itsAsteroid;
-    QTimer* itsTimer;
+    QTimer* itsShipTimer;
     int itsLevelWidth;
     int itsLevelBottom;
 
@@ -21,6 +21,8 @@ public:
     Game(int LevelWidth, int LevelBottom, QObject *parent = nullptr);
     Ship *getItsShip();
     asteroid *getItsAsteroid();
+    void moveLeft(bool itsAction);
+    void moveRight(bool itsAction);
 
 private slots:
     void gameloop();
