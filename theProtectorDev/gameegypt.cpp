@@ -9,7 +9,6 @@ gameEgypt::gameEgypt(QWidget *parent)
     : QWidget(parent)
 {
     setFixedSize(960, 540);
-    itsGame = new Game(width(), height());
     setAutoFillBackground(true); // Indispensable pour que la QPalette applique le fond
 
     // --- Configuration de l'arrière-plan avec l'image backEgypt ---
@@ -28,6 +27,24 @@ gameEgypt::gameEgypt(QWidget *parent)
         setPalette(palette); // Applique cette palette à ton widget gameEgypt
     }
     // --- Fin de la configuration de l'arrière-plan ---
+}
+
+void gameEgypt::startGame()
+{
+    itsGame = new Game(width(), height());
+
+    itsTimer = new QTimer(this);
+    connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
+    itsTimer->start(10); // Update every 40 milliseconds. 25 times per second
+}
+
+void gameEgypt::restartGame()
+{
+    delete itsGame;
+    delete itsTimer;
+
+    itsGame = new Game(width(), height());
+
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
     itsTimer->start(17); // Update every 40 milliseconds. 25 times per second
@@ -40,11 +57,11 @@ void gameEgypt::keyPressEvent(QKeyEvent *event) {
     }
     if (event->key() == Qt::Key_Right) {
         // qDebug() << "Right pressé !";
-        itsGame->getItsShip()->moveRight(true);
+        itsGame->moveRight(true);
     }
     if (event->key() == Qt::Key_Left) {
         // qDebug() << "Left pressé !";
-        itsGame->getItsShip()->moveLeft(true);
+        itsGame->moveLeft(true);
     }
 }
 
@@ -57,11 +74,11 @@ void gameEgypt::keyReleaseEvent(QKeyEvent *event)
 {
     if (event->key() == Qt::Key_Left)
     {
-        itsGame->getItsShip()->moveLeft(false);
+        itsGame->moveLeft(false);
     }
     if (event->key() == Qt::Key_Right)
     {
-        itsGame->getItsShip()->moveRight(false);
+        itsGame->moveRight(false);
     }
 }
 

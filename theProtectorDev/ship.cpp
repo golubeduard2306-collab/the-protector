@@ -9,7 +9,7 @@ Ship::Ship(int aX, int aY, int aWidth, int aHeight, int levelWidth)
 
 void Ship::updatePosition()
 {
-    itsXSpeed = (itsRight - itsLeft)*5;
+    itsXSpeed = (itsRight - itsLeft);
     if((itsShip.x() + itsXSpeed) > 0 && ((itsShip.x() + itsXSpeed) < (itsLevelWidth - 40)))
     {
         itsShip.translate(itsXSpeed, 0);
