@@ -31,7 +31,7 @@ gameEgypt::gameEgypt(QWidget *parent)
 
 void gameEgypt::startGame()
 {
-    itsGame = new Game(width(), height());
+    itsGame = new Game(width(), height(), 1);
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
@@ -43,7 +43,7 @@ void gameEgypt::restartGame()
     delete itsGame;
     delete itsTimer;
 
-    itsGame = new Game(width(), height());
+    itsGame = new Game(width(), height(), 1);
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
