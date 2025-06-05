@@ -10,6 +10,8 @@
 #include <QString>
 #include <QFrame> // Ajouté pour la barre de navigation
 
+class Player;
+
 // Déclaration de UpgradeNodeButton (reste ici)
 class UpgradeNodeButton : public QPushButton { /* ... (comme avant) ... */
     Q_OBJECT

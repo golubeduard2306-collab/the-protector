@@ -24,10 +24,16 @@ private:
     // Améliorations spécifiques à la Mitrailleuse
     UpgradeNodeButton *mgDamageButton1_umg;
     UpgradeNodeButton *mgDamageButton2_umg;
+    UpgradeNodeButton *mgDamageButton3_umg;
     UpgradeNodeButton *mgFireRateButton1_umg;
     UpgradeNodeButton *mgFireRateButton2_umg;
-    UpgradeNodeButton *mgAmmoCapacityButton1_umg;
-    UpgradeNodeButton *mgProjectileSpeedButton1_umg;
+    UpgradeNodeButton *mgFireRateButton3_umg;
+    UpgradeNodeButton *mgFireRateButton4_umg;
+    UpgradeNodeButton *mgFireRateButton5_umg;
+    UpgradeNodeButton *mgSecondCannon;
+    UpgradeNodeButton *mgThirdCannon;
+    UpgradeNodeButton *mgFourthCannon;
+
 
     void setupPageUI();
     QGroupBox* createCoreMachineGunUpgradesGroup();
@@ -36,10 +42,15 @@ private:
 private slots:
     void onMgDamageButton1_umg_Clicked();
     void onMgDamageButton2_umg_Clicked();
+    void onMgDamageButton3_umg_Clicked();
     void onMgFireRateButton1_umg_Clicked();
     void onMgFireRateButton2_umg_Clicked();
-    void onMgAmmoCapacityButton1_umg_Clicked();
-    void onMgProjectileSpeedButton1_umg_Clicked();
+    void onMgFireRateButton3_umg_Clicked();
+    void onMgFireRateButton4_umg_Clicked();
+    void onMgFireRateButton5_umg_Clicked();
+    void onMgSecondCannon_umg_Clicked();
+    void onMgThirdCannon_umg_Clicked();
+    void onMgFourthCannon_umg_Clicked();
 
 signals:
     void upgradeBoughtOnThisPage(const QString& upgradeName, int cost);

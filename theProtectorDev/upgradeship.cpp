@@ -92,23 +92,48 @@ QWidget* UpgradeShip::createNode(UpgradeNodeButton** buttonPtr, const QString& n
 }
 
 QGroupBox* UpgradeShip::createVesselCoreUpgradesGroup() {
-    // ... (Implémentation comme dans ma réponse précédente)
-    QGroupBox *vesselGroup = new QGroupBox("Systèmes du Vaisseau", this);
-    vesselGroup->setStyleSheet("QGroupBox { font-size: 14pt; font-weight: bold; color: white; border: 1px solid #757575; border-radius: 6px; margin-top: 1ex; padding: 10px; background-color: rgba(0,0,0,0.2);} QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top center; padding: 2px 15px; background-color: rgba(40,40,40,0.7); border-radius: 4px;}");
+    QGroupBox *vesselGroup = new QGroupBox("Amélioration Vaisseau", this);
+    vesselGroup->setStyleSheet("QGroupBox { font-size: 14pt; "
+                               "font-weight: bold; color: white; "
+                               "border: 1px solid #757575; "
+                               "border-radius: 6px; "
+                               "margin-top: 1ex;"
+                               " padding: 10px; background-color: rgba(0,0,0,0.2);"
+                               "} QGroupBox::title { subcontrol-origin: margin; "
+                               "subcontrol-position: top center; padding: 2px 15px; "
+                               "background-color: rgba(40,40,40,0.7); "
+                               "border-radius: 4px;}");
     QHBoxLayout *coreMainLayout = new QHBoxLayout(vesselGroup);
 
     QGroupBox *shieldGroup = new QGroupBox("Bouclier", vesselGroup);
-    shieldGroup->setStyleSheet("QGroupBox { font-size: 12pt; color: #aaffaa; border: 1px solid #558B2F; border-radius: 4px; margin-top: 1ex; padding: 8px; background-color: transparent;} QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; padding: 1px 5px;}");
+    shieldGroup->setStyleSheet("QGroupBox { font-size: 12pt; "
+                               "color: #aaffaa; "
+                               "border: 1px solid #558B2F; "
+                               "border-radius: 4px; "
+                               "margin-top: 1ex; "
+                               "padding: 8px; "
+                               "background-color: transparent;"
+                               "} QGroupBox::title { subcontrol-origin: margin; "
+                               "subcontrol-position: top left; "
+                               "padding: 1px 5px;}");
     QVBoxLayout *shieldLayout = new QVBoxLayout(shieldGroup);
-    shieldLayout->setSpacing(8); shieldLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
+    shieldLayout->setSpacing(8);
+    shieldLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
     createNode(&shieldTier1Button_us, "Bouclier T1", "30 JVG", "Encaisse 1 astéroïde T1", shieldLayout, &UpgradeShip::onShieldTier1_us_Clicked);
     createNode(&shieldTier2Button_us, "Bouclier T2", "70 JVG", "Encaisse 1 astéroïde T2", shieldLayout, &UpgradeShip::onShieldTier2_us_Clicked);
     createNode(&shieldTier3Button_us, "Bouclier T3", "150 JVG", "Encaisse 1 astéroïde T3", shieldLayout, &UpgradeShip::onShieldTier3_us_Clicked);
     shieldLayout->addStretch();
     coreMainLayout->addWidget(shieldGroup,1);
 
-    QGroupBox *speedGroup = new QGroupBox("Vitesse", vesselGroup);
-    speedGroup->setStyleSheet("QGroupBox { font-size: 12pt; color: #ffffaa; border: 1px solid #F9A825; border-radius: 4px; margin-top: 1ex; padding: 8px; background-color: transparent;} QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; padding: 1px 5px;}");
+    QGroupBox *speedGroup = new QGroupBox("Vitesse de déplacement", vesselGroup);
+    speedGroup->setStyleSheet("QGroupBox { font-size: 12pt; "
+                              "color: #ffffaa; border: 1px solid #F9A825; "
+                              "border-radius: 4px; "
+                              "margin-top: 1ex; "
+                              "padding: 8px; "
+                              "background-color: transparent;"
+                              "} QGroupBox::title { subcontrol-origin: margin; "
+                              "subcontrol-position: top left; padding: 1px 5px;}");
     QVBoxLayout *speedLayout = new QVBoxLayout(speedGroup);
     speedLayout->setSpacing(8); speedLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
     createNode(&speedTier1Button_us, "Vitesse T1", "60 J", "Augmente la vitesse", speedLayout, &UpgradeShip::onSpeedTier1_us_Clicked);

@@ -25,11 +25,11 @@ UpgradeNodeButton::UpgradeNodeButton(QWidget *parent)
 }
 
 void UpgradeNodeButton::applyStyle() {
-    this->setFixedSize(80, 80);
+    this->setFixedSize(60, 60);
     this->setStyleSheet(
         "UpgradeNodeButton {"
         "   border: 2px solid #FFFFFF;"
-        "   border-radius: 40px;"
+        "   border-radius: 30px;"
         "   background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #505050, stop:1 #303030);"
         "   color: white;"
         "   font-size: 9px;"

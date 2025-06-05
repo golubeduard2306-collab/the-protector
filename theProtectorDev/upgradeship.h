@@ -11,7 +11,6 @@
 
 #include "upgrademenu.h" // <<< AJOUTÉ : Pour obtenir la définition de UpgradeNodeButton
 
-// La définition de UpgradeNodeButton qui était ici est SUPPRIMÉE
 
 class UpgradeShip : public QWidget // Le nom de la classe est bien UpgradeShip
 {
