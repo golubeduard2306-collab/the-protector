@@ -71,7 +71,7 @@ QGroupBox* UpgradeMachineGun::createCoreMachineGunUpgradesGroup() {
     QVBoxLayout *column1Layout = new QVBoxLayout(shieldGroup);
     column1Layout->setSpacing(10);
     column1Layout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
-    createNode(&mgDamageButton1_umg, "Dégâts 1", "50 J", "Augmente les dégâts T1", column1Layout, &UpgradeMachineGun::onMgFireRateButton1_umg_Clicked);
+    createNode(&mgDamageButton1_umg, "Dégâts 1", "50 J", "Augmente les dégâts T1", column1Layout, &UpgradeMachineGun::onMgDamageButton1_umg_Clicked);
     createNode(&mgDamageButton2_umg, "Dégâts 2", "100 J", "Augmente les dégâts T2", column1Layout, &UpgradeMachineGun::onMgDamageButton2_umg_Clicked);
     createNode(&mgDamageButton3_umg, "Dégâts 3", "60 B", "Augmente les dégâts T3", column1Layout, &UpgradeMachineGun::onMgDamageButton3_umg_Clicked);
     column1Layout->addStretch();
@@ -139,22 +139,134 @@ void UpgradeMachineGun::setupPageUI() {
 
 // --- Slots pour UpgradeMachineGun ---
 void UpgradeMachineGun::onMgDamageButton1_umg_Clicked() {
-    qDebug() << "UpgradeMachineGun: Achat Dégâts MG T1";
-    // TODO: Logique d'achat...
-    // if (achatReussi) {
-    //    mgDamageButton1_umg->setPurchased(true);
-    //    mgDamageButton1_umg->setEnabled(false);
-    //    emit upgradeBoughtOnThisPage("Mitrailleuse Dégâts T1", 50);
-    // }
+    qDebug() << "UpgradeMachineGun: Achat Dégats T1";
+    mgDamageButton1_umg->setIsBuy();
+    mgDamageButton1_umg->setPurchased(true);
+    emit upgradeBoughtOnThisPage("Dégats T1 Machine Gun", 30);
 }
-//void UpgradeMachineGun::onMgDamageButton1_umg_Clicked() { qDebug() << "UpgradeMachineGun: Dégâts MG T2"; emit upgradeBoughtOnThisPage("Mitrailleuse Dégâts T2", 100); }
-void UpgradeMachineGun::onMgDamageButton2_umg_Clicked() { qDebug() << "UpgradeMachineGun: Cadence MG T1"; emit upgradeBoughtOnThisPage("Mitrailleuse Cadence T1", 70); }
-void UpgradeMachineGun::onMgDamageButton3_umg_Clicked() { qDebug() << "UpgradeMachineGun: Cadence MG T2"; emit upgradeBoughtOnThisPage("Mitrailleuse Cadence T2", 120); }
-void UpgradeMachineGun::onMgFireRateButton1_umg_Clicked() { qDebug() << "UpgradeMachineGun: Chargeur MG T1"; emit upgradeBoughtOnThisPage("Mitrailleuse Chargeur T1", 60); }
-void UpgradeMachineGun::onMgFireRateButton2_umg_Clicked() { qDebug() << "UpgradeMachineGun: Vitesse Proj. MG T1"; emit upgradeBoughtOnThisPage("Mitrailleuse Vitesse Proj. T1", 40); }
-void UpgradeMachineGun::onMgFireRateButton3_umg_Clicked() { qDebug() << "UpgradeMachineGun: Vitesse Proj. MG T1"; emit upgradeBoughtOnThisPage("Mitrailleuse Vitesse Proj. T1", 40); }
-void UpgradeMachineGun::onMgFireRateButton4_umg_Clicked() { qDebug() << "UpgradeMachineGun: Vitesse Proj. MG T1"; emit upgradeBoughtOnThisPage("Mitrailleuse Vitesse Proj. T1", 40); }
-void UpgradeMachineGun::onMgFireRateButton5_umg_Clicked() { qDebug() << "UpgradeMachineGun: Vitesse Proj. MG T1"; emit upgradeBoughtOnThisPage("Mitrailleuse Vitesse Proj. T1", 40); }
-void UpgradeMachineGun::onMgSecondCannon_umg_Clicked() { qDebug() << "UpgradeMachineGun: Vitesse Proj. MG T1"; emit upgradeBoughtOnThisPage("Mitrailleuse Vitesse Proj. T1", 40); }
-void UpgradeMachineGun::onMgThirdCannon_umg_Clicked() { qDebug() << "UpgradeMachineGun: Vitesse Proj. MG T1"; emit upgradeBoughtOnThisPage("Mitrailleuse Vitesse Proj. T1", 40); }
-void UpgradeMachineGun::onMgFourthCannon_umg_Clicked() { qDebug() << "UpgradeMachineGun: Vitesse Proj. MG T1"; emit upgradeBoughtOnThisPage("Mitrailleuse Vitesse Proj. T1", 40); }
+
+void UpgradeMachineGun::onMgDamageButton2_umg_Clicked() {
+    if (mgDamageButton1_umg->getIsBuy())
+    {
+        qDebug() << "UpgradeMachineGun: Achat Dégats T2";
+        emit upgradeBoughtOnThisPage("Dégats T2 Machine Gun", 150);
+        mgDamageButton2_umg->setPurchased(true);
+        mgDamageButton2_umg->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le Dégats T1 doit etre acheter avant";
+    }
+}
+
+void UpgradeMachineGun::onMgDamageButton3_umg_Clicked() {
+    if (mgDamageButton2_umg->getIsBuy())
+    {
+        qDebug() << "UpgradeMachineGun: Achat Dégats T3";
+        emit upgradeBoughtOnThisPage("Dégats T3 Machine Gun", 150);
+        mgDamageButton3_umg->setPurchased(true);
+        mgDamageButton3_umg->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le Dégats T2 doit etre acheter avant";
+    }
+}
+
+void UpgradeMachineGun::onMgFireRateButton1_umg_Clicked() {
+    qDebug() << "UpgradeMachineGun: Achat Cadence de tir T1";
+    mgFireRateButton1_umg->setIsBuy();
+    mgFireRateButton1_umg->setPurchased(true);
+    emit upgradeBoughtOnThisPage("Cadence de tir T1 Machine Gun", 30);
+}
+
+void UpgradeMachineGun::onMgFireRateButton2_umg_Clicked() {
+    if (mgFireRateButton1_umg->getIsBuy())
+    {
+        qDebug() << "UpgradeMachineGun: Achat Cadence de tir T2";
+        emit upgradeBoughtOnThisPage("Cadence de tir T2 Machine Gun", 150);
+        mgFireRateButton2_umg->setPurchased(true);
+        mgFireRateButton2_umg->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le Cadence de tir T1 doit etre acheter avant";
+    }
+}
+
+void UpgradeMachineGun::onMgFireRateButton3_umg_Clicked() {
+    if (mgFireRateButton2_umg->getIsBuy())
+    {
+        qDebug() << "UpgradeMachineGun: Achat Cadence de tir T3";
+        emit upgradeBoughtOnThisPage("Cadence de tir T3 Machine Gun", 150);
+        mgFireRateButton3_umg->setPurchased(true);
+        mgFireRateButton3_umg->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le Cadence de tir T2 doit etre acheter avant";
+    }
+}
+
+void UpgradeMachineGun::onMgFireRateButton4_umg_Clicked() {
+    if (mgFireRateButton3_umg->getIsBuy())
+    {
+        qDebug() << "UpgradeMachineGun: Achat Cadence de tir T4";
+        emit upgradeBoughtOnThisPage("Cadence de tir T4 Machine Gun", 150);
+        mgFireRateButton4_umg->setPurchased(true);
+        mgFireRateButton4_umg->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le Cadence de tir T3 doit etre acheter avant";
+    }
+}
+
+void UpgradeMachineGun::onMgFireRateButton5_umg_Clicked() {
+    if (mgFireRateButton4_umg->getIsBuy())
+    {
+        qDebug() << "UpgradeMachineGun: Achat Cadence de tir T5";
+        emit upgradeBoughtOnThisPage("Cadence de tir T5 Machine Gun", 150);
+        mgFireRateButton5_umg->setPurchased(true);
+        mgFireRateButton5_umg->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le Cadence de tir T4 doit etre acheter avant";
+    }
+}
+
+void UpgradeMachineGun::onMgSecondCannon_umg_Clicked() {
+    qDebug() << "UpgradeMachineGun: Achat d'un second canon";
+    mgSecondCannon->setIsBuy();
+    mgSecondCannon->setPurchased(true);
+    emit upgradeBoughtOnThisPage("Canon T1 Machine Gun", 30);
+}
+
+void UpgradeMachineGun::onMgThirdCannon_umg_Clicked() {
+    if (mgSecondCannon->getIsBuy())
+    {
+        qDebug() << "UpgradeMachineGun: Achat d'un troisième canon";
+        emit upgradeBoughtOnThisPage("Canon T2 Machine Gun", 150);
+        mgThirdCannon->setPurchased(true);
+        mgThirdCannon->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le second canon doit etre acheter avant";
+    }
+}
+
+void UpgradeMachineGun::onMgFourthCannon_umg_Clicked() {
+    if (mgThirdCannon->getIsBuy())
+    {
+        qDebug() << "UpgradeMachineGun: Achat d'un quatrième canon";
+        emit upgradeBoughtOnThisPage("Canon T3 Machine Gun", 150);
+        mgFourthCannon->setPurchased(true);
+        mgFourthCannon->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le troisième canon doit etre acheter avant";
+    }
+}

@@ -119,9 +119,15 @@ QGroupBox* UpgradeShip::createVesselCoreUpgradesGroup() {
     QVBoxLayout *shieldLayout = new QVBoxLayout(shieldGroup);
     shieldLayout->setSpacing(8);
     shieldLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
-    createNode(&shieldTier1Button_us, "Bouclier T1", "30 JVG", "Encaisse 1 astéroïde T1", shieldLayout, &UpgradeShip::onShieldTier1_us_Clicked);
-    createNode(&shieldTier2Button_us, "Bouclier T2", "70 JVG", "Encaisse 1 astéroïde T2", shieldLayout, &UpgradeShip::onShieldTier2_us_Clicked);
-    createNode(&shieldTier3Button_us, "Bouclier T3", "150 JVG", "Encaisse 1 astéroïde T3", shieldLayout, &UpgradeShip::onShieldTier3_us_Clicked);
+    createNode(&shieldTier1Button_us, "Bouclier T1",
+               "30 JVG", "Permet au vaisseau d'encaisser un coup d'astéroide de la plus petite taille",
+               shieldLayout, &UpgradeShip::onShieldTier1_us_Clicked);
+    createNode(&shieldTier2Button_us, "Bouclier T2",
+               "70 JVG", "Permet au vaisseau d'encaisser un coup d'astéroide de taille Moyenne",
+               shieldLayout, &UpgradeShip::onShieldTier2_us_Clicked);
+    createNode(&shieldTier3Button_us, "Bouclier T3",
+               "150 JVG", "Permet au vaisseau d'encaisser un coup d'astéroide de la plus grosse taille",
+               shieldLayout, &UpgradeShip::onShieldTier3_us_Clicked);
     shieldLayout->addStretch();
     coreMainLayout->addWidget(shieldGroup,1);
 
@@ -136,7 +142,7 @@ QGroupBox* UpgradeShip::createVesselCoreUpgradesGroup() {
                               "subcontrol-position: top left; padding: 1px 5px;}");
     QVBoxLayout *speedLayout = new QVBoxLayout(speedGroup);
     speedLayout->setSpacing(8); speedLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
-    createNode(&speedTier1Button_us, "Vitesse T1", "60 J", "Augmente la vitesse", speedLayout, &UpgradeShip::onSpeedTier1_us_Clicked);
+    createNode(&speedTier1Button_us, "Vitesse T1", "60 J", "vitesse +", speedLayout, &UpgradeShip::onSpeedTier1_us_Clicked);
     createNode(&speedTier2Button_us, "Vitesse T2", "90 J", "Vitesse ++", speedLayout, &UpgradeShip::onSpeedTier2_us_Clicked);
     createNode(&speedTier3Button_us, "Vitesse T3", "115 J", "Vitesse +++", speedLayout, &UpgradeShip::onSpeedTier3_us_Clicked);
     createNode(&speedTier4Button_us, "Vitesse T4", "145 J", "Vitesse Max", speedLayout, &UpgradeShip::onSpeedTier4_us_Clicked);
@@ -169,12 +175,86 @@ void UpgradeShip::setupPageUI() {
 // --- Implémentation des Slots pour UpgradeShip ---
 void UpgradeShip::onShieldTier1_us_Clicked() {
     qDebug() << "UpgradeShip: Achat Bouclier T1";
-    // shieldTier1Button_us->setPurchased(true); // Exemple
+    shieldTier1Button_us->setIsBuy();
+    shieldTier1Button_us->setPurchased(true);
     emit upgradeBoughtOnThisPage("Bouclier T1 Vaisseau", 30);
 }
-void UpgradeShip::onShieldTier2_us_Clicked() { qDebug() << "UpgradeShip: Bouclier T2"; emit upgradeBoughtOnThisPage("Bouclier T2 Vaisseau", 70); }
-void UpgradeShip::onShieldTier3_us_Clicked() { qDebug() << "UpgradeShip: Bouclier T3"; emit upgradeBoughtOnThisPage("Bouclier T3 Vaisseau", 150); }
-void UpgradeShip::onSpeedTier1_us_Clicked() { qDebug() << "UpgradeShip: Vitesse T1"; emit upgradeBoughtOnThisPage("Vitesse T1 Vaisseau", 60); }
-void UpgradeShip::onSpeedTier2_us_Clicked() { qDebug() << "UpgradeShip: Vitesse T2"; emit upgradeBoughtOnThisPage("Vitesse T2 Vaisseau", 90); }
-void UpgradeShip::onSpeedTier3_us_Clicked() { qDebug() << "UpgradeShip: Vitesse T3"; emit upgradeBoughtOnThisPage("Vitesse T3 Vaisseau", 115); }
-void UpgradeShip::onSpeedTier4_us_Clicked() { qDebug() << "UpgradeShip: Vitesse T4"; emit upgradeBoughtOnThisPage("Vitesse T4 Vaisseau", 145); }
+
+void UpgradeShip::onShieldTier2_us_Clicked() {
+    if (shieldTier1Button_us->getIsBuy())
+    {
+        qDebug() << "UpgradeShip: Bouclier T2";
+        emit upgradeBoughtOnThisPage("Bouclier T2 Vaisseau", 150);
+        shieldTier2Button_us->setPurchased(true);
+        shieldTier2Button_us->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le bouclier T1 doit etre acheter avant";
+    }
+}
+
+void UpgradeShip::onShieldTier3_us_Clicked() {
+    //if (shieldTier3Button_us)
+    qDebug() << shieldTier2Button_us->getIsBuy();
+    if (shieldTier2Button_us->getIsBuy())
+    {
+        qDebug() << "UpgradeShip: Bouclier T3";
+        emit upgradeBoughtOnThisPage("Bouclier T3 Vaisseau", 150);
+        shieldTier3Button_us->setPurchased(true);
+        shieldTier3Button_us->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le bouclier T2 doit etre acheter avant";
+    }
+}
+
+void UpgradeShip::onSpeedTier1_us_Clicked() {
+    qDebug() << "UpgradeShip: Achat vitesse T1";
+    speedTier1Button_us->setIsBuy();
+    speedTier1Button_us->setPurchased(true);
+    emit upgradeBoughtOnThisPage("Vitesse T1 vaisseau", 30);
+}
+
+void UpgradeShip::onSpeedTier2_us_Clicked() {
+    if (speedTier1Button_us->getIsBuy())
+    {
+        qDebug() << "UpgradeShip: vitesse T2";
+        emit upgradeBoughtOnThisPage("Vitesse T2 Vaisseau", 150);
+        speedTier2Button_us->setPurchased(true);
+        speedTier2Button_us->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le vitesse T1 doit etre acheter avant";
+    }
+}
+
+void UpgradeShip::onSpeedTier3_us_Clicked() {
+    if (speedTier2Button_us->getIsBuy())
+    {
+        qDebug() << "UpgradeShip: vitesse T3";
+        emit upgradeBoughtOnThisPage("Vitesse T3 Vaisseau", 150);
+        speedTier3Button_us->setPurchased(true);
+        speedTier3Button_us->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le vitesse T2 doit etre acheter avant";
+    }
+}
+
+void UpgradeShip::onSpeedTier4_us_Clicked() {
+    if (speedTier3Button_us->getIsBuy())
+    {
+        qDebug() << "UpgradeShip: vitesse T4";
+        emit upgradeBoughtOnThisPage("Vitesse T4 Vaisseau", 150);
+        speedTier4Button_us->setPurchased(true);
+        speedTier4Button_us->setIsBuy();
+    }
+    else
+    {
+        qDebug() << "le vitesse T3 doit etre acheter avant";
+    }
+}

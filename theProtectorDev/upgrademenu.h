@@ -10,20 +10,20 @@
 #include <QString>
 #include <QFrame> // Ajouté pour la barre de navigation
 
-class Player;
-
 // Déclaration de UpgradeNodeButton (reste ici)
-class UpgradeNodeButton : public QPushButton { /* ... (comme avant) ... */
+class UpgradeNodeButton : public QPushButton {
     Q_OBJECT
 public:
     explicit UpgradeNodeButton(const QString &text, QWidget *parent = nullptr);
     explicit UpgradeNodeButton(QWidget *parent = nullptr);
     void setPurchased(bool purchased);
+    bool getIsBuy();
+    void setIsBuy();
 private:
     void applyStyle();
+    bool isBuy = false;
 };
 
-// Forward declarations (restent comme avant)
 class UpgradeShip;
 class UpgradeMachineGun;
 

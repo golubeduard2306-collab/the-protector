@@ -25,11 +25,11 @@ UpgradeNodeButton::UpgradeNodeButton(QWidget *parent)
 }
 
 void UpgradeNodeButton::applyStyle() {
-    this->setFixedSize(60, 60);
+    this->setFixedSize(50, 50);
     this->setStyleSheet(
         "UpgradeNodeButton {"
         "   border: 2px solid #FFFFFF;"
-        "   border-radius: 30px;"
+        "   border-radius: 25px;"
         "   background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #505050, stop:1 #303030);"
         "   color: white;"
         "   font-size: 9px;"
@@ -210,4 +210,12 @@ void UpgradeMenu::onNavigateToMachineGunClicked() {
         navigateToMachineGunButton->setEnabled(false); // Désactive le bouton actif
     }
     qDebug() << "Navigation vers la page des améliorations de la Mitrailleuse.";
+}
+
+void UpgradeNodeButton::setIsBuy(){
+    isBuy = true;
+}
+
+bool UpgradeNodeButton::getIsBuy(){
+    return isBuy;
 }
