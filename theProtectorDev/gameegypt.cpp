@@ -63,6 +63,11 @@ void gameEgypt::keyPressEvent(QKeyEvent *event) {
         // qDebug() << "Left pressé !";
         itsGame->moveLeft(true);
     }
+    if (event->key() == Qt::Key_Space)
+    {
+        if (itsGame->getItsGun())
+            itsGame->getItsGun()->shoot();
+    }
 }
 
 /**
@@ -82,6 +87,8 @@ void gameEgypt::keyReleaseEvent(QKeyEvent *event)
     }
 }
 
+
+
 void gameEgypt::paintEvent(QPaintEvent *event)
 {
     Q_UNUSED(event);
@@ -91,6 +98,7 @@ void gameEgypt::paintEvent(QPaintEvent *event)
     drawShip(&painter);
     drawAsteroid(&painter);
     drawTitanBoss(&painter);
+    drawBullet(&painter);
 }
 
 void gameEgypt::drawShip(QPainter * aPainter)
@@ -107,17 +115,35 @@ void gameEgypt::drawAsteroid(QPainter* aPainter)
     aPainter->setPen(Qt::red);
     aPainter->setBrush(Qt::red);
 
-    for (asteroid* ast : *itsGame->getItsAsteroids())
+    const std::vector<asteroid*>& asteroids = itsGame->getItsAsteroids();
+
+    for (asteroid* ast : asteroids)
     {
-        if (ast)
-            aPainter->drawEllipse(ast->getQRectF());
+        aPainter->drawEllipse(ast->getQRectF());
     }
 }
 
 void gameEgypt::drawTitanBoss(QPainter *aPainter)
 {
+    TitanBoss* boss = itsGame->getItsTitanBoss();
+    if (!boss) return;  // évite le crash si le boss n’existe pas
+
     aPainter->setPen(Qt::blue);
     aPainter->setBrush(Qt::blue);
+    aPainter->drawEllipse(boss->getItsTitanBoss());
+}
 
-    aPainter->drawEllipse(itsGame->getItsTitanBoss()->getItsTitanBoss());
+
+void gameEgypt::drawBullet(QPainter* aPainter)
+{
+    aPainter->setPen(Qt::red);
+    aPainter->setBrush(Qt::red);
+
+    const std::vector<bullet*>& bullets = itsGame->getItsGun()->getBullets();
+
+    for (bullet* b : bullets)
+    {
+        if (b)
+            aPainter->drawRect(b->getRect());
+    }
 }
