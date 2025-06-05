@@ -21,7 +21,9 @@ private:
     MachineGun* itsGun;
     QTimer* itsShipTimer;
     QTimer* itsAsteroidTimer;
+    QTimer* itsShootTimer;
     QTimer* itsBulletTimer;
+
 
     int itsLevelWidth;
     int itsLevelBottom;
@@ -36,6 +38,8 @@ public:
 
     void moveLeft(bool itsAction);
     void moveRight(bool itsAction);
+    void startShooting();
+    void stopShooting();
     const std::vector<asteroid *>& getItsAsteroids() const;
     void setupLevel(int level);
 

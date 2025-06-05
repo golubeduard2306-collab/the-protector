@@ -63,10 +63,8 @@ void gameEgypt::keyPressEvent(QKeyEvent *event) {
         // qDebug() << "Left pressé !";
         itsGame->moveLeft(true);
     }
-    if (event->key() == Qt::Key_Space)
-    {
-        if (itsGame->getItsGun())
-            itsGame->getItsGun()->shoot();
+    if (event->key() == Qt::Key_Space) {
+        itsGame->startShooting();
     }
 }
 
@@ -84,6 +82,9 @@ void gameEgypt::keyReleaseEvent(QKeyEvent *event)
     if (event->key() == Qt::Key_Right)
     {
         itsGame->moveRight(false);
+    }
+    if (event->key() == Qt::Key_Space) {
+        itsGame->stopShooting();
     }
 }
 

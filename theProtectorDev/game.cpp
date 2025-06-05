@@ -8,14 +8,18 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     // Set up the game loop timer
     itsShipTimer = new QTimer(this);
     itsAsteroidTimer = new QTimer(this);
-    itsBulletTimer = new QTimer(this);
+    itsShootTimer = new QTimer(this);
     connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloopShip()));
     connect(itsAsteroidTimer, SIGNAL(timeout()), this, SLOT(gameloopAsteroid()));
-    connect(itsBulletTimer, SIGNAL(timeout()), this, SLOT(gameloopBullet()));
-
+    connect(itsShootTimer, &QTimer::timeout, this, [this]() {
+        itsGun->shoot();
+    });
     itsAsteroidTimer->start(20);
-    itsBulletTimer->start(20);
     setupLevel(level);
+
+    itsBulletTimer = new QTimer(this);
+    connect(itsBulletTimer, &QTimer::timeout, this, &Game::gameloopBullet);
+    itsBulletTimer->start(10);
 }
 
 Ship* Game::getItsShip()
@@ -60,6 +64,14 @@ void Game::moveRight(bool itsAction)
         itsShipTimer->stop();
     }
     itsShip->moveRight(itsAction);
+}
+
+void Game::startShooting() {
+    itsShootTimer->start(80);  // une balle toutes les 200ms
+}
+
+void Game::stopShooting() {
+    itsShootTimer->stop();
 }
 
 void Game::gameloopShip()
