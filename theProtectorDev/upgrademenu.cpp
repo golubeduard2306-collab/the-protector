@@ -1,0 +1,213 @@
+#include "upgrademenu.h"
+#include "upgradeship.h"
+#include "uprgademachinegun.h" // Ton nom de fichier
+
+#include <QDebug>
+#include <QPixmap>
+#include <QPalette>
+#include <QFont>
+#include <QStyle>
+#include <QFrame> // Pour la barre de navigation
+
+// Implémentation de UpgradeNodeButton (RESTE ICI ET INCHANGÉE)
+UpgradeNodeButton::UpgradeNodeButton(const QString &text, QWidget *parent)
+    //: QPushButton(text.replace(" ", "\n"), parent)
+{
+    applyStyle();
+    this->setProperty("purchased", false);
+}
+
+UpgradeNodeButton::UpgradeNodeButton(QWidget *parent)
+    : QPushButton(parent)
+{
+    applyStyle();
+    this->setProperty("purchased", false);
+}
+
+void UpgradeNodeButton::applyStyle() {
+    this->setFixedSize(60, 60);
+    this->setStyleSheet(
+        "UpgradeNodeButton {"
+        "   border: 2px solid #FFFFFF;"
+        "   border-radius: 30px;"
+        "   background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #505050, stop:1 #303030);"
+        "   color: white;"
+        "   font-size: 9px;"
+        "   padding: 5px;"
+        "   text-align: center;"
+        "}"
+        "UpgradeNodeButton:hover {"
+        "   background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #606060, stop:1 #404040);"
+        "}"
+        "UpgradeNodeButton:pressed {"
+        "   background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #404040, stop:1 #202020);"
+        "}"
+        "UpgradeNodeButton[purchased=\"true\"] {"
+        "   background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #008000, stop:1 #004000);"
+        "   border: 2px solid #A0FFA0;"
+        "}"
+        );
+}
+
+void UpgradeNodeButton::setPurchased(bool purchased) {
+    this->setProperty("purchased", purchased);
+    if (style()) {
+        style()->unpolish(this);
+        style()->polish(this);
+    }
+    update();
+}
+
+
+UpgradeMenu::UpgradeMenu(QWidget *parent)
+    : QWidget(parent),
+    titleLabel(new QLabel("UPGRADE STATION", this)),
+    backButton(new QPushButton("Back", this)),
+    resetButton(new QPushButton("Reset", this)),
+    mainLayout(new QVBoxLayout(this)),
+    headerLayout(nullptr),
+    contentAreaLayout(nullptr), // <<< AJOUT : Initialisation
+    navigateToShipButton(nullptr),
+    navigateToMachineGunButton(nullptr),
+    navigationBarWidget(nullptr), // <<< AJOUT : Initialisation
+    navigationBarLayout(nullptr), // <<< AJOUT : Initialisation
+    pagesStackedWidget(nullptr),
+    upgradeShipPage(nullptr),
+    upgradeMachineGunPage(nullptr)
+{
+    setFixedSize(960, 540);
+    setAutoFillBackground(true);
+    setBackground();
+    setupUi();
+}
+
+UpgradeMenu::~UpgradeMenu() {}
+
+void UpgradeMenu::setBackground()
+{
+    QString backgroundImagePath = ":/images/images/backUpgradeMenu";
+    QPixmap backgroundPixmap(backgroundImagePath);
+    if (backgroundPixmap.isNull()) {
+        qWarning() << "ERREUR: L'image de fond de l'UpgradeMenu n'a pas pu être chargée:" << backgroundImagePath;
+        QPalette palette;
+        palette.setColor(QPalette::Window, QColor("#2c3e50"));
+        setPalette(palette);
+    } else {
+        QSize windowSize = size();
+        QPixmap scaledPixmap = backgroundPixmap.scaled(windowSize, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+        if (scaledPixmap.width() > windowSize.width() || scaledPixmap.height() > windowSize.height()) {
+            int x = (scaledPixmap.width() - windowSize.width()) / 2;
+            int y = (scaledPixmap.height() - windowSize.height()) / 2;
+            scaledPixmap = scaledPixmap.copy(x, y, windowSize.width(), windowSize.height());
+        }
+        QPalette palette;
+        palette.setBrush(QPalette::Window, scaledPixmap);
+        setPalette(palette);
+    }}
+
+void UpgradeMenu::setupUi() {
+    // 1. Header global (INCHANGÉ)
+    headerLayout = new QHBoxLayout();
+    // ... (configuration du headerLayout, titleLabel, backButton, resetButton comme avant) ...
+    backButton->setStyleSheet("QPushButton { font-size: 11pt; padding: 8px; color:white; background-color: #c62828; border-radius: 4px;} QPushButton:hover{background-color:#e53935;} QPushButton:pressed{background-color:#b71c1c;}");
+    resetButton->setStyleSheet("QPushButton { font-size: 11pt; padding: 8px; color:white; background-color: #ff8f00; border-radius: 4px;} QPushButton:hover{background-color:#ffa000;} QPushButton:pressed{background-color:#ef6c00;}");
+    headerLayout->addWidget(backButton, 0, Qt::AlignLeft);
+    headerLayout->addStretch();
+    titleLabel->setFont(QFont("Arial", 32, QFont::Bold));
+    titleLabel->setStyleSheet("color: white; background-color: transparent; qproperty-alignment: AlignCenter;");
+    headerLayout->addWidget(titleLabel);
+    headerLayout->addStretch();
+    headerLayout->addWidget(resetButton, 0, Qt::AlignRight);
+    mainLayout->addLayout(headerLayout);
+    mainLayout->addSpacing(10); // Espace sous le header
+
+    // 2. --- NOUVELLE STRUCTURE : Zone de contenu principale (QHBoxLayout) ---
+    contentAreaLayout = new QHBoxLayout();
+    mainLayout->addLayout(contentAreaLayout, 1); // Le '1' permet à cette zone de prendre tout l'espace vertical restant
+
+    // 2a. --- QStackedWidget (à gauche, 4/5 de l'espace) ---
+    pagesStackedWidget = new QStackedWidget(this);
+    pagesStackedWidget->setStyleSheet("background-color: transparent;"); // Ou un fond léger pour cette zone
+    // pagesStackedWidget->setFrameShape(QFrame::StyledPanel); // Optionnel: pour voir ses limites
+
+    upgradeShipPage = new UpgradeShip(pagesStackedWidget);
+    pagesStackedWidget->addWidget(upgradeShipPage);
+
+    upgradeMachineGunPage = new UpgradeMachineGun(pagesStackedWidget);
+    pagesStackedWidget->addWidget(upgradeMachineGunPage);
+
+    contentAreaLayout->addWidget(pagesStackedWidget, 4); // <<< Facteur d'étirement 4
+
+    // 2b. --- Barre de Navigation Verticale (à droite, 1/5 de l'espace) ---
+    navigationBarWidget = new QFrame(this); // Utiliser un QFrame pour pouvoir lui donner un style
+    navigationBarWidget->setObjectName("navigationBar");
+    // Style pour la barre de navigation (fond, bordure, etc.)
+    // Tu peux ajuster la couleur de fond pour qu'elle soit distincte
+    navigationBarWidget->setStyleSheet(
+        "QFrame#navigationBar {"
+        "   background-color: rgba(0, 0, 0, 0.2);" // Fond semi-transparent
+        "   border-left: 1px solid #555;"          // Ligne de séparation
+        "}"
+        );
+    navigationBarLayout = new QVBoxLayout(navigationBarWidget);
+    navigationBarLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter); // Boutons en haut, centrés horizontalement
+    navigationBarLayout->setContentsMargins(10, 20, 10, 10); // Marges intérieures (G, H, D, B)
+    navigationBarLayout->setSpacing(15); // Espace entre les boutons de navigation
+
+    mainNavigationButtons.clear(); // Vider la liste
+
+    // Création des boutons de navigation comme des UpgradeNodeButton
+    // Utilise des textes courts ou prépare des icônes pour les UpgradeNodeButton
+    navigateToShipButton = new UpgradeNodeButton("VAISS.", navigationBarWidget); // Texte court
+    navigateToShipButton->setToolTip("Améliorations du Vaisseau");
+    navigationBarLayout->addWidget(navigateToShipButton, 0, Qt::AlignHCenter);
+    mainNavigationButtons.append(navigateToShipButton);
+
+    navigateToMachineGunButton = new UpgradeNodeButton("M.G.", navigationBarWidget); // Texte court
+    navigateToMachineGunButton->setToolTip("Améliorations de la Mitrailleuse");
+    navigationBarLayout->addWidget(navigateToMachineGunButton, 0, Qt::AlignHCenter);
+    mainNavigationButtons.append(navigateToMachineGunButton);
+
+    navigationBarLayout->addStretch(); // Pousse les boutons vers le haut
+    navigationBarWidget->setLayout(navigationBarLayout);
+
+    contentAreaLayout->addWidget(navigationBarWidget, 1); // <<< Facteur d'étirement 1
+
+    // 3. Connexions (restent les mêmes, mais les boutons sont maintenant des UpgradeNodeButton)
+    connect(backButton, &QPushButton::clicked, this, &UpgradeMenu::onBackButtonClicked);
+    connect(resetButton, &QPushButton::clicked, this, &UpgradeMenu::onResetButtonClicked);
+    connect(navigateToShipButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToShipClicked);
+    connect(navigateToMachineGunButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToMachineGunClicked);
+
+    onNavigateToShipClicked(); // Afficher la page par défaut et styler le bouton
+}
+
+void UpgradeMenu::onBackButtonClicked() { emit backToPreviousPage(); }
+void UpgradeMenu::onResetButtonClicked() { emit upgradeReset(); }
+
+// --- MODIFICATION : Slots de navigation pour gérer la sélection des UpgradeNodeButton ---
+void UpgradeMenu::onNavigateToShipClicked() {
+    if (pagesStackedWidget && upgradeShipPage && navigateToShipButton && navigateToMachineGunButton) {
+        pagesStackedWidget->setCurrentWidget(upgradeShipPage);
+        for(UpgradeNodeButton* btn : mainNavigationButtons){
+            if(btn) btn->setPurchased(false); // Désélectionne tous
+        }
+        navigateToShipButton->setPurchased(true); // Sélectionne le bouton Vaisseau
+        navigateToShipButton->setEnabled(false);  // Désactive le bouton actif
+        navigateToMachineGunButton->setEnabled(true);
+    }
+    qDebug() << "Navigation vers la page des améliorations du Vaisseau.";
+}
+
+void UpgradeMenu::onNavigateToMachineGunClicked() {
+    if (pagesStackedWidget && upgradeMachineGunPage && navigateToShipButton && navigateToMachineGunButton) {
+        pagesStackedWidget->setCurrentWidget(upgradeMachineGunPage);
+        for(UpgradeNodeButton* btn : mainNavigationButtons){
+            if(btn) btn->setPurchased(false); // Désélectionne tous
+        }
+        navigateToMachineGunButton->setPurchased(true); // Sélectionne le bouton Mitrailleuse
+        navigateToShipButton->setEnabled(true);
+        navigateToMachineGunButton->setEnabled(false); // Désactive le bouton actif
+    }
+    qDebug() << "Navigation vers la page des améliorations de la Mitrailleuse.";
+}

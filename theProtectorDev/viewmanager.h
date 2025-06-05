@@ -1,0 +1,55 @@
+#ifndef VIEWMANAGER_H
+#define VIEWMANAGER_H
+
+#include <QWidget>
+#include "chooselevelegyptmenu.h"
+#include "chooseworldmenu.h"
+#include "gameegypt.h"
+#include "lostmenustory.h"
+#include "pausemenu.h"
+#include "playmenu.h"
+#include "savemenu.h"
+#include "settingsmenu.h"
+#include "startmenu.h"
+#include "upgrademenu.h"
+#include "winmenu.h"
+
+class ViewManager : public QWidget
+{
+    Q_OBJECT
+private:
+    int parentMenuUI;
+    ChooseLevelEgyptMenu *EgyptChoiceUI;
+    ChooseWorldMenu *WorldChoiceUI;
+    gameEgypt *EgyptGameUI;
+    LostMenuStoryMode *lostMenuUI;
+    pauseMenu *pausedUI;
+    playMenu *playedUI;
+    SaveMenu *savedUI;
+    settingsMenu *settingsUI;
+    startMenu *startMenuUI;
+    UpgradeMenu *upgradeUI;
+    WinMenu *winUI;
+
+private slots:
+    void goToPlay();
+    void goToSettings();
+    void goToQuit();
+    void goToSaveMenu();
+    void goToChooseWorld();
+    void goToUpgradeCW();
+    void goToBack();
+    void goToChooseLvlEgypt();
+    void goToUpgradeE();
+    void goToLvl(int lvl);
+    void goToPause();
+    void goToResume();
+    void goToRestart();
+    void goToQuitLvl();
+
+
+public:
+    ViewManager(QWidget *parent = nullptr);
+    ~ViewManager();
+};
+#endif // VIEWMANAGER_H

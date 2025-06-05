@@ -1,0 +1,67 @@
+#ifndef GAMEEGYPT_H
+#define GAMEEGYPT_H
+
+#include <QWidget>
+#include <QTimer>
+#include <QKeyEvent>
+#include <QDebug>
+#include <QPainter>
+#include <QTimer>
+#include "game.h"
+#include "machinegun.h"
+
+
+class gameEgypt : public QWidget
+{
+    Q_OBJECT
+public:
+    explicit gameEgypt(QWidget *parent = nullptr);
+    void startGame(int lvl);
+    void restartGame();
+
+protected:
+    /**
+     * @brief Overrides the paint event to draw the GUI components.
+     *
+     * @param event The paint event.
+     */
+    void paintEvent(QPaintEvent *event) override;
+
+    /**
+     * @brief Overrides the key press event to handle user input.
+     *
+     * @param event The key event.
+     */
+    void keyPressEvent(QKeyEvent * event) override;
+
+    /**
+     * @brief Overrides the key release event to handle user input.
+     *
+     * @param event The key event.
+     */
+    void keyReleaseEvent(QKeyEvent *event) override;
+
+    void keyPressEventSpace(QKeyEvent *event) ;
+
+
+signals:
+    void goToPause();
+
+private:
+    Game *itsGame;
+    QTimer *itsTimer;
+    int itsLevel;
+    /**
+     * @brief Draws the obstacles on the GUI.
+     *
+     * @param aPainter The QPainter object used for drawing.
+     */
+    void drawShip(QPainter * aPainter);
+    void drawAsteroid(QPainter * aPainter);
+    void drawTitanBoss(QPainter * aPainter);
+    void drawBullet(QPainter * aPainter);
+
+
+};
+
+#endif // GAMEEGYPT_H
