@@ -47,6 +47,7 @@ public:
     void stopShooting();
     const std::vector<asteroid *>& getItsAsteroids() const;
     void setupLevel(int level);
+    void checkCollision();       // ✅ Fonction centrale de gestion des collisions
 
 
 
@@ -59,7 +60,11 @@ private slots:
 
 signals:
     void signalAsteroidDestroyed();  // Émettre un signal
+    void signalShipHit();         // Signal déclenché en cas de collision vaisseau
+
     void signalNewLevel();
+
+     void signalVictory();
 
 };
 

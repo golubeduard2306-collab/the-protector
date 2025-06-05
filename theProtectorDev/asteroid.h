@@ -25,7 +25,7 @@ class asteroid
 private:
     AsteroidSize itsSize;
     QRectF itsAsteroid;
-    int pv;
+    int health;
     int xSpeed;
     int ySpeed;
     int size;
@@ -36,6 +36,7 @@ private:
     QRectF itsRect;
     float bounceFactor = 0.9;
     float mass;
+
 
     const float gravity = 1;
     float reboundHeight = 350;
@@ -48,12 +49,11 @@ public:
     // - initialX, initialY : position de départ
     // - size : taille de l'astéroïde
     // - speedX, speedY : vitesse de déplacement
-    // - hp : points de vie
     asteroid(AsteroidSize size, QPointF position, int direction = +1, bool randomSpawn = true);
-
+    bool isDestroyed() const;
     void destroyAsteroid();
     void takeDamage(int damage);
-    void updateAsteroid();
+    void updateAsteroid();    
     QRectF getQRectF();
     AsteroidSize getSize() const { return itsSize; }
 

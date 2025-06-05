@@ -1,7 +1,10 @@
 #ifndef MACHINEGUN_H
 #define MACHINEGUN_H
-#include <ship.h>
+
+#include <vector>
 #include "bullet.h"
+#include "ship.h"
+#include <QRect>
 
 class MachineGun
 {
@@ -9,15 +12,18 @@ private:
     int itsShootSpeed;
     int itsDamage;
     int itsCanon;
-
-    std::vector<bullet*> itsBullets;  // Liste de balles tirées
-    Ship* itsShip;  // Référence au vaisseau pour connaître sa position
+    Ship* itsShip;
+    std::vector<bullet*> itsBullets;
 
 public:
     MachineGun(int shootSpeed, int damage, int canon, Ship* ship);
     ~MachineGun();
+
     void shoot();
-    const std::vector<bullet*>& getBullets() const;
+    void updateBullets();
+    const std::vector<bullet*>& getBullets() const; // pour ne pas modifer les asteroides (les lire par exemple)
+    std::vector<bullet*>& getBullets(); // pour modifier les asteroides
+
     QRect getItsGun() const;
 };
 

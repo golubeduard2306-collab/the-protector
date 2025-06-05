@@ -7,10 +7,11 @@ asteroid::asteroid(AsteroidSize size, QPointF position, int direction, bool rand
 {
     QSizeF sizePx;
     switch (size) {
-    case SMALL:  sizePx = QSizeF(40, 40); break;
-    case MEDIUM: sizePx = QSizeF(75, 75); break;
-    case LARGE:  sizePx = QSizeF(100, 100); break;
+    case SMALL:  sizePx = QSizeF(40, 40); health = 10; break;
+    case MEDIUM: sizePx = QSizeF(75, 75); health = 20; break;
+    case LARGE:  sizePx = QSizeF(100, 100); health = 35; break;
     }
+
 
     if (randomSpawn) {
         // Génère une position aléatoire en haut de l'écran
@@ -87,13 +88,18 @@ void asteroid::updateAsteroid() {
 
 void asteroid::takeDamage(int damage)
 {
-    pv -= damage;
-    qDebug() << "Astéroïde touché ! PV restants :" << this->pv;
+    health -= damage;
+    qDebug() << "Astéroïde touché ! PV restants :" << this->health;
 
     // if (this->pv <= 0) {
     //     destroyAsteroid();
     // }
 }
+
+bool asteroid::isDestroyed() const {
+    return health <= 0;
+}
+
 
 
 QRectF asteroid::getQRectF()
