@@ -40,7 +40,17 @@ ViewManager::ViewManager(QWidget *parent)
 
 ViewManager::~ViewManager()
 {
-
+    delete EgyptChoiceUI;
+    delete WorldChoiceUI;
+    delete EgyptGameUI;
+    delete lostMenuUI;
+    delete pausedUI;
+    delete playedUI;
+    delete savedUI;
+    delete settingsUI;
+    delete startMenuUI;
+    delete upgradeUI;
+    delete winUI;
 }
 
 void ViewManager::goToPlay()
