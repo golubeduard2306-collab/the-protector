@@ -21,20 +21,20 @@ public:
     explicit UpgradeShip(QWidget *parent = nullptr);
     ~UpgradeShip();
 
-    void updateCurrencyDisplay(int yellowStones, int greenStones, int blueStones, int redStones);
+    //void updateCurrencyDisplay(int yellowStones, int greenStones, int blueStones, int redStones);
 
 private:
     QVBoxLayout *pageMainLayout;
 
-    QLabel *currencyTitleLabel_us;
-    QLabel *yellowStoneIconLabel_us;
-    QLabel *yellowStoneCountLabel_us;
-    QLabel *greenStoneIconLabel_us;
-    QLabel *greenStoneCountLabel_us;
-    QLabel *blueStoneIconLabel_us;
-    QLabel *blueStoneCountLabel_us;
-    QLabel *redStoneIconLabel_us;
-    QLabel *redStoneCountLabel_us;
+    // QLabel *currencyTitleLabel_us;
+    // QLabel *yellowStoneIconLabel_us;
+    // QLabel *yellowStoneCountLabel_us;
+    // QLabel *greenStoneIconLabel_us;
+    // QLabel *greenStoneCountLabel_us;
+    // QLabel *blueStoneIconLabel_us;
+    // QLabel *blueStoneCountLabel_us;
+    // QLabel *redStoneIconLabel_us;
+    // QLabel *redStoneCountLabel_us;
 
     UpgradeNodeButton *shieldTier1Button_us;
     UpgradeNodeButton *shieldTier2Button_us;
@@ -44,15 +44,9 @@ private:
     UpgradeNodeButton *speedTier3Button_us;
     UpgradeNodeButton *speedTier4Button_us;
 
-    UpgradeNodeButton *mainCannonChoice_us;
-    UpgradeNodeButton *laserBeamChoice_us;
-    QList<UpgradeNodeButton*> shipWeaponChoices_us;
-    // QStackedWidget *shipWeaponDetailsStackedWidget_us; // Si tu as besoin d'un autre QStackedWidget ici
-
     void setupPageUI();
-    void setupCurrencyDisplay_Internal(QHBoxLayout* currencyLayout);
+    //void setupCurrencyDisplay_Internal(QHBoxLayout* currencyLayout);
     QGroupBox* createVesselCoreUpgradesGroup();
-    QGroupBox* createVesselArmamentGroup();
     QWidget* createNode(UpgradeNodeButton** buttonPtr, const QString& name, const QString& costText, const QString& tooltip, QVBoxLayout* parentLayout, void (UpgradeShip::*slot)());
 
 private slots:
@@ -63,8 +57,6 @@ private slots:
     void onSpeedTier2_us_Clicked();
     void onSpeedTier3_us_Clicked();
     void onSpeedTier4_us_Clicked();
-    void onMainCannonChoice_us_Clicked();
-    void onLaserBeamChoice_us_Clicked();
 
 signals:
     void upgradeBoughtOnThisPage(const QString& upgradeName, int cost); // Garde ce signal

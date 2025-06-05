@@ -10,56 +10,55 @@
 UpgradeShip::UpgradeShip(QWidget *parent)
     : QWidget(parent),
     pageMainLayout(new QVBoxLayout(this)),
-    currencyTitleLabel_us(nullptr),
+    /**currencyTitleLabel_us(nullptr),
     yellowStoneIconLabel_us(nullptr), yellowStoneCountLabel_us(nullptr),
     greenStoneIconLabel_us(nullptr), greenStoneCountLabel_us(nullptr),
     blueStoneIconLabel_us(nullptr), blueStoneCountLabel_us(nullptr),
-    redStoneIconLabel_us(nullptr), redStoneCountLabel_us(nullptr),
+    redStoneIconLabel_us(nullptr), redStoneCountLabel_us(nullptr),*/
     shieldTier1Button_us(nullptr), shieldTier2Button_us(nullptr), shieldTier3Button_us(nullptr),
-    speedTier1Button_us(nullptr), speedTier2Button_us(nullptr), speedTier3Button_us(nullptr), speedTier4Button_us(nullptr),
-    mainCannonChoice_us(nullptr), laserBeamChoice_us(nullptr)
+    speedTier1Button_us(nullptr), speedTier2Button_us(nullptr), speedTier3Button_us(nullptr), speedTier4Button_us(nullptr)
 {
     setStyleSheet("background-color: transparent;");
     setupPageUI();
-    updateCurrencyDisplay(0,0,0,0);
+    //updateCurrencyDisplay(0,0,0,0);
 }
 
 UpgradeShip::~UpgradeShip() {}
 
-void UpgradeShip::updateCurrencyDisplay(int yellow, int green, int blue, int red) {
-    // ... (Implémentation comme dans ma réponse précédente)
-    if(yellowStoneIconLabel_us) yellowStoneIconLabel_us->setText("[J]");
-    if(yellowStoneCountLabel_us) yellowStoneCountLabel_us->setText(QString("x%1").arg(yellow));
-    if(greenStoneIconLabel_us) greenStoneIconLabel_us->setText("[V]");
-    if(greenStoneCountLabel_us) greenStoneCountLabel_us->setText(QString("x%1").arg(green));
-    if(blueStoneIconLabel_us) blueStoneIconLabel_us->setText("[B]");
-    if(blueStoneCountLabel_us) blueStoneCountLabel_us->setText(QString("x%1").arg(blue));
-    if(redStoneIconLabel_us) redStoneIconLabel_us->setText("[R]");
-    if(redStoneCountLabel_us) redStoneCountLabel_us->setText(QString("x%1").arg(red));
-}
+// void UpgradeShip::updateCurrencyDisplay(int yellow, int green, int blue, int red) {
+//     // ... (Implémentation comme dans ma réponse précédente)
+//     if(yellowStoneIconLabel_us) yellowStoneIconLabel_us->setText("[J]");
+//     if(yellowStoneCountLabel_us) yellowStoneCountLabel_us->setText(QString("x%1").arg(yellow));
+//     if(greenStoneIconLabel_us) greenStoneIconLabel_us->setText("[V]");
+//     if(greenStoneCountLabel_us) greenStoneCountLabel_us->setText(QString("x%1").arg(green));
+//     if(blueStoneIconLabel_us) blueStoneIconLabel_us->setText("[B]");
+//     if(blueStoneCountLabel_us) blueStoneCountLabel_us->setText(QString("x%1").arg(blue));
+//     if(redStoneIconLabel_us) redStoneIconLabel_us->setText("[R]");
+//     if(redStoneCountLabel_us) redStoneCountLabel_us->setText(QString("x%1").arg(red));
+// }
 
-void UpgradeShip::setupCurrencyDisplay_Internal(QHBoxLayout* currencyLayout) {
-    // ... (Implémentation comme dans ma réponse précédente)
-    currencyTitleLabel_us = new QLabel("Ressources Vaisseau:", this);
-    currencyTitleLabel_us->setStyleSheet("font-size: 12pt; color: #eee; margin-right: 15px;");
-    currencyLayout->addWidget(currencyTitleLabel_us);
+// void UpgradeShip::setupCurrencyDisplay_Internal(QHBoxLayout* currencyLayout) {
+//     // ... (Implémentation comme dans ma réponse précédente)
+//     currencyTitleLabel_us = new QLabel("Ressources Vaisseau:", this);
+//     currencyTitleLabel_us->setStyleSheet("font-size: 12pt; color: #eee; margin-right: 15px;");
+//     currencyLayout->addWidget(currencyTitleLabel_us);
 
-    QString stoneLabelStyle = "font-size: 11pt; color: white; margin-left: 3px; margin-right: 8px;";
-    yellowStoneIconLabel_us = new QLabel("[J]", this); yellowStoneIconLabel_us->setStyleSheet(stoneLabelStyle);
-    yellowStoneCountLabel_us = new QLabel("x0", this); yellowStoneCountLabel_us->setStyleSheet(stoneLabelStyle);
-    greenStoneIconLabel_us = new QLabel("[V]", this); greenStoneIconLabel_us->setStyleSheet(stoneLabelStyle);
-    greenStoneCountLabel_us = new QLabel("x0", this); greenStoneCountLabel_us->setStyleSheet(stoneLabelStyle);
-    blueStoneIconLabel_us = new QLabel("[B]", this); blueStoneIconLabel_us->setStyleSheet(stoneLabelStyle);
-    blueStoneCountLabel_us = new QLabel("x0", this); blueStoneCountLabel_us->setStyleSheet(stoneLabelStyle);
-    redStoneIconLabel_us = new QLabel("[R]", this); redStoneIconLabel_us->setStyleSheet(stoneLabelStyle);
-    redStoneCountLabel_us = new QLabel("x0", this); redStoneCountLabel_us->setStyleSheet(stoneLabelStyle);
+//     QString stoneLabelStyle = "font-size: 11pt; color: white; margin-left: 3px; margin-right: 8px;";
+//     yellowStoneIconLabel_us = new QLabel("[J]", this); yellowStoneIconLabel_us->setStyleSheet(stoneLabelStyle);
+//     yellowStoneCountLabel_us = new QLabel("x0", this); yellowStoneCountLabel_us->setStyleSheet(stoneLabelStyle);
+//     greenStoneIconLabel_us = new QLabel("[V]", this); greenStoneIconLabel_us->setStyleSheet(stoneLabelStyle);
+//     greenStoneCountLabel_us = new QLabel("x0", this); greenStoneCountLabel_us->setStyleSheet(stoneLabelStyle);
+//     blueStoneIconLabel_us = new QLabel("[B]", this); blueStoneIconLabel_us->setStyleSheet(stoneLabelStyle);
+//     blueStoneCountLabel_us = new QLabel("x0", this); blueStoneCountLabel_us->setStyleSheet(stoneLabelStyle);
+//     redStoneIconLabel_us = new QLabel("[R]", this); redStoneIconLabel_us->setStyleSheet(stoneLabelStyle);
+//     redStoneCountLabel_us = new QLabel("x0", this); redStoneCountLabel_us->setStyleSheet(stoneLabelStyle);
 
-    currencyLayout->addWidget(yellowStoneIconLabel_us); currencyLayout->addWidget(yellowStoneCountLabel_us);
-    currencyLayout->addWidget(greenStoneIconLabel_us); currencyLayout->addWidget(greenStoneCountLabel_us);
-    currencyLayout->addWidget(blueStoneIconLabel_us); currencyLayout->addWidget(blueStoneCountLabel_us);
-    currencyLayout->addWidget(redStoneIconLabel_us); currencyLayout->addWidget(redStoneCountLabel_us);
-    currencyLayout->addStretch();
-}
+//     currencyLayout->addWidget(yellowStoneIconLabel_us); currencyLayout->addWidget(yellowStoneCountLabel_us);
+//     currencyLayout->addWidget(greenStoneIconLabel_us); currencyLayout->addWidget(greenStoneCountLabel_us);
+//     currencyLayout->addWidget(blueStoneIconLabel_us); currencyLayout->addWidget(blueStoneCountLabel_us);
+//     currencyLayout->addWidget(redStoneIconLabel_us); currencyLayout->addWidget(redStoneCountLabel_us);
+//     currencyLayout->addStretch();
+// }
 
 QWidget* UpgradeShip::createNode(UpgradeNodeButton** buttonPtr, const QString& name, const QString& costText, const QString& tooltip, QVBoxLayout* parentLayout, void (UpgradeShip::*slot)()) {
     // ... (Implémentation comme dans ma réponse précédente)
@@ -123,43 +122,23 @@ QGroupBox* UpgradeShip::createVesselCoreUpgradesGroup() {
     return vesselGroup;
 }
 
-QGroupBox* UpgradeShip::createVesselArmamentGroup() {
-    // ... (Implémentation comme dans ma réponse précédente)
-    QGroupBox *armamentGroup = new QGroupBox("Armement Principal du Vaisseau", this);
-    armamentGroup->setStyleSheet("QGroupBox { font-size: 14pt; font-weight: bold; color: white; border: 1px solid #757575; border-radius: 6px; margin-top: 1ex; padding: 10px; background-color: rgba(0,0,0,0.2);} QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top center; padding: 2px 15px; background-color: rgba(40,40,40,0.7); border-radius: 4px;}");
-    QHBoxLayout *armamentChoiceLayout = new QHBoxLayout(armamentGroup);
-    armamentChoiceLayout->setAlignment(Qt::AlignCenter); armamentChoiceLayout->setSpacing(20);
-    shipWeaponChoices_us.clear();
-    mainCannonChoice_us = new UpgradeNodeButton("Canon Standard", armamentGroup);
-    mainCannonChoice_us->setToolTip("Améliorations pour le canon standard.");
-    connect(mainCannonChoice_us, &UpgradeNodeButton::clicked, this, &UpgradeShip::onMainCannonChoice_us_Clicked);
-    armamentChoiceLayout->addWidget(mainCannonChoice_us); shipWeaponChoices_us.append(mainCannonChoice_us);
-    laserBeamChoice_us = new UpgradeNodeButton("Rayon Laser", armamentGroup);
-    laserBeamChoice_us->setToolTip("Améliorations pour le rayon laser.");
-    connect(laserBeamChoice_us, &UpgradeNodeButton::clicked, this, &UpgradeShip::onLaserBeamChoice_us_Clicked);
-    armamentChoiceLayout->addWidget(laserBeamChoice_us); shipWeaponChoices_us.append(laserBeamChoice_us);
-    armamentGroup->setLayout(armamentChoiceLayout);
-    return armamentGroup;
-}
-
 void UpgradeShip::setupPageUI() {
     // ... (Implémentation comme dans ma réponse précédente)
     pageMainLayout->setContentsMargins(15, 10, 15, 10);
     pageMainLayout->setSpacing(15);
 
-    QLabel *pageTitle = new QLabel("Arbre : VAISSEAU", this);
+    /**QLabel *pageTitle = new QLabel("Arbre : VAISSEAU", this);
     pageTitle->setFont(QFont("Arial", 20, QFont::Bold));
     pageTitle->setAlignment(Qt::AlignCenter);
     pageTitle->setStyleSheet("color: #E0E0E0; padding: 5px; background-color: transparent;");
-    pageMainLayout->addWidget(pageTitle);
+    pageMainLayout->addWidget(pageTitle);*/
 
-    QHBoxLayout *currencyDisplayLayout = new QHBoxLayout();
+    /**QHBoxLayout *currencyDisplayLayout = new QHBoxLayout();
     currencyDisplayLayout->setContentsMargins(0,5,0,10);
     setupCurrencyDisplay_Internal(currencyDisplayLayout);
-    pageMainLayout->addLayout(currencyDisplayLayout);
+    pageMainLayout->addLayout(currencyDisplayLayout);*/
 
     pageMainLayout->addWidget(createVesselCoreUpgradesGroup(), 1);
-    pageMainLayout->addWidget(createVesselArmamentGroup(), 1);
 }
 
 // --- Implémentation des Slots pour UpgradeShip ---
@@ -174,14 +153,3 @@ void UpgradeShip::onSpeedTier1_us_Clicked() { qDebug() << "UpgradeShip: Vitesse 
 void UpgradeShip::onSpeedTier2_us_Clicked() { qDebug() << "UpgradeShip: Vitesse T2"; emit upgradeBoughtOnThisPage("Vitesse T2 Vaisseau", 90); }
 void UpgradeShip::onSpeedTier3_us_Clicked() { qDebug() << "UpgradeShip: Vitesse T3"; emit upgradeBoughtOnThisPage("Vitesse T3 Vaisseau", 115); }
 void UpgradeShip::onSpeedTier4_us_Clicked() { qDebug() << "UpgradeShip: Vitesse T4"; emit upgradeBoughtOnThisPage("Vitesse T4 Vaisseau", 145); }
-
-void UpgradeShip::onMainCannonChoice_us_Clicked() {
-    for(UpgradeNodeButton* btn : shipWeaponChoices_us) { if(btn) btn->setPurchased(false); }
-    if(mainCannonChoice_us) mainCannonChoice_us->setPurchased(true);
-    qDebug() << "UpgradeShip: Choix Arme - Canon Principal";
-}
-void UpgradeShip::onLaserBeamChoice_us_Clicked() {
-    for(UpgradeNodeButton* btn : shipWeaponChoices_us) { if(btn) btn->setPurchased(false); }
-    if(laserBeamChoice_us) laserBeamChoice_us->setPurchased(true);
-    qDebug() << "UpgradeShip: Choix Arme - Rayon Laser";
-}
