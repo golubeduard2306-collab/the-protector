@@ -22,3 +22,9 @@ const std::vector<bullet*>& MachineGun::getBullets() const
 {
     return itsBullets;
 }
+
+
+QRect MachineGun::getItsGun() const
+{
+    return QRect(itsShip->getRect().x() + itsCanon, itsShip->getRect().y(), 2, 4);
+}

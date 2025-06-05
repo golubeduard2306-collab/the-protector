@@ -8,6 +8,8 @@
 #include <QPainter>
 #include <QTimer>
 #include "game.h"
+#include "machinegun.h"
+
 
 class gameEgypt : public QWidget
 {
@@ -39,12 +41,16 @@ protected:
      */
     void keyReleaseEvent(QKeyEvent *event) override;
 
+    void keyPressEventSpace(QKeyEvent *event) ;
+
+
 signals:
     void goToPause();
 
 private:
     Game *itsGame;
     QTimer *itsTimer;
+    int itsLevel;
     /**
      * @brief Draws the obstacles on the GUI.
      *
@@ -52,6 +58,9 @@ private:
      */
     void drawShip(QPainter * aPainter);
     void drawAsteroid(QPainter * aPainter);
+    void drawTitanBoss(QPainter * aPainter);
+    void drawBullet(QPainter * aPainter);
+
 };
 
 #endif // GAMEEGYPT_H

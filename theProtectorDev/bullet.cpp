@@ -1,7 +1,7 @@
 #include "bullet.h"
 
 bullet::bullet(int aX, int aY)
-    : itsBullet(aX, aY, width, height)
+    : itsBullet(aX, aY, 2, 4)
 {
 
 }

@@ -32,7 +32,7 @@ gameEgypt::gameEgypt(QWidget *parent)
 void gameEgypt::startGame(int lvl)
 {
     itsGame = new Game(width(), height(), lvl);
-
+    itsLevel = lvl;
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
     itsTimer->start(10); // Update every 40 milliseconds. 25 times per second
@@ -43,7 +43,7 @@ void gameEgypt::restartGame()
     delete itsGame;
     delete itsTimer;
 
-    itsGame = new Game(width(), height(), 1);
+    itsGame = new Game(width(), height(), itsLevel);
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
@@ -62,6 +62,11 @@ void gameEgypt::keyPressEvent(QKeyEvent *event) {
     if (event->key() == Qt::Key_Left) {
         // qDebug() << "Left pressé !";
         itsGame->moveLeft(true);
+    }
+    if (event->key() == Qt::Key_Space)
+    {
+        if (itsGame->getItsGun())
+            itsGame->getItsGun()->shoot();
     }
 }
 
@@ -82,6 +87,8 @@ void gameEgypt::keyReleaseEvent(QKeyEvent *event)
     }
 }
 
+
+
 void gameEgypt::paintEvent(QPaintEvent *event)
 {
     Q_UNUSED(event);
@@ -90,6 +97,8 @@ void gameEgypt::paintEvent(QPaintEvent *event)
 
     drawShip(&painter);
     drawAsteroid(&painter);
+    drawTitanBoss(&painter);
+    drawBullet(&painter);
 }
 
 void gameEgypt::drawShip(QPainter * aPainter)
@@ -106,9 +115,35 @@ void gameEgypt::drawAsteroid(QPainter* aPainter)
     aPainter->setPen(Qt::red);
     aPainter->setBrush(Qt::red);
 
-    for (asteroid* ast : *itsGame->getItsAsteroids())
+    const std::vector<asteroid*>& asteroids = itsGame->getItsAsteroids();
+
+    for (asteroid* ast : asteroids)
     {
-        if (ast)
-            aPainter->drawEllipse(ast->getQRectF());
+        aPainter->drawEllipse(ast->getQRectF());
+    }
+}
+
+void gameEgypt::drawTitanBoss(QPainter *aPainter)
+{
+    TitanBoss* boss = itsGame->getItsTitanBoss();
+    if (!boss) return;  // évite le crash si le boss n’existe pas
+
+    aPainter->setPen(Qt::blue);
+    aPainter->setBrush(Qt::blue);
+    aPainter->drawEllipse(boss->getItsTitanBoss());
+}
+
+
+void gameEgypt::drawBullet(QPainter* aPainter)
+{
+    aPainter->setPen(Qt::red);
+    aPainter->setBrush(Qt::red);
+
+    const std::vector<bullet*>& bullets = itsGame->getItsGun()->getBullets();
+
+    for (bullet* b : bullets)
+    {
+        if (b)
+            aPainter->drawRect(b->getRect());
     }
 }

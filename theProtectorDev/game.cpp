@@ -4,15 +4,17 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level)
 {
     itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 30, 40, 20, itsLevelWidth);
-
+    itsGun = new MachineGun(5, 1, 0, itsShip);
     // Set up the game loop timer
     itsShipTimer = new QTimer(this);
     itsAsteroidTimer = new QTimer(this);
+    itsBulletTimer = new QTimer(this);
     connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloopShip()));
     connect(itsAsteroidTimer, SIGNAL(timeout()), this, SLOT(gameloopAsteroid()));
+    connect(itsBulletTimer, SIGNAL(timeout()), this, SLOT(gameloopBullet()));
 
     itsAsteroidTimer->start(20);
-
+    itsBulletTimer->start(20);
     setupLevel(level);
 }
 
@@ -21,11 +23,18 @@ Ship* Game::getItsShip()
     return itsShip;
 }
 
-std::vector<asteroid *> *Game::getItsAsteroids() const {
-    return const_cast<std::vector<asteroid *>*>(&itsAsteroidVector);
+MachineGun* Game::getItsGun()
+{
+    return itsGun;
 }
 
-
+const std::vector<asteroid *>& Game::getItsAsteroids() const {
+    return itsAsteroidVector;
+}
+TitanBoss* Game::getItsTitanBoss()
+{
+    return itsTitanBoss;
+}
 
 void Game::moveLeft(bool itsAction)
 {
@@ -66,6 +75,18 @@ void Game::gameloopAsteroid()
     }
 }
 
+void Game::gameloopBullet()
+{
+    if (!itsGun)
+        return;  // évite le crash
+
+    for (bullet* b : itsGun->getBullets())
+    {
+        if (b)
+            b->updateBullet();
+    }
+}
+
 void Game::setupLevel(int level)
 {
     itsAsteroidVector.clear();
@@ -103,7 +124,7 @@ void Game::setupLevel(int level)
         itsAsteroidVector[4] = new asteroid(MEDIUM, 150);
         break;
     case 5:
-
+        itsTitanBoss = new TitanBoss();
         break;
     default:
         break;
