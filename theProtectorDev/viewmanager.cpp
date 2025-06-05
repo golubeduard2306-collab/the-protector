@@ -30,7 +30,7 @@ ViewManager::ViewManager(QWidget *parent)
     connect(WorldChoiceUI, &ChooseWorldMenu::egyptMenuRequested, this, &ViewManager::goToChooseLvlEgypt);
     connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::backToWorldSelection, this, &ViewManager::goToBack);
     connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::goToUpgradeMenu, this, &ViewManager::goToUpgradeE);
-    connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::levelSelected, this, &ViewManager::goToLvl11);
+    connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::levelSelected, this, &ViewManager::goToLvl);
     connect(EgyptGameUI, &gameEgypt::goToPause, this, &ViewManager::goToPause);
     connect(pausedUI, &pauseMenu::goToResumeGame, this, &ViewManager::goToResume);
     connect(pausedUI, &pauseMenu::goToRestartGame, this, &ViewManager::goToRestart);
@@ -40,7 +40,17 @@ ViewManager::ViewManager(QWidget *parent)
 
 ViewManager::~ViewManager()
 {
-
+    delete EgyptChoiceUI;
+    delete WorldChoiceUI;
+    delete EgyptGameUI;
+    delete lostMenuUI;
+    delete pausedUI;
+    delete playedUI;
+    delete savedUI;
+    delete settingsUI;
+    delete startMenuUI;
+    delete upgradeUI;
+    delete winUI;
 }
 
 void ViewManager::goToPlay()
@@ -141,11 +151,11 @@ void ViewManager::goToUpgradeE()
     parentMenuUI = 1;
 }
 
-void ViewManager::goToLvl11()
+void ViewManager::goToLvl(int lvl)
 {
     EgyptChoiceUI->close();
     EgyptGameUI->show();
-    EgyptGameUI->startGame();
+    EgyptGameUI->startGame(lvl);
 }
 
 void ViewManager::goToPause()

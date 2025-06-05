@@ -1,16 +1,27 @@
 #include "game.h"
 
-Game::Game(int LevelWidth, int LevelBottom, QObject *parent)
-    : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom)
+Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
+    : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level)
 {
     itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 30, 40, 20, itsLevelWidth);
-    itsAsteroid = new asteroid(460, 120, 100, 15, 15, 3);
+    itsGun = new MachineGun(5, 1, 0, itsShip);
     // Set up the game loop timer
     itsShipTimer = new QTimer(this);
     itsAsteroidTimer = new QTimer(this);
+    itsShootTimer = new QTimer(this);
+    itsPhaseBossTimer = new QTimer(this);
+    itsBossTimer = new QTimer(this);
     connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloopShip()));
     connect(itsAsteroidTimer, SIGNAL(timeout()), this, SLOT(gameloopAsteroid()));
+    connect(itsShootTimer, &QTimer::timeout, this, [this]() {itsGun->shoot();});
+    connect(itsBossTimer, &QTimer::timeout, this, [this]() {itsTitanBoss->updateBossPos(itsShip, itsPhaseBossTimer, itsBossTimer);});
+    connect(itsPhaseBossTimer, SIGNAL(timeout()), this, SLOT(gameloopTitanBoss()));
     itsAsteroidTimer->start(20);
+    setupLevel(itsLevel);
+
+    itsBulletTimer = new QTimer(this);
+    connect(itsBulletTimer, &QTimer::timeout, this, &Game::gameloopBullet);
+    itsBulletTimer->start(10);
 }
 
 Ship* Game::getItsShip()
@@ -18,17 +29,24 @@ Ship* Game::getItsShip()
     return itsShip;
 }
 
-
-asteroid* Game::getItsAsteroid()
+MachineGun* Game::getItsGun()
 {
-    return itsAsteroid;
+    return itsGun;
+}
+
+const std::vector<asteroid *>& Game::getItsAsteroids() const {
+    return itsAsteroidVector;
+}
+TitanBoss* Game::getItsTitanBoss()
+{
+    return itsTitanBoss;
 }
 
 void Game::moveLeft(bool itsAction)
 {
     if(itsAction)
     {
-        itsShipTimer->start(3); // Start the game loop with a 10 ms interval
+        itsShipTimer->start(3); // Start the game loop with a 3 ms interval
     }
     else
     {
@@ -41,13 +59,21 @@ void Game::moveRight(bool itsAction)
 {
     if(itsAction)
     {
-        itsShipTimer->start(3); // Start the game loop with a 10 ms interval
+        itsShipTimer->start(3); // Start the game loop with a 3 ms interval
     }
     else
     {
         itsShipTimer->stop();
     }
     itsShip->moveRight(itsAction);
+}
+
+void Game::startShooting() {
+    itsShootTimer->start(80);  // une balle toutes les 200ms
+}
+
+void Game::stopShooting() {
+    itsShootTimer->stop();
 }
 
 void Game::gameloopShip()
@@ -57,5 +83,145 @@ void Game::gameloopShip()
 
 void Game::gameloopAsteroid()
 {
-    itsAsteroid->updateAsteroid();
+    if(itsAsteroidVector.empty())
+    {
+        itsLevel += 1;
+        setupLevel(itsLevel);
+    }
+    for (asteroid* ast : itsAsteroidVector)
+    {
+        ast->updateAsteroid();
+    }
 }
+
+void Game::gameloopBullet()
+{
+    if (!itsGun) return;
+
+    auto& bullets = const_cast<std::vector<bullet*>&>(itsGun->getBullets());
+    std::vector<asteroid*> newAsteroids;  // pour stocker les fragments à ajouter après la boucle
+
+    for (size_t i = 0; i < bullets.size(); ++i)
+    {
+        bullet* b = bullets[i];
+        if (!b) continue;
+        b->updateBullet();
+        QRect bulletRect = b->getRect();
+
+        for (size_t j = 0; j < itsAsteroidVector.size(); ++j)
+        {
+            asteroid* ast = itsAsteroidVector[j];
+            if (ast->getQRectF().toRect().intersects(bulletRect))
+            {
+                emit signalAsteroidDestroyed();
+
+                // === Préparer les fragments ===
+                QPointF pos = ast->getQRectF().center();
+
+                if (ast->getSize() == LARGE) {
+                    newAsteroids.push_back(new asteroid(MEDIUM, pos + QPointF(-10, 0), -1, false));
+                    newAsteroids.push_back(new asteroid(MEDIUM, pos + QPointF(10, 0), 1, false));
+                } else if (ast->getSize() == MEDIUM) {
+                    newAsteroids.push_back(new asteroid(SMALL, pos + QPointF(-5, 0), -1, false));
+                    newAsteroids.push_back(new asteroid(SMALL, pos + QPointF(5, 0), 1, false));
+                }
+
+                delete b;
+                bullets.erase(bullets.begin() + i);
+                --i;
+
+                delete ast;
+                itsAsteroidVector.erase(itsAsteroidVector.begin() + j);
+                --j;
+
+                break; // sortir de la boucle des astéroïdes
+            }
+        }
+    }
+
+    // === Ajout des fragments après la boucle ===
+    for (asteroid* newAst : newAsteroids)
+    {
+        itsAsteroidVector.push_back(newAst);
+    }
+}
+
+void Game::gameloopTitanBoss()
+{
+    itsPhaseBossTimer->stop();
+    itsBossTimer->setInterval(1);
+    itsTitanBoss->setIsSeek(false);
+}
+
+void Game::setupLevel(int level)
+{
+    // Nettoyer les anciens astéroïdes
+    for (asteroid* a : itsAsteroidVector) {
+        delete a;
+    }
+    itsAsteroidVector.clear();
+
+    switch (level) {
+    case 1:
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(20, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(10, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(20, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(10, 0), +1));
+        break;
+
+    case 2:
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(100, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(20, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(10, 0), -1));
+        break;
+
+    case 3:
+        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(7, 0),  +1));
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(70, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(50, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(60, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(5, 0),  +1));
+        break;
+
+    case 4:
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(20, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(70, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(100, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(150, 0), +1));
+        break;
+
+    case 5:
+        itsTitanBoss = new TitanBoss();
+        itsBossTimer->start(10);
+        break;
+
+    default:
+        break;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

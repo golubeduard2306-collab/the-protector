@@ -41,7 +41,7 @@ private slots:
     void goToBack();
     void goToChooseLvlEgypt();
     void goToUpgradeE();
-    void goToLvl11();
+    void goToLvl(int lvl);
     void goToPause();
     void goToResume();
     void goToRestart();

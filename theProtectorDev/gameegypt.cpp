@@ -29,9 +29,17 @@ gameEgypt::gameEgypt(QWidget *parent)
     // --- Fin de la configuration de l'arrière-plan ---
 }
 
-void gameEgypt::startGame()
+void gameEgypt::startGame(int lvl)
 {
-    itsGame = new Game(width(), height());
+    itsGame = new Game(width(), height(), lvl);
+    itsLevel = lvl;
+
+    // connect the signal when a asteroid is destroyed
+    connect(itsGame, &Game::signalAsteroidDestroyed, [this]() {
+        static int score = 0;
+        ++score;
+        qDebug() << "Score actuel :" << score;
+    });
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
@@ -43,7 +51,7 @@ void gameEgypt::restartGame()
     delete itsGame;
     delete itsTimer;
 
-    itsGame = new Game(width(), height());
+    itsGame = new Game(width(), height(), itsLevel);
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
@@ -63,6 +71,9 @@ void gameEgypt::keyPressEvent(QKeyEvent *event) {
         // qDebug() << "Left pressé !";
         itsGame->moveLeft(true);
     }
+    if (event->key() == Qt::Key_Space) {
+        itsGame->startShooting();
+    }
 }
 
 /**
@@ -80,7 +91,12 @@ void gameEgypt::keyReleaseEvent(QKeyEvent *event)
     {
         itsGame->moveRight(false);
     }
+    if (event->key() == Qt::Key_Space) {
+        itsGame->stopShooting();
+    }
 }
+
+
 
 void gameEgypt::paintEvent(QPaintEvent *event)
 {
@@ -90,6 +106,8 @@ void gameEgypt::paintEvent(QPaintEvent *event)
 
     drawShip(&painter);
     drawAsteroid(&painter);
+    drawTitanBoss(&painter);
+    drawBullet(&painter);
 }
 
 void gameEgypt::drawShip(QPainter * aPainter)
@@ -101,11 +119,56 @@ void gameEgypt::drawShip(QPainter * aPainter)
 }
 
 
-void gameEgypt::drawAsteroid(QPainter * aPainter)
+void gameEgypt::drawAsteroid(QPainter* aPainter)
 {
     aPainter->setPen(Qt::red);
     aPainter->setBrush(Qt::red);
 
-    aPainter->drawEllipse(itsGame->getItsAsteroid()->getQRectF());
+    const std::vector<asteroid*>& asteroids = itsGame->getItsAsteroids();
+
+    for (asteroid* ast : asteroids)
+    {
+        QRectF r = ast->getQRectF();
+
+        if (std::isnan(r.x()) || std::isnan(r.y()) || std::isnan(r.width()) || std::isnan(r.height()) ||
+            !r.isValid()) {
+            qWarning() << "Rect invalide pour asteroïde:" << r;
+            continue;
+        }
+
+        aPainter->drawEllipse(r);
+    }
 }
 
+void gameEgypt::drawTitanBoss(QPainter *aPainter)
+{
+    TitanBoss* boss = itsGame->getItsTitanBoss();
+    if (!boss) return;  // évite le crash si le boss n’existe pas
+
+    if(itsGame->getItsTitanBoss()->getIsClimb())
+    {
+        aPainter->setPen(Qt::red);
+        aPainter->setBrush(Qt::red);
+    }
+    else
+    {
+        aPainter->setPen(Qt::blue);
+        aPainter->setBrush(Qt::blue);
+    }
+    aPainter->drawEllipse(boss->getItsTitanBoss());
+}
+
+
+void gameEgypt::drawBullet(QPainter* aPainter)
+{
+    aPainter->setPen(Qt::red);
+    aPainter->setBrush(Qt::red);
+
+    const std::vector<bullet*>& bullets = itsGame->getItsGun()->getBullets();
+
+    for (bullet* b : bullets)
+    {
+        if (b)
+            aPainter->drawRect(b->getRect());
+    }
+}

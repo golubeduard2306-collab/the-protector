@@ -3,8 +3,14 @@
 
 #include <QObject>
 #include <QTimer>
+#include <vector>
+#include <QRandomGenerator> // pour la direction aléatoire
 #include "ship.h"
 #include "asteroid.h"
+#include "titanboss.h"
+#include "bullet.h"
+#include "machinegun.h"
+
 
 
 class Game : public QObject
@@ -12,22 +18,46 @@ class Game : public QObject
     Q_OBJECT
 private:
     Ship *itsShip;
-    asteroid *itsAsteroid;
+    TitanBoss *itsTitanBoss;
+    MachineGun* itsGun;
     QTimer* itsShipTimer;
     QTimer* itsAsteroidTimer;
+    QTimer* itsShootTimer;
+    QTimer* itsBulletTimer;
+    QTimer* itsPhaseBossTimer;
+    QTimer* itsBossTimer;
+
+
     int itsLevelWidth;
     int itsLevelBottom;
+    int itsLevel;
+    std::vector<asteroid *> itsAsteroidVector;
 
 public:
-    Game(int LevelWidth, int LevelBottom, QObject *parent = nullptr);
+    Game(int LevelWidth, int LevelBottom, int level, QObject *parent = nullptr);
     Ship *getItsShip();
-    asteroid *getItsAsteroid();
+    TitanBoss *getItsTitanBoss();
+    MachineGun *getItsGun();
+
     void moveLeft(bool itsAction);
     void moveRight(bool itsAction);
+    void startShooting();
+    void stopShooting();
+    const std::vector<asteroid *>& getItsAsteroids() const;
+    void setupLevel(int level);
+
+
+
 
 private slots:
     void gameloopShip();
     void gameloopAsteroid();
+    void gameloopBullet();
+    void gameloopTitanBoss();
+
+signals:
+    void signalAsteroidDestroyed();  // Émettre un signal
+
 };
 
 #endif // GAME_H

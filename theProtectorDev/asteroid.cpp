@@ -1,13 +1,45 @@
 #include "asteroid.h"
-#include <QDebug> // Optionnel, pour les messages de débogage
+#include <QDebug>
 
-// Définition du constructeur corrigée
-asteroid::asteroid(float initialX, float initialY, int size, int speedX, int speedY, int hp)
-    : itsAsteroid(initialX, initialY, size, size), pv(hp), xSpeed(speedX), ySpeed(speedY)
+
+asteroid::asteroid(AsteroidSize size, QPointF position, int direction, bool randomSpawn)
+    : itsSize(size), itsDirection(direction)
 {
+    QSizeF sizePx;
+    switch (size) {
+    case SMALL:  sizePx = QSizeF(40, 40); break;
+    case MEDIUM: sizePx = QSizeF(75, 75); break;
+    case LARGE:  sizePx = QSizeF(100, 100); break;
+    }
 
+    if (randomSpawn) {
+        // Génère une position aléatoire en haut de l'écran
+        std::random_device rd;
+        std::mt19937 gen(rd());
 
+        std::uniform_int_distribution<> disY(-110, -100);
+        int initialY = disY(gen);
+
+        std::uniform_int_distribution<> disX(300, 660);
+        int initialX = disX(gen);
+
+        position = QPointF(initialX, initialY);  // Écrase la position passée
+    }
+
+    itsAsteroid = QRectF(position, sizePx);
+
+    // Vitesse horizontale aléatoire selon la direction
+    std::random_device rd;
+    std::mt19937 gen(rd());
+
+    std::uniform_int_distribution<> disXSpeed(5, 10);
+    int baseSpeed = disXSpeed(gen);
+    xSpeed = baseSpeed * itsDirection;
+
+    // Vitesse verticale initiale à 0 (tombe avec la gravité ensuite)
+    ySpeed = 0;
 }
+
 
 void asteroid::updateAsteroid() {
     // La gravité s'applique toujours (accélère vers le bas)
@@ -46,10 +78,10 @@ void asteroid::updateAsteroid() {
     }
 
     // Collision avec le plafond (optionnel)
-    if (itsAsteroid.top() <= HeightLvl) {
-        itsAsteroid.moveTop(HeightLvl);
-        ySpeed = abs(ySpeed) * bounceFactor;  // Rebond vers le bas
-    }
+    // if (itsAsteroid.top() <= HeightLvl) {
+    //     itsAsteroid.moveTop(HeightLvl);
+    //     ySpeed = abs(ySpeed) * bounceFactor;  // Rebond vers le bas
+    // }
 }
 
 
@@ -62,6 +94,7 @@ void asteroid::takeDamage(int damage)
     //     destroyAsteroid();
     // }
 }
+
 
 QRectF asteroid::getQRectF()
 {
