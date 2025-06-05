@@ -9,11 +9,13 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     itsShipTimer = new QTimer(this);
     itsAsteroidTimer = new QTimer(this);
     itsShootTimer = new QTimer(this);
+    itsPhaseBossTimer = new QTimer(this);
+    itsBossTimer = new QTimer(this);
     connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloopShip()));
     connect(itsAsteroidTimer, SIGNAL(timeout()), this, SLOT(gameloopAsteroid()));
-    connect(itsShootTimer, &QTimer::timeout, this, [this]() {
-        itsGun->shoot();
-    });
+    connect(itsShootTimer, &QTimer::timeout, this, [this]() {itsGun->shoot();});
+    connect(itsBossTimer, &QTimer::timeout, this, [this]() {itsTitanBoss->updateBossPos(itsShip, itsPhaseBossTimer, itsBossTimer);});
+    connect(itsPhaseBossTimer, SIGNAL(timeout()), this, SLOT(gameloopTitanBoss()));
     itsAsteroidTimer->start(20);
     setupLevel(level);
 
@@ -99,6 +101,13 @@ void Game::gameloopBullet()
     }
 }
 
+void Game::gameloopTitanBoss()
+{
+    itsPhaseBossTimer->stop();
+    itsBossTimer->setInterval(1);
+    itsTitanBoss->setIsSeek(false);
+}
+
 void Game::setupLevel(int level)
 {
     itsAsteroidVector.clear();
@@ -137,6 +146,7 @@ void Game::setupLevel(int level)
         break;
     case 5:
         itsTitanBoss = new TitanBoss();
+        itsBossTimer->start(10);
         break;
     default:
         break;

@@ -129,8 +129,16 @@ void gameEgypt::drawTitanBoss(QPainter *aPainter)
     TitanBoss* boss = itsGame->getItsTitanBoss();
     if (!boss) return;  // évite le crash si le boss n’existe pas
 
-    aPainter->setPen(Qt::blue);
-    aPainter->setBrush(Qt::blue);
+    if(itsGame->getItsTitanBoss()->getIsClimb())
+    {
+        aPainter->setPen(Qt::red);
+        aPainter->setBrush(Qt::red);
+    }
+    else
+    {
+        aPainter->setPen(Qt::blue);
+        aPainter->setBrush(Qt::blue);
+    }
     aPainter->drawEllipse(boss->getItsTitanBoss());
 }
 

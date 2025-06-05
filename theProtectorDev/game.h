@@ -23,6 +23,8 @@ private:
     QTimer* itsAsteroidTimer;
     QTimer* itsShootTimer;
     QTimer* itsBulletTimer;
+    QTimer* itsPhaseBossTimer;
+    QTimer* itsBossTimer;
 
 
     int itsLevelWidth;
@@ -48,6 +50,7 @@ private slots:
     void gameloopShip();
     void gameloopAsteroid();
     void gameloopBullet();
+    void gameloopTitanBoss();
 
 };
 

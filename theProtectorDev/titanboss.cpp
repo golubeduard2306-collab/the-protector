@@ -2,15 +2,19 @@
 
 TitanBoss::TitanBoss()
 {
-    itsTitanBoss = QRectF(405, itsY, 150, 150);
+    itsTitanBoss = QRectF(405, -160, 150, 150);
 }
 
-void TitanBoss::updateBossPos(Ship *itsShip)
+void TitanBoss::updateBossPos(Ship *itsShip, QTimer* itsPhaseTimer, QTimer* itsBossTimer)
 {
     if (isClimb) // si on est en phase montante
     {
+        if(itsBossTimer->interval() != 8)
+        {
+            itsBossTimer->setInterval(8);
+        }
         itsX = 0; // Pas de déplacemen horizontal
-        itsVy += itsGravity;
+        itsVy = -itsGravity;
         itsY = itsTitanBoss.y()+itsVy; // Déplacement horizontal du boss
 
         if (itsY <= itsMaxHeight) {
@@ -22,13 +26,21 @@ void TitanBoss::updateBossPos(Ship *itsShip)
     }
     else if(isSeek) // si on est on phase de recherche
     {
+        if(!itsPhaseTimer->isActive())
+        {
+            itsPhaseTimer->start(3000);
+        }
+        if(itsBossTimer->interval() != 5)
+        {
+            itsBossTimer->setInterval(5);
+        }
         itsY = 0;
         // Suis le vaisseau
-        if (itsX < itsShip->getRect().x())
+        if ((itsX < (itsShip->getRect().x() -52.5)) && (itsX < (960 - 150)))
         {
             itsVx = 1;
         }
-        else if (itsX > itsShip->getRect().x())
+        else if ((itsX > (itsShip->getRect().x()-52.5)) && itsX > 0)
         {
             itsVx = -1;
         }
@@ -39,8 +51,8 @@ void TitanBoss::updateBossPos(Ship *itsShip)
         itsX = itsTitanBoss.x() + itsVx;
     }else
     {
-        itsX = 0;
-        itsVy += itsGravity;
+        itsVx = 0;
+        itsVy = itsGravity;
         itsY = itsTitanBoss.y() + itsVy;
         if (itsTitanBoss.bottom() >= Groundlvl)
         {
@@ -48,12 +60,29 @@ void TitanBoss::updateBossPos(Ship *itsShip)
 
             itsVy = sqrt(2 * itsGravity * 510);
             isClimb = true;
+            itsBossTimer->setInterval(500);
         }
     }
-    itsTitanBoss.translate(itsX, itsY);
+    itsTitanBoss.moveLeft(itsTitanBoss.left() + itsVx);
+    itsTitanBoss.moveTop(itsTitanBoss.top() + itsVy);
+}
+
+bool TitanBoss::getIsClimb()
+{
+    return isClimb;
+}
+
+bool TitanBoss::getIsSeek()
+{
+    return isSeek;
 }
 
 QRectF TitanBoss::getItsTitanBoss()
 {
     return itsTitanBoss;
+}
+
+void TitanBoss::setIsSeek(bool seekState)
+{
+    isSeek = seekState;
 }
