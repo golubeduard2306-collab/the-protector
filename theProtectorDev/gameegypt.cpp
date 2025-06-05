@@ -40,6 +40,7 @@ void gameEgypt::startGame(int lvl)
         ++score;
         qDebug() << "Score actuel :" << score;
     });
+    connect(itsGame, &Game::signalNewLevel, this, [this]() {qDebug("Signal");++itsLevel;});
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
@@ -50,6 +51,8 @@ void gameEgypt::restartGame()
 {
     delete itsGame;
     delete itsTimer;
+
+    qDebug() << itsLevel;
 
     itsGame = new Game(width(), height(), itsLevel);
 

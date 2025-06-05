@@ -20,6 +20,7 @@ private:
     Ship *itsShip;
     TitanBoss *itsTitanBoss;
     MachineGun* itsGun;
+    QTimer* itsLevelUpTimer;
     QTimer* itsShipTimer;
     QTimer* itsAsteroidTimer;
     QTimer* itsShootTimer;
@@ -35,6 +36,7 @@ private:
 
 public:
     Game(int LevelWidth, int LevelBottom, int level, QObject *parent = nullptr);
+    ~Game();
     Ship *getItsShip();
     TitanBoss *getItsTitanBoss();
     MachineGun *getItsGun();
@@ -57,6 +59,7 @@ private slots:
 
 signals:
     void signalAsteroidDestroyed();  // Émettre un signal
+    void signalNewLevel();
 
 };
 

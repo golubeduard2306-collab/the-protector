@@ -11,17 +11,35 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     itsShootTimer = new QTimer(this);
     itsPhaseBossTimer = new QTimer(this);
     itsBossTimer = new QTimer(this);
+    itsLevelUpTimer = new QTimer(this);
     connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloopShip()));
     connect(itsAsteroidTimer, SIGNAL(timeout()), this, SLOT(gameloopAsteroid()));
     connect(itsShootTimer, &QTimer::timeout, this, [this]() {itsGun->shoot();});
     connect(itsBossTimer, &QTimer::timeout, this, [this]() {itsTitanBoss->updateBossPos(itsShip, itsPhaseBossTimer, itsBossTimer);});
     connect(itsPhaseBossTimer, SIGNAL(timeout()), this, SLOT(gameloopTitanBoss()));
+    connect(itsLevelUpTimer, &QTimer::timeout, this, [this]() {itsLevel++;setupLevel(itsLevel);itsLevelUpTimer->stop();});
     itsAsteroidTimer->start(20);
     setupLevel(itsLevel);
 
     itsBulletTimer = new QTimer(this);
     connect(itsBulletTimer, &QTimer::timeout, this, &Game::gameloopBullet);
     itsBulletTimer->start(10);
+}
+
+Game::~Game()
+{
+    delete itsShip;
+    delete itsGun;
+    delete itsShipTimer;
+    delete itsAsteroidTimer;
+    delete itsShootTimer;
+    delete itsPhaseBossTimer;
+    delete itsBossTimer;
+    delete itsLevelUpTimer;
+    delete itsBulletTimer;
+    for (asteroid* a : itsAsteroidVector) {
+        delete a;
+    }
 }
 
 Ship* Game::getItsShip()
@@ -83,10 +101,13 @@ void Game::gameloopShip()
 
 void Game::gameloopAsteroid()
 {
-    if(itsAsteroidVector.empty())
+    if(itsAsteroidVector.empty() && itsLevel < 5)
     {
-        itsLevel += 1;
+        itsLevel++;
         setupLevel(itsLevel);
+        emit signalNewLevel();
+        // itsLevelUpTimer->start(1000);
+        // emit signalNewLevel();
     }
     for (asteroid* ast : itsAsteroidVector)
     {
@@ -163,6 +184,7 @@ void Game::setupLevel(int level)
 
     switch (level) {
     case 1:
+        qDebug("setup lvl 1");
         itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(20, 0), +1));
         itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
         itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(10, 0), +1));
@@ -171,6 +193,7 @@ void Game::setupLevel(int level)
         break;
 
     case 2:
+        qDebug("setup lvl 2");
         itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(100, 0), -1));
         itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), +1));
         itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
@@ -179,6 +202,7 @@ void Game::setupLevel(int level)
         break;
 
     case 3:
+        qDebug("setup lvl 3");
         itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(7, 0),  +1));
         itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(70, 0), -1));
         itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(50, 0), +1));
@@ -187,6 +211,7 @@ void Game::setupLevel(int level)
         break;
 
     case 4:
+        qDebug("setup lvl 4");
         itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(20, 0), +1));
         itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
         itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(70, 0), +1));
@@ -195,6 +220,7 @@ void Game::setupLevel(int level)
         break;
 
     case 5:
+        qDebug("setup Boss");
         itsTitanBoss = new TitanBoss();
         itsBossTimer->start(10);
         break;
