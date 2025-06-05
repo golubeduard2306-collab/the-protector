@@ -222,10 +222,10 @@ void Game::checkCollision()
     }
 
     // === Ajouter les nouveaux fragments ===
-//     for (asteroid* newAst : newAsteroids)
-//     {
-//         itsAsteroidVector.push_back(newAst);
-//     }
+    for (asteroid* newAst : newAsteroids)
+    {
+        itsAsteroidVector.push_back(newAst);
+    }
 }
 
 
