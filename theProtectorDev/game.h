@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QTimer>
 #include <vector>
+#include <QRandomGenerator> // pour la direction aléatoire
 #include "ship.h"
 #include "asteroid.h"
 #include "titanboss.h"
@@ -44,10 +45,15 @@ public:
     void setupLevel(int level);
 
 
+
+
 private slots:
     void gameloopShip();
     void gameloopAsteroid();
     void gameloopBullet();
+
+signals:
+    void signalAsteroidDestroyed();  // Émettre un signal
 
 };
 

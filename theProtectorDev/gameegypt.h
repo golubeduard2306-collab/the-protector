@@ -61,6 +61,7 @@ private:
     void drawTitanBoss(QPainter * aPainter);
     void drawBullet(QPainter * aPainter);
 
+
 };
 
 #endif // GAMEEGYPT_H

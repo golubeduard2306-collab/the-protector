@@ -33,6 +33,14 @@ void gameEgypt::startGame(int lvl)
 {
     itsGame = new Game(width(), height(), lvl);
     itsLevel = lvl;
+
+    // connect the signal when a asteroid is destroyed
+    connect(itsGame, &Game::signalAsteroidDestroyed, [this]() {
+        static int score = 0;
+        ++score;
+        qDebug() << "Score actuel :" << score;
+    });
+
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
     itsTimer->start(10); // Update every 40 milliseconds. 25 times per second
@@ -120,7 +128,15 @@ void gameEgypt::drawAsteroid(QPainter* aPainter)
 
     for (asteroid* ast : asteroids)
     {
-        aPainter->drawEllipse(ast->getQRectF());
+        QRectF r = ast->getQRectF();
+
+        if (std::isnan(r.x()) || std::isnan(r.y()) || std::isnan(r.width()) || std::isnan(r.height()) ||
+            !r.isValid()) {
+            qWarning() << "Rect invalide pour asteroïde:" << r;
+            continue;
+        }
+
+        aPainter->drawEllipse(r);
     }
 }
 

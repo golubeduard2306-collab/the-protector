@@ -89,55 +89,102 @@ void Game::gameloopAsteroid()
 
 void Game::gameloopBullet()
 {
-    if (!itsGun)
-        return;  // évite le crash
+    if (!itsGun) return;
 
-    for (bullet* b : itsGun->getBullets())
+    auto& bullets = const_cast<std::vector<bullet*>&>(itsGun->getBullets());
+    std::vector<asteroid*> newAsteroids;  // pour stocker les fragments à ajouter après la boucle
+
+    for (size_t i = 0; i < bullets.size(); ++i)
     {
-        if (b)
-            b->updateBullet();
+        bullet* b = bullets[i];
+        if (!b) continue;
+        b->updateBullet();
+        QRect bulletRect = b->getRect();
+
+        for (size_t j = 0; j < itsAsteroidVector.size(); ++j)
+        {
+            asteroid* ast = itsAsteroidVector[j];
+            if (ast->getQRectF().toRect().intersects(bulletRect))
+            {
+                emit signalAsteroidDestroyed();
+
+                // === Préparer les fragments ===
+                QPointF pos = ast->getQRectF().center();
+
+                if (ast->getSize() == LARGE) {
+                    newAsteroids.push_back(new asteroid(MEDIUM, pos + QPointF(-10, 0), -1, false));
+                    newAsteroids.push_back(new asteroid(MEDIUM, pos + QPointF(10, 0), 1, false));
+                } else if (ast->getSize() == MEDIUM) {
+                    newAsteroids.push_back(new asteroid(SMALL, pos + QPointF(-5, 0), -1, false));
+                    newAsteroids.push_back(new asteroid(SMALL, pos + QPointF(5, 0), 1, false));
+                }
+
+                delete b;
+                bullets.erase(bullets.begin() + i);
+                --i;
+
+                delete ast;
+                itsAsteroidVector.erase(itsAsteroidVector.begin() + j);
+                --j;
+
+                break; // sortir de la boucle des astéroïdes
+            }
+        }
+    }
+
+    // === Ajout des fragments après la boucle ===
+    for (asteroid* newAst : newAsteroids)
+    {
+        itsAsteroidVector.push_back(newAst);
     }
 }
 
+
 void Game::setupLevel(int level)
 {
+    // Nettoyer les anciens astéroïdes
+    for (asteroid* a : itsAsteroidVector) {
+        delete a;
+    }
     itsAsteroidVector.clear();
+
     switch (level) {
     case 1:
-        itsAsteroidVector.resize(5);
-        itsAsteroidVector[0] = new asteroid(MEDIUM, 20);
-        itsAsteroidVector[1] = new asteroid(MEDIUM, 50);
-        itsAsteroidVector[2] = new asteroid(SMALL, 10);
-        itsAsteroidVector[3] = new asteroid(SMALL, 20);
-        itsAsteroidVector[4] = new asteroid(LARGE, 10);
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(20, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(10, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(20, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(10, 0), +1));
         break;
+
     case 2:
-        itsAsteroidVector.resize(5);
-        itsAsteroidVector[0] = new asteroid(LARGE, 100);
-        itsAsteroidVector[1] = new asteroid(MEDIUM, 50);
-        itsAsteroidVector[2] = new asteroid(MEDIUM, 50);
-        itsAsteroidVector[3] = new asteroid(SMALL, 20);
-        itsAsteroidVector[4] = new asteroid(LARGE, 10);
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(100, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(20, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(10, 0), -1));
         break;
+
     case 3:
-        itsAsteroidVector.resize(5);
-        itsAsteroidVector[0] = new asteroid(SMALL, 7);
-        itsAsteroidVector[1] = new asteroid(LARGE, 70);
-        itsAsteroidVector[2] = new asteroid(LARGE, 50);
-        itsAsteroidVector[3] = new asteroid(LARGE, 60);
-        itsAsteroidVector[4] = new asteroid(MEDIUM, 5);
+        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(7, 0),  +1));
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(70, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(50, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(60, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(5, 0),  +1));
         break;
+
     case 4:
-        itsAsteroidVector.resize(5);
-        itsAsteroidVector[0] = new asteroid(MEDIUM, 20);
-        itsAsteroidVector[1] = new asteroid(MEDIUM, 50);
-        itsAsteroidVector[2] = new asteroid(MEDIUM, 70);
-        itsAsteroidVector[3] = new asteroid(MEDIUM, 100);
-        itsAsteroidVector[4] = new asteroid(MEDIUM, 150);
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(20, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(70, 0), +1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(100, 0), -1));
+        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(150, 0), +1));
         break;
+
     case 5:
         itsTitanBoss = new TitanBoss();
         break;
+
     default:
         break;
     }
