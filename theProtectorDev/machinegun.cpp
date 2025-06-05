@@ -7,6 +7,14 @@ MachineGun::MachineGun(int shootSpeed, int damage, int canon, Ship* ship)
 
 }
 
+MachineGun::~MachineGun()
+{
+    for (bullet* a : itsBullets) {
+        delete a;
+    }
+    delete itsShip;
+}
+
 void MachineGun::shoot()
 {
     // On récupère la position du vaisseau

@@ -15,6 +15,7 @@ private:
 
 public:
     MachineGun(int shootSpeed, int damage, int canon, Ship* ship);
+    ~MachineGun();
     void shoot();
     const std::vector<bullet*>& getBullets() const;
     QRect getItsGun() const;
