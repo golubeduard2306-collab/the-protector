@@ -17,7 +17,7 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     connect(itsBossTimer, &QTimer::timeout, this, [this]() {itsTitanBoss->updateBossPos(itsShip, itsPhaseBossTimer, itsBossTimer);});
     connect(itsPhaseBossTimer, SIGNAL(timeout()), this, SLOT(gameloopTitanBoss()));
     itsAsteroidTimer->start(20);
-    setupLevel(level);
+    setupLevel(itsLevel);
 
     itsBulletTimer = new QTimer(this);
     connect(itsBulletTimer, &QTimer::timeout, this, &Game::gameloopBullet);
@@ -83,6 +83,11 @@ void Game::gameloopShip()
 
 void Game::gameloopAsteroid()
 {
+    if(itsAsteroidVector.empty())
+    {
+        itsLevel += 1;
+        setupLevel(itsLevel);
+    }
     for (asteroid* ast : itsAsteroidVector)
     {
         ast->updateAsteroid();
@@ -141,15 +146,12 @@ void Game::gameloopBullet()
     }
 }
 
-<<<<<<< HEAD
-=======
 void Game::gameloopTitanBoss()
 {
     itsPhaseBossTimer->stop();
     itsBossTimer->setInterval(1);
     itsTitanBoss->setIsSeek(false);
 }
->>>>>>> DEV
 
 void Game::setupLevel(int level)
 {

@@ -23,6 +23,7 @@ class asteroid
 {
 
 private:
+    AsteroidSize itsSize;
     QRectF itsAsteroid;
     int pv;
     int xSpeed;
@@ -35,7 +36,6 @@ private:
     QRectF itsRect;
     float bounceFactor = 0.9;
     float mass;
-    AsteroidSize itsSize;
 
     const float gravity = 1;
     float reboundHeight = 350;
