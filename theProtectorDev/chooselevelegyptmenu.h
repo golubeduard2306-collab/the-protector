@@ -15,6 +15,9 @@ public:
     explicit ChooseLevelEgyptMenu(QWidget *parent = nullptr);
     ~ChooseLevelEgyptMenu();
 
+    // void setIsAccess();
+    // bool getIsAccess();
+
 private:
     QLabel *titleLabel; // "EGYPT"
     QPushButton *level1Button; // "LEVEL 1"
@@ -35,6 +38,7 @@ private:
     // Méthodes
     void setupUi();
     void setBackground(); // Pour l'image de fond "backEgypt"
+    int itsLvl = 2;
 
 private slots:
     // Slots pour les clics des boutons de niveau

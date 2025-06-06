@@ -51,6 +51,7 @@ startMenu::startMenu(QWidget *parent)
 
 startMenu::~startMenu()
 {
+
 }
 
 void startMenu::setupAnimatedBackground(const QString &gifPath)

@@ -31,6 +31,8 @@ private:
     UpgradeMenu *upgradeUI;
     WinMenu *winUI;
 
+    int itsLvlUnlock = 1;
+
 private slots:
     void goToPlay();
     void goToSettings();
@@ -46,6 +48,7 @@ private slots:
     void goToResume();
     void goToRestart();
     void goToQuitLvl();
+
 
 
 public:

@@ -142,6 +142,7 @@ void ViewManager::goToChooseLvlEgypt()
     WorldChoiceUI->close();
     EgyptChoiceUI->show();
     parentMenuUI = 6;
+
 }
 
 void ViewManager::goToUpgradeE()
@@ -183,3 +184,5 @@ void ViewManager::goToQuitLvl()
     EgyptChoiceUI->show();
     parentMenuUI = 6;
 }
+
+

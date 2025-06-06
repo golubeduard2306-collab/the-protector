@@ -165,12 +165,48 @@ void ChooseLevelEgyptMenu::setupUi()
     connect(upgradeButton, &QPushButton::clicked, this, &ChooseLevelEgyptMenu::onUpgradeClicked);
 }
 
+// void ChooseLevelEgyptMenu::setIsAccess(){
+//     isAccess = true;
+// }
+
+// bool ChooseLevelEgyptMenu::getIsAccess(){
+//     return isAccess;
+// }
+
 // Implémentations des slots
-void ChooseLevelEgyptMenu::onLevel1Clicked() { qDebug() << "Level 1 selected!"; }
-void ChooseLevelEgyptMenu::onLevel2Clicked() { qDebug() << "Level 2 selected!"; }
-void ChooseLevelEgyptMenu::onLevel3Clicked() { qDebug() << "Level 3 selected!"; }
-void ChooseLevelEgyptMenu::onLevel4Clicked() { qDebug() << "Level 4 selected!"; }
-void ChooseLevelEgyptMenu::onBossClicked()   { qDebug() << "Boss level selected!"; }
+void ChooseLevelEgyptMenu::onLevel1Clicked()
+{
+    qDebug() << "Level 1 selected!";
+}
+
+void ChooseLevelEgyptMenu::onLevel2Clicked()
+{
+    if (itsLvl >= 2)
+    {
+        qDebug() << "Level 2 selected!";
+        //connect(level2Button, &QPushButton::clicked, this, [this](){ emit levelSelected(2); });
+    }
+    else
+        qDebug() << "le niveau 1 doit etre finit";
+}
+
+void ChooseLevelEgyptMenu::onLevel3Clicked()
+{
+    if (itsLvl >= 3)
+        qDebug() << "Level 3 selected!";
+    else
+        qDebug() << "le niveau 2 doit etre finit";
+}
+
+void ChooseLevelEgyptMenu::onLevel4Clicked()
+{
+    qDebug() << "Level 4 selected!";
+}
+
+void ChooseLevelEgyptMenu::onBossClicked()
+{
+    qDebug() << "Boss level selected!";
+}
 
 void ChooseLevelEgyptMenu::onBackClicked() {
     qDebug() << "Back button clicked in ChooseLevelEgyptMenu.";

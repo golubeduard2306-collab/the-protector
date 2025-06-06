@@ -37,6 +37,7 @@ MachineGun* Game::getItsGun()
 const std::vector<asteroid *>& Game::getItsAsteroids() const {
     return itsAsteroidVector;
 }
+
 TitanBoss* Game::getItsTitanBoss()
 {
     return itsTitanBoss;
@@ -92,6 +93,11 @@ void Game::gameloopAsteroid()
     {
         ast->updateAsteroid();
     }
+}
+
+int Game::getItsLvl()
+{
+    return itsLevel;
 }
 
 void Game::gameloopBullet()

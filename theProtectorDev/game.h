@@ -46,6 +46,8 @@ public:
     const std::vector<asteroid *>& getItsAsteroids() const;
     void setupLevel(int level);
 
+    int getItsLvl();
+
 
 
 
