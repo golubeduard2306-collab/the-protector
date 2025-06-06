@@ -32,6 +32,8 @@ private:
     int itsLevelWidth;
     int itsLevelBottom;
     int itsLevel;
+
+    bool isPaused = false;
     std::vector<asteroid *> itsAsteroidVector;
 
 public:
@@ -48,7 +50,7 @@ public:
     const std::vector<asteroid *>& getItsAsteroids() const;
     void setupLevel(int level);
     void checkCollision();
-
+    void setPaused(bool paused);
 
 
 

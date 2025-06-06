@@ -64,6 +64,10 @@ private:
     void drawScore(QPainter * aPainter);
     void drawLevel(QPainter * aPainter);
 
+public slots:
+    void resumeGame();  // slot pour reprendre le jeu
+
+
 
 };
 

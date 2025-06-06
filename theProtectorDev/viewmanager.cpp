@@ -35,6 +35,7 @@ ViewManager::ViewManager(QWidget *parent)
     connect(pausedUI, &pauseMenu::goToResumeGame, this, &ViewManager::goToResume);
     connect(pausedUI, &pauseMenu::goToRestartGame, this, &ViewManager::goToRestart);
     connect(pausedUI, &pauseMenu::goToQuitLevel, this, &ViewManager::goToQuitLvl);
+    connect(this, &ViewManager::resumeEgyptGame, EgyptGameUI, &gameEgypt::resumeGame); // pour connecter le reseume entre egypt et paused
 
 }
 
@@ -167,6 +168,7 @@ void ViewManager::goToPause()
 void ViewManager::goToResume()
 {
     pausedUI->close();
+    emit resumeEgyptGame();
     EgyptGameUI->show();
 }
 

@@ -47,6 +47,9 @@ private slots:
     void goToRestart();
     void goToQuitLvl();
 
+signals:
+    void resumeEgyptGame();
+
 
 public:
     ViewManager(QWidget *parent = nullptr);

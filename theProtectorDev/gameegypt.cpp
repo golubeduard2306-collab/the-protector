@@ -65,6 +65,7 @@ void gameEgypt::restartGame()
 void gameEgypt::keyPressEvent(QKeyEvent *event) {
     if (event->key() == Qt::Key_Escape) {
         // qDebug() << "Escape pressé !";
+        itsGame->setPaused(true);
         emit goToPause();
     }
     if (event->key() == Qt::Key_Right) {
@@ -219,5 +220,12 @@ void gameEgypt::drawBullet(QPainter* aPainter)
     {
         if (b)
             aPainter->drawRect(b->getRect());
+    }
+}
+
+
+void gameEgypt::resumeGame() {
+    if (itsGame) {
+        itsGame->setPaused(false);
     }
 }

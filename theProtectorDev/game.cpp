@@ -290,6 +290,42 @@ void Game::setupLevel(int level)
 }
 
 
+void Game::setPaused(bool paused)
+{
+    if(paused)
+    {
+        if(itsLevel < 4)
+        {
+            itsShipTimer->stop();
+            itsAsteroidTimer->stop();
+            itsBulletTimer->stop();
+        }
+        else
+        {
+            itsShipTimer->stop();
+            itsPhaseBossTimer->stop();
+            itsBossTimer->stop();
+            itsBulletTimer->stop();
+
+        }
+    }
+    else
+    {
+        if(itsLevel < 4)
+        {
+            itsShipTimer->start();
+            itsAsteroidTimer->start();
+            itsBulletTimer->start();
+        }
+        else
+        {
+            itsShipTimer->start();
+            itsPhaseBossTimer->start();
+            itsBossTimer->start();
+            itsBulletTimer->start();
+        }
+    }
+}
 
 
 
