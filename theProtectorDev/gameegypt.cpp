@@ -36,10 +36,11 @@ void gameEgypt::startGame(int lvl)
 
     // connect the signal when a asteroid is destroyed
     connect(itsGame, &Game::signalAsteroidDestroyed, [this]() {
-        static int score = 0;
-        ++score;
+        score += 1000;
         qDebug() << "Score actuel :" << score;
+        update();  // Forcer le repaint
     });
+
     connect(itsGame, &Game::signalNewLevel, this, [this]() {qDebug("Signal");++itsLevel;});
 
     itsTimer = new QTimer(this);
@@ -111,7 +112,11 @@ void gameEgypt::paintEvent(QPaintEvent *event)
     drawAsteroid(&painter);
     drawTitanBoss(&painter);
     drawBullet(&painter);
+    drawScore(&painter);
+    drawLevel(&painter);
 }
+
+
 
 void gameEgypt::drawShip(QPainter * aPainter)
 {
@@ -121,16 +126,57 @@ void gameEgypt::drawShip(QPainter * aPainter)
     aPainter->drawRect(itsGame->getItsShip()->getRect());
 }
 
+void gameEgypt::drawScore(QPainter * aPainter)
+{
+    aPainter->setPen(Qt::white);
+    aPainter->setFont(QFont("Arial", 16, QFont::Bold));
+    QString scoreText = QString("Score: %1").arg(score);
+    aPainter->drawText(420, 30, scoreText);
+}
+
+void gameEgypt::drawLevel(QPainter * aPainter)
+{
+    if (itsLevel < 4)
+    {
+    aPainter->setPen(Qt::white);
+    aPainter->setFont(QFont("Arial", 16, QFont::Bold));
+    QString levelText = QString("Level: %1").arg(itsLevel);
+    aPainter->drawText(20, 30, levelText);
+    }
+    else
+    {
+        aPainter->setPen(Qt::white);
+        aPainter->setFont(QFont("Arial", 16, QFont::Bold));
+        QString levelText = QString("Level : BOSS");
+        aPainter->drawText(20, 30, levelText);
+    }
+}
+
 
 void gameEgypt::drawAsteroid(QPainter* aPainter)
 {
-    aPainter->setPen(Qt::red);
-    aPainter->setBrush(Qt::red);
-
     const std::vector<asteroid*>& asteroids = itsGame->getItsAsteroids();
 
     for (asteroid* ast : asteroids)
     {
+        if (!ast) continue; // pour eviter les crashs
+
+        // Couleur selon la taille
+        switch (ast->getSize()) {
+        case LARGE:
+            aPainter->setPen(Qt::red);
+            aPainter->setBrush(Qt::red);
+            break;
+        case MEDIUM:
+            aPainter->setPen(Qt::blue);
+            aPainter->setBrush(Qt::blue);
+            break;
+        case SMALL:
+            aPainter->setPen(Qt::green);
+            aPainter->setBrush(Qt::green);
+            break;
+        }
+
         QRectF r = ast->getQRectF();
 
         if (std::isnan(r.x()) || std::isnan(r.y()) || std::isnan(r.width()) || std::isnan(r.height()) ||

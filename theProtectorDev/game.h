@@ -47,7 +47,7 @@ public:
     void stopShooting();
     const std::vector<asteroid *>& getItsAsteroids() const;
     void setupLevel(int level);
-    void checkCollision();       // ✅ Fonction centrale de gestion des collisions
+    void checkCollision();
 
 
 

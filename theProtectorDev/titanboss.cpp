@@ -101,7 +101,7 @@ void TitanBoss::takeDamage(int damageAmount) {
         health = 0;
         qDebug() << "TitanBoss VAINCU!";
         // Gérer la défaite (animation, son, etc.)
-        // setVisible(false); // Le cacher, GameEgypt s'occupera de le supprimer
+        //setVisible(false); // Le cacher, GameEgypt s'occupera de le supprimer
     }
 }
 

@@ -51,6 +51,7 @@ private:
     Game *itsGame;
     QTimer *itsTimer;
     int itsLevel;
+    int score = 0;
     /**
      * @brief Draws the obstacles on the GUI.
      *
@@ -60,6 +61,8 @@ private:
     void drawAsteroid(QPainter * aPainter);
     void drawTitanBoss(QPainter * aPainter);
     void drawBullet(QPainter * aPainter);
+    void drawScore(QPainter * aPainter);
+    void drawLevel(QPainter * aPainter);
 
 
 };
