@@ -117,7 +117,6 @@ void Game::gameloopAsteroid()
     }
 }
 
-<<<<<<< HEAD
 int Game::getItsLvl()
 {
     return itsLevel;
