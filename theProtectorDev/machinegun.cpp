@@ -12,7 +12,7 @@ MachineGun::~MachineGun()
     for (bullet* a : itsBullets) {
         delete a;
     }
-    delete itsShip;
+    // delete itsShip;
 }
 
 void MachineGun::shoot()

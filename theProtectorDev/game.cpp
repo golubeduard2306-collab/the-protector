@@ -28,18 +28,19 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
 
 Game::~Game()
 {
-    delete itsShip;
-    delete itsGun;
+
+    for (asteroid* a : itsAsteroidVector) {
+        delete a;
+    }
+    delete itsBulletTimer;
     delete itsShipTimer;
     delete itsAsteroidTimer;
     delete itsShootTimer;
     delete itsPhaseBossTimer;
     delete itsBossTimer;
     delete itsLevelUpTimer;
-    delete itsBulletTimer;
-    for (asteroid* a : itsAsteroidVector) {
-        delete a;
-    }
+    delete itsShip;
+    delete itsGun;
 }
 
 Ship* Game::getItsShip()
@@ -195,7 +196,7 @@ void Game::checkCollision()
         }
 
         // --- Balle vs boss ---
-        if (itsTitanBoss && bossRect.toRect().intersects(bulletRect))
+        if (itsTitanBoss && bossRect.toRect().intersects(bulletRect) && !itsTitanBoss->getIsClimb())
         {
             itsTitanBoss->takeDamage(1);
             delete b;
@@ -204,14 +205,25 @@ void Game::checkCollision()
         }
     }
 
-    // === Collision : vaisseau vs astéroïdes ===
     for (asteroid* ast : itsAsteroidVector)
     {
-        if (ast->getQRectF().toRect().intersects(shipRect))
-        {
-            qDebug() << "Vaisseau touché par un astéroïde !";
-            // Ajouter ici gestion dégâts du vaisseau
+        QRectF rectF = ast->getQRectF();
+        if (!std::isnan(rectF.x()) && !std::isnan(rectF.y()) && !std::isnan(rectF.width()) && !std::isnan(rectF.height())) {
+            if (rectF.toRect().intersects(shipRect)) {
+                qDebug() << "Vaisseau touché par un astéroïde !";
+                // Ajouter ici gestion dégâts du vaisseau
+                emit signalShipHit();
+            }
         }
+        // if(!itsAsteroidVector.empty())
+        // {
+        //     if(ast->getQRectF().toRect().intersects(shipRect))
+        //     {
+        //         qDebug() << "Vaisseau touché par un astéroïde !";
+        //         // Ajouter ici gestion dégâts du vaisseau
+        //         emit signalShipHit();
+        //     }
+        // }
     }
 
     // === Collision : vaisseau vs boss ===
@@ -219,6 +231,7 @@ void Game::checkCollision()
     {
         qDebug() << "Vaisseau touché par le boss !";
         // Ajouter ici gestion dégâts ou mort
+        emit signalShipHit();
     }
 
     // === Ajouter les nouveaux fragments ===

@@ -18,7 +18,7 @@ class Game : public QObject
     Q_OBJECT
 private:
     Ship *itsShip;
-    TitanBoss *itsTitanBoss;
+    TitanBoss *itsTitanBoss = nullptr;
     MachineGun* itsGun;
     QTimer* itsLevelUpTimer;
     QTimer* itsShipTimer;

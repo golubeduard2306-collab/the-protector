@@ -41,6 +41,8 @@ void gameEgypt::startGame(int lvl)
         update();  // Forcer le repaint
     });
 
+    connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled();});
+
     connect(itsGame, &Game::signalNewLevel, this, [this]() {qDebug("Signal");++itsLevel;});
 
     itsTimer = new QTimer(this);
@@ -111,10 +113,13 @@ void gameEgypt::paintEvent(QPaintEvent *event)
 
     drawShip(&painter);
     drawAsteroid(&painter);
-    drawTitanBoss(&painter);
     drawBullet(&painter);
     drawScore(&painter);
     drawLevel(&painter);
+    if(itsGame->getItsTitanBoss() != nullptr)
+    {
+        drawTitanBoss(&painter);
+    }
 }
 
 
@@ -228,4 +233,14 @@ void gameEgypt::resumeGame() {
     if (itsGame) {
         itsGame->setPaused(false);
     }
+}
+
+
+void gameEgypt::deleteGame()
+{
+    qDebug("deleteGame");
+    delete itsGame;
+    qDebug("delete itsGame");
+    delete itsTimer;
+    qDebug("delete itsTimer");
 }

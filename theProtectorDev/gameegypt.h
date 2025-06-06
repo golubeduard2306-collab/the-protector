@@ -18,6 +18,8 @@ public:
     explicit gameEgypt(QWidget *parent = nullptr);
     void startGame(int lvl);
     void restartGame();
+    void deleteGame();
+
 
 protected:
     /**
@@ -46,6 +48,7 @@ protected:
 
 signals:
     void goToPause();
+    void signalKilled();
 
 private:
     Game *itsGame;
