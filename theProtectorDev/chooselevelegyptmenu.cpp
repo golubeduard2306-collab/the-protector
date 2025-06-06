@@ -181,21 +181,12 @@ void ChooseLevelEgyptMenu::onLevel1Clicked()
 
 void ChooseLevelEgyptMenu::onLevel2Clicked()
 {
-    if (itsLvl >= 2)
-    {
-        qDebug() << "Level 2 selected!";
-        //connect(level2Button, &QPushButton::clicked, this, [this](){ emit levelSelected(2); });
-    }
-    else
-        qDebug() << "le niveau 1 doit etre finit";
+    qDebug() << "Level 2 selected!";
 }
 
 void ChooseLevelEgyptMenu::onLevel3Clicked()
 {
-    if (itsLvl >= 3)
-        qDebug() << "Level 3 selected!";
-    else
-        qDebug() << "le niveau 2 doit etre finit";
+    qDebug() << "Level 3 selected!";
 }
 
 void ChooseLevelEgyptMenu::onLevel4Clicked()
