@@ -18,8 +18,9 @@ class Game : public QObject
     Q_OBJECT
 private:
     Ship *itsShip;
-    TitanBoss *itsTitanBoss;
+    TitanBoss *itsTitanBoss = nullptr;
     MachineGun* itsGun;
+    QTimer* itsLevelUpTimer;
     QTimer* itsShipTimer;
     QTimer* itsAsteroidTimer;
     QTimer* itsShootTimer;
@@ -31,10 +32,13 @@ private:
     int itsLevelWidth;
     int itsLevelBottom;
     int itsLevel;
+
+    bool isPaused = false;
     std::vector<asteroid *> itsAsteroidVector;
 
 public:
     Game(int LevelWidth, int LevelBottom, int level, QObject *parent = nullptr);
+    ~Game();
     Ship *getItsShip();
     TitanBoss *getItsTitanBoss();
     MachineGun *getItsGun();
@@ -48,6 +52,8 @@ public:
 
     int getItsLvl();
 
+    void checkCollision();
+    void setPaused(bool paused);
 
 
 
@@ -59,6 +65,11 @@ private slots:
 
 signals:
     void signalAsteroidDestroyed();  // Émettre un signal
+    void signalShipHit();         // Signal déclenché en cas de collision vaisseau
+
+    void signalNewLevel();
+
+     void signalVictory();
 
 };
 

@@ -35,7 +35,10 @@ ViewManager::ViewManager(QWidget *parent)
     connect(pausedUI, &pauseMenu::goToResumeGame, this, &ViewManager::goToResume);
     connect(pausedUI, &pauseMenu::goToRestartGame, this, &ViewManager::goToRestart);
     connect(pausedUI, &pauseMenu::goToQuitLevel, this, &ViewManager::goToQuitLvl);
-
+    connect(this, &ViewManager::resumeEgyptGame, EgyptGameUI, &gameEgypt::resumeGame); // pour connecter le reseume entre egypt et paused
+    connect(EgyptGameUI, &gameEgypt::signalKilled, this, &ViewManager::goToLose);
+    connect(lostMenuUI, &LostMenuStoryMode::chooseLevelRequested, this, &ViewManager::goToMain);
+    connect(lostMenuUI, &LostMenuStoryMode::retryLevelRequested, this, &ViewManager::goToRetry);
 }
 
 ViewManager::~ViewManager()
@@ -168,6 +171,7 @@ void ViewManager::goToPause()
 void ViewManager::goToResume()
 {
     pausedUI->close();
+    emit resumeEgyptGame();
     EgyptGameUI->show();
 }
 
@@ -186,3 +190,31 @@ void ViewManager::goToQuitLvl()
 }
 
 
+void ViewManager::goToLose()
+{
+    EgyptGameUI->close();
+    EgyptGameUI->deleteGame();
+    qDebug("goToLose");
+    lostMenuUI->show();
+}
+
+void ViewManager::goToWin()
+{
+    EgyptGameUI->close();
+    EgyptGameUI->deleteGame();
+    qDebug("goToLose");
+    winUI->show();
+}
+
+void ViewManager::goToMain()
+{
+    lostMenuUI->close();
+    EgyptChoiceUI->show();
+}
+
+void ViewManager::goToRetry()
+{
+    lostMenuUI->close();
+    EgyptGameUI->show();
+    EgyptGameUI->restartGame();
+}

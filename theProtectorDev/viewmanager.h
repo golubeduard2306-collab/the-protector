@@ -48,6 +48,13 @@ private slots:
     void goToResume();
     void goToRestart();
     void goToQuitLvl();
+    void goToLose();
+    void goToWin();
+    void goToMain();
+    void goToRetry();
+
+signals:
+    void resumeEgyptGame();
 
 
 
