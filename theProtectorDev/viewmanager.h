@@ -52,6 +52,7 @@ private slots:
     void goToWin();
     void goToMain();
     void goToRetry();
+    void increaseSpeed(double speed);
 
 signals:
     void resumeEgyptGame();

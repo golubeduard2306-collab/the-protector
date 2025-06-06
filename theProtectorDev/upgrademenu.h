@@ -74,6 +74,7 @@ private slots:
 signals:
     void backToPreviousPage();
     void upgradeReset();
+    void newSpeed(double speed);//////////////////////////
 };
 
 #endif // UPGRADEMENU_H

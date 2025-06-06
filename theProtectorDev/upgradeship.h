@@ -59,6 +59,7 @@ private slots:
 
 signals:
     void upgradeBoughtOnThisPage(const QString& upgradeName, int cost); // Garde ce signal
+    void upgradeSpeed(double speed);
 };
 
 #endif // UPGRADESHIP_H

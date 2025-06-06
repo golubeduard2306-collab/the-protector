@@ -31,7 +31,7 @@ gameEgypt::gameEgypt(QWidget *parent)
 
 void gameEgypt::startGame(int lvl)
 {
-    itsGame = new Game(width(), height(), lvl);
+    itsGame = new Game(width(), height(), lvl, itsSpeed);
     itsLevel = lvl;
 
     // connect the signal when a asteroid is destroyed
@@ -57,7 +57,7 @@ void gameEgypt::restartGame()
 
     qDebug() << itsLevel;
 
-    itsGame = new Game(width(), height(), itsLevel);
+    itsGame = new Game(width(), height(), itsLevel, itsSpeed);
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
@@ -243,4 +243,9 @@ void gameEgypt::deleteGame()
     qDebug("delete itsGame");
     delete itsTimer;
     qDebug("delete itsTimer");
+}
+
+void gameEgypt::setItsSpeed(double speed)
+{
+    itsSpeed = speed;
 }

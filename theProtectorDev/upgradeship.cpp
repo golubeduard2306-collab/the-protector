@@ -215,6 +215,7 @@ void UpgradeShip::onSpeedTier1_us_Clicked() {
     speedTier1Button_us->setIsBuy();
     speedTier1Button_us->setPurchased(true);
     emit upgradeBoughtOnThisPage("Vitesse T1 vaisseau", 30);
+    emit upgradeSpeed(3.5);
 }
 
 void UpgradeShip::onSpeedTier2_us_Clicked() {
@@ -224,6 +225,7 @@ void UpgradeShip::onSpeedTier2_us_Clicked() {
         emit upgradeBoughtOnThisPage("Vitesse T2 Vaisseau", 150);
         speedTier2Button_us->setPurchased(true);
         speedTier2Button_us->setIsBuy();
+        emit upgradeSpeed(3.0);
     }
     else
     {
@@ -238,6 +240,7 @@ void UpgradeShip::onSpeedTier3_us_Clicked() {
         emit upgradeBoughtOnThisPage("Vitesse T3 Vaisseau", 150);
         speedTier3Button_us->setPurchased(true);
         speedTier3Button_us->setIsBuy();
+        emit upgradeSpeed(2.5);
     }
     else
     {
@@ -252,6 +255,7 @@ void UpgradeShip::onSpeedTier4_us_Clicked() {
         emit upgradeBoughtOnThisPage("Vitesse T4 Vaisseau", 150);
         speedTier4Button_us->setPurchased(true);
         speedTier4Button_us->setIsBuy();
+        emit upgradeSpeed(2.0);
     }
     else
     {

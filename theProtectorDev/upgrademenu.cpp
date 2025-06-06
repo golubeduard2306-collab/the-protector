@@ -103,7 +103,8 @@ void UpgradeMenu::setBackground()
         QPalette palette;
         palette.setBrush(QPalette::Window, scaledPixmap);
         setPalette(palette);
-    }}
+    }
+}
 
 void UpgradeMenu::setupUi() {
     // 1. Header global (INCHANGÉ)
@@ -178,6 +179,7 @@ void UpgradeMenu::setupUi() {
     connect(resetButton, &QPushButton::clicked, this, &UpgradeMenu::onResetButtonClicked);
     connect(navigateToShipButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToShipClicked);
     connect(navigateToMachineGunButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToMachineGunClicked);
+    connect(upgradeShipPage, &UpgradeShip::upgradeSpeed, this, [this](double speed) {emit newSpeed(speed);} );////////////////////////////////////
 
     onNavigateToShipClicked(); // Afficher la page par défaut et styler le bouton
 }

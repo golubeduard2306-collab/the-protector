@@ -19,8 +19,7 @@ public:
     void startGame(int lvl);
     void restartGame();
     void deleteGame();
-
-
+    void setItsSpeed(double speed);
 protected:
     /**
      * @brief Overrides the paint event to draw the GUI components.
@@ -55,6 +54,7 @@ private:
     QTimer *itsTimer;
     int itsLevel;
     int score = 0;
+    double itsSpeed = 4;
     /**
      * @brief Draws the obstacles on the GUI.
      *

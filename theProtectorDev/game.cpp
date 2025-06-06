@@ -1,7 +1,7 @@
 #include "game.h"
 
-Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
-    : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level)
+Game::Game(int LevelWidth, int LevelBottom, int level, int speed, QObject *parent)
+    : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level), itsMoveSpeed(speed)
 {
     itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 30, 40, 20, itsLevelWidth);
     itsGun = new MachineGun(5, 1, 0, itsShip);
@@ -66,7 +66,7 @@ void Game::moveLeft(bool itsAction)
 {
     if(itsAction)
     {
-        itsShipTimer->start(3); // Start the game loop with a 3 ms interval
+        itsShipTimer->start(itsMoveSpeed); // gestion du mouvement a gauche
     }
     else
     {
@@ -79,7 +79,7 @@ void Game::moveRight(bool itsAction)
 {
     if(itsAction)
     {
-        itsShipTimer->start(3); // Start the game loop with a 3 ms interval
+        itsShipTimer->start(itsMoveSpeed); // gestion du mouvement a droite
     }
     else
     {
@@ -89,7 +89,7 @@ void Game::moveRight(bool itsAction)
 }
 
 void Game::startShooting() {
-    itsShootTimer->start(80);  // une balle toutes les 200ms
+    itsShootTimer->start(80);  // fire rate
 }
 
 void Game::stopShooting() {
@@ -391,23 +391,5 @@ void Game::setPaused(bool paused)
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 

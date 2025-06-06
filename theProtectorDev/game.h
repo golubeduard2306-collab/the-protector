@@ -32,12 +32,13 @@ private:
     int itsLevelWidth;
     int itsLevelBottom;
     int itsLevel;
+    double itsMoveSpeed;
 
     bool isPaused = false;
     std::vector<asteroid *> itsAsteroidVector;
 
 public:
-    Game(int LevelWidth, int LevelBottom, int level, QObject *parent = nullptr);
+    Game(int LevelWidth, int LevelBottom, int level, int speed, QObject *parent = nullptr);
     ~Game();
     Ship *getItsShip();
     TitanBoss *getItsTitanBoss();
@@ -54,7 +55,6 @@ public:
 
     void checkCollision();
     void setPaused(bool paused);
-
 
 
 private slots:
