@@ -28,9 +28,11 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
 
 Game::~Game()
 {
-
-    for (asteroid* a : itsAsteroidVector) {
-        delete a;
+    for (auto* underList : itsAsteroidVector) {
+        for (asteroid* ast : *underList) {
+            delete ast;
+        }
+        delete underList;
     }
     delete itsBulletTimer;
     delete itsShipTimer;
@@ -53,7 +55,7 @@ MachineGun* Game::getItsGun()
     return itsGun;
 }
 
-const std::vector<asteroid *>& Game::getItsAsteroids() const {
+const std::list<std::list<asteroid *>*>& Game::getItsAsteroids() const {
     return itsAsteroidVector;
 }
 TitanBoss* Game::getItsTitanBoss()
@@ -104,21 +106,31 @@ void Game::gameloopAsteroid()
 {
     if(itsAsteroidVector.empty() && itsLevel < 5)
     {
+        qDebug("Asteroid is empty");
         itsLevel++;
         setupLevel(itsLevel);
         emit signalNewLevel();
         // itsLevelUpTimer->start(1000);
         // emit signalNewLevel();
     }
-    for (asteroid* ast : itsAsteroidVector)
+    else if (itsAsteroidVector.front()->empty())
     {
-        ast->updateAsteroid();
+        itsAsteroidVector.pop_front();
+    }
+    else
+    {
+        for (asteroid* ast : *itsAsteroidVector.front()) {
+            ast->updateAsteroid();
+        }
     }
 }
 
 void Game::gameloopBullet() {
-    itsGun->updateBullets();
-    checkCollision();
+    if (isCheckColision)
+    {
+        itsGun->updateBullets();
+        checkCollision();
+    }
 }
 
 
@@ -129,14 +141,11 @@ void Game::gameloopTitanBoss()
     itsBossTimer->setInterval(1);
     itsTitanBoss->setIsSeek(false);
 
-    // if (itsTitanBoss->isDefeated()) {
-    //     emit signalVictory();          // Émet le signal
-    //     delete itsTitanBoss;           // Libère la mémoire
-    //     itsTitanBoss = nullptr;
-    //     itsBossTimer->stop();          // Arrête le timer boss
-    //     itsPhaseBossTimer->stop();     // Arrête le timer de phase
-    //     return;
-    // }
+    if (itsTitanBoss->isDefeated()) {
+        emit signalVictory();
+        delete itsTitanBoss;
+        itsTitanBoss = nullptr;
+    }
 }
 
 
@@ -163,9 +172,8 @@ void Game::checkCollision()
         QRect bulletRect = b->getRect();
 
         // --- Balle vs astéroïdes ---
-        for (size_t j = 0; j < itsAsteroidVector.size(); ++j)
+        for (asteroid* ast : *itsAsteroidVector.front())
         {
-            asteroid* ast = itsAsteroidVector[j];
             if (ast->getQRectF().toRect().intersects(bulletRect)) {
                 ast->takeDamage(5); // chaque balle inflige 1 dégât
 
@@ -179,16 +187,14 @@ void Game::checkCollision()
                     QPointF pos = ast->getQRectF().center();
 
                     if (ast->getSize() == LARGE) {
-                        newAsteroids.push_back(new asteroid(MEDIUM, pos + QPointF(-10, 0), -1, false));
-                        newAsteroids.push_back(new asteroid(MEDIUM, pos + QPointF(10, 0), 1, false));
+                        itsAsteroidVector.front()->push_back(new asteroid(MEDIUM, pos + QPointF(-10, 0), -1, false));
+                        itsAsteroidVector.front()->push_back(new asteroid(MEDIUM, pos + QPointF(10, 0), 1, false));
                     } else if (ast->getSize() == MEDIUM) {
-                        newAsteroids.push_back(new asteroid(SMALL, pos + QPointF(-5, 0), -1, false));
-                        newAsteroids.push_back(new asteroid(SMALL, pos + QPointF(5, 0), 1, false));
+                        itsAsteroidVector.front()->push_back(new asteroid(SMALL, pos + QPointF(-5, 0), -1, false));
+                        itsAsteroidVector.front()->push_back(new asteroid(SMALL, pos + QPointF(5, 0), 1, false));
                     }
 
-                    delete ast;
-                    itsAsteroidVector.erase(itsAsteroidVector.begin() + j);
-                    --j;
+                    itsAsteroidVector.front()->remove(ast);
                 }
 
                 break; // on sort de la boucle astéroïdes, car cette balle est détruite
@@ -205,13 +211,14 @@ void Game::checkCollision()
         }
     }
 
-    for (asteroid* ast : itsAsteroidVector)
+    for (asteroid* ast : *itsAsteroidVector.front())
     {
         QRectF rectF = ast->getQRectF();
         if (!std::isnan(rectF.x()) && !std::isnan(rectF.y()) && !std::isnan(rectF.width()) && !std::isnan(rectF.height())) {
             if (rectF.toRect().intersects(shipRect)) {
                 qDebug() << "Vaisseau touché par un astéroïde !";
                 // Ajouter ici gestion dégâts du vaisseau
+                isCheckColision = false;
                 emit signalShipHit();
             }
         }
@@ -233,12 +240,6 @@ void Game::checkCollision()
         // Ajouter ici gestion dégâts ou mort
         emit signalShipHit();
     }
-
-    // === Ajouter les nouveaux fragments ===
-    for (asteroid* newAst : newAsteroids)
-    {
-        itsAsteroidVector.push_back(newAst);
-    }
 }
 
 
@@ -249,56 +250,121 @@ void Game::checkCollision()
 void Game::setupLevel(int level)
 {
     // Nettoyer les anciens astéroïdes
-    for (asteroid* a : itsAsteroidVector) {
-        delete a;
+    for (auto* underList : itsAsteroidVector) {
+        for (asteroid* ast : *underList) {
+            delete ast;
+        }
+        delete underList;
     }
-    itsAsteroidVector.clear();
 
     switch (level) {
     case 1:
+    {
         qDebug("setup lvl 1");
-        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(20, 0), +1));
-        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
-        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(10, 0), +1));
-        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(20, 0), -1));
-        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(10, 0), +1));
-        break;
+        std::list<asteroid *>* frstWave = new std::list<asteroid *>;
+        std::list<asteroid *>* sndWave = new std::list<asteroid *>;
+        std::list<asteroid *>* trdWave = new std::list<asteroid *>;
 
+        frstWave->push_back(new asteroid(SMALL,  QPointF(10, 0), 1));
+
+        sndWave->push_back(new asteroid(SMALL,  QPointF(60, 0), 1));
+        sndWave->push_back(new asteroid(SMALL,  QPointF(110, 0), 1));
+        sndWave->push_back(new asteroid(SMALL,  QPointF(160, 0), 1));
+
+        trdWave->push_back(new asteroid(SMALL,  QPointF(210, 0), -1));
+        trdWave->push_back(new asteroid(SMALL,  QPointF(260, 0), -1));
+        trdWave->push_back(new asteroid(SMALL,  QPointF(310, 0), -1));
+
+        itsAsteroidVector.push_back(frstWave);
+        itsAsteroidVector.push_back(sndWave);
+        itsAsteroidVector.push_back(trdWave);
+        break;
+    }
     case 2:
+    {
         qDebug("setup lvl 2");
-        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(100, 0), -1));
-        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), +1));
-        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
-        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(20, 0), +1));
-        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(10, 0), -1));
-        break;
+        std::list<asteroid *>* frstWave = new std::list<asteroid *>;
+        std::list<asteroid *>* sndWave = new std::list<asteroid *>;
+        std::list<asteroid *>* trdWave = new std::list<asteroid *>;
 
+        frstWave->push_back(new asteroid(SMALL,  QPointF(10, 0), 1));
+
+        sndWave->push_back(new asteroid(SMALL,  QPointF(60, 0), 1));
+        sndWave->push_back(new asteroid(SMALL,  QPointF(110, 0), 1));
+        sndWave->push_back(new asteroid(SMALL,  QPointF(160, 0), 1));
+
+        trdWave->push_back(new asteroid(SMALL,  QPointF(210, 0), -1));
+        trdWave->push_back(new asteroid(SMALL,  QPointF(260, 0), -1));
+        trdWave->push_back(new asteroid(SMALL,  QPointF(310, 0), -1));
+
+        itsAsteroidVector.push_back(frstWave);
+        itsAsteroidVector.push_back(sndWave);
+        itsAsteroidVector.push_back(trdWave);
+
+        isCheckColision = true;
+        break;
+    }
     case 3:
+    {
         qDebug("setup lvl 3");
-        itsAsteroidVector.push_back(new asteroid(SMALL,  QPointF(7, 0),  +1));
-        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(70, 0), -1));
-        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(50, 0), +1));
-        itsAsteroidVector.push_back(new asteroid(LARGE,  QPointF(60, 0), -1));
-        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(5, 0),  +1));
-        break;
+        std::list<asteroid *>* frstWave = new std::list<asteroid *>;
+        std::list<asteroid *>* sndWave = new std::list<asteroid *>;
+        std::list<asteroid *>* trdWave = new std::list<asteroid *>;
 
+        frstWave->push_back(new asteroid(SMALL,  QPointF(10, 0), 1));
+
+        sndWave->push_back(new asteroid(SMALL,  QPointF(60, 0), 1));
+        sndWave->push_back(new asteroid(SMALL,  QPointF(110, 0), 1));
+        sndWave->push_back(new asteroid(SMALL,  QPointF(160, 0), 1));
+
+        trdWave->push_back(new asteroid(SMALL,  QPointF(210, 0), -1));
+        trdWave->push_back(new asteroid(SMALL,  QPointF(260, 0), -1));
+        trdWave->push_back(new asteroid(SMALL,  QPointF(310, 0), -1));
+
+        itsAsteroidVector.push_back(frstWave);
+        itsAsteroidVector.push_back(sndWave);
+        itsAsteroidVector.push_back(trdWave);
+
+        isCheckColision = true;
+        break;
+    }
     case 4:
+    {
         qDebug("setup lvl 4");
-        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(20, 0), +1));
-        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(50, 0), -1));
-        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(70, 0), +1));
-        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(100, 0), -1));
-        itsAsteroidVector.push_back(new asteroid(MEDIUM, QPointF(150, 0), +1));
-        break;
+        std::list<asteroid *>* frstWave = new std::list<asteroid *>;
+        std::list<asteroid *>* sndWave = new std::list<asteroid *>;
+        std::list<asteroid *>* trdWave = new std::list<asteroid *>;
 
+        frstWave->push_back(new asteroid(SMALL,  QPointF(10, 0), 1));
+
+        sndWave->push_back(new asteroid(SMALL,  QPointF(60, 0), 1));
+        sndWave->push_back(new asteroid(SMALL,  QPointF(110, 0), 1));
+        sndWave->push_back(new asteroid(SMALL,  QPointF(160, 0), 1));
+
+        trdWave->push_back(new asteroid(SMALL,  QPointF(210, 0), -1));
+        trdWave->push_back(new asteroid(SMALL,  QPointF(260, 0), -1));
+        trdWave->push_back(new asteroid(SMALL,  QPointF(310, 0), -1));
+
+        itsAsteroidVector.push_back(frstWave);
+        itsAsteroidVector.push_back(sndWave);
+        itsAsteroidVector.push_back(trdWave);
+
+        isCheckColision = true;
+        break;
+    }
     case 5:
+    {
         qDebug("setup Boss");
         itsTitanBoss = new TitanBoss();
         itsBossTimer->start(10);
-        break;
 
-    default:
+        isCheckColision = true;
         break;
+    }
+    default:
+    {
+        break;
+    }
     }
 }
 

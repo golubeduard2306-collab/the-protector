@@ -49,7 +49,7 @@ public:
     // - initialX, initialY : position de départ
     // - size : taille de l'astéroïde
     // - speedX, speedY : vitesse de déplacement
-    asteroid(AsteroidSize size, QPointF position, int direction = +1, bool randomSpawn = true);
+    asteroid(AsteroidSize size, QPointF position, int direction = +1, bool randomSpawn = false);
     bool isDestroyed() const;
     void destroyAsteroid();
     void takeDamage(int damage);

@@ -34,7 +34,8 @@ private:
     int itsLevel;
 
     bool isPaused = false;
-    std::vector<asteroid *> itsAsteroidVector;
+    bool isCheckColision = true;
+    std::list<std::list<asteroid *>*> itsAsteroidVector;
 
 public:
     Game(int LevelWidth, int LevelBottom, int level, QObject *parent = nullptr);
@@ -47,7 +48,7 @@ public:
     void moveRight(bool itsAction);
     void startShooting();
     void stopShooting();
-    const std::vector<asteroid *>& getItsAsteroids() const;
+    const std::list<std::list<asteroid *>*>& getItsAsteroids() const;
     void setupLevel(int level);
     void checkCollision();
     void setPaused(bool paused);

@@ -2,9 +2,10 @@
 #include <QDebug>
 
 
-asteroid::asteroid(AsteroidSize size, QPointF position, int direction, bool randomSpawn)
-    : itsSize(size), itsDirection(direction)
+asteroid::asteroid(AsteroidSize size, QPointF pos, int direction, bool randomSpawn)
+    : itsSize(size), itsDirection(direction) , position(pos)
 {
+    qDebug() << position;
     QSizeF sizePx;
     switch (size) {
     case SMALL:  sizePx = QSizeF(40, 40); health = 10; break;
@@ -26,6 +27,8 @@ asteroid::asteroid(AsteroidSize size, QPointF position, int direction, bool rand
 
         position = QPointF(initialX, initialY);  // Écrase la position passée
     }
+
+    qDebug() << position;
 
     itsAsteroid = QRectF(position, sizePx);
 

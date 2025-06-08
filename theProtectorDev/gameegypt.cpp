@@ -45,6 +45,8 @@ void gameEgypt::startGame(int lvl)
 
     connect(itsGame, &Game::signalNewLevel, this, [this]() {qDebug("Signal");++itsLevel;});
 
+    connect(itsGame, &Game::signalVictory, this, [this]() {emit signalWin();});
+
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
     itsTimer->start(10); // Update every 40 milliseconds. 25 times per second
@@ -161,9 +163,9 @@ void gameEgypt::drawLevel(QPainter * aPainter)
 
 void gameEgypt::drawAsteroid(QPainter* aPainter)
 {
-    const std::vector<asteroid*>& asteroids = itsGame->getItsAsteroids();
+    const std::list<asteroid*>* asteroidList = itsGame->getItsAsteroids().front();
 
-    for (asteroid* ast : asteroids)
+    for (asteroid* ast : *asteroidList)
     {
         if (!ast) continue; // pour eviter les crashs
 
@@ -184,12 +186,6 @@ void gameEgypt::drawAsteroid(QPainter* aPainter)
         }
 
         QRectF r = ast->getQRectF();
-
-        if (std::isnan(r.x()) || std::isnan(r.y()) || std::isnan(r.width()) || std::isnan(r.height()) ||
-            !r.isValid()) {
-            qWarning() << "Rect invalide pour asteroïde:" << r;
-            continue;
-        }
 
         aPainter->drawEllipse(r);
     }

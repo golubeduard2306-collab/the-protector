@@ -49,6 +49,7 @@ protected:
 signals:
     void goToPause();
     void signalKilled();
+    void signalWin();
 
 private:
     Game *itsGame;
