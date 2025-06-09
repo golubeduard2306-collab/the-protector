@@ -163,31 +163,34 @@ void gameEgypt::drawLevel(QPainter * aPainter)
 
 void gameEgypt::drawAsteroid(QPainter* aPainter)
 {
-    const std::list<asteroid*>* asteroidList = itsGame->getItsAsteroids().front();
-
-    for (asteroid* ast : *asteroidList)
+    if (!itsGame->getItsAsteroids().empty())
     {
-        if (!ast) continue; // pour eviter les crashs
+        const std::list<asteroid*>* asteroidList = itsGame->getItsAsteroids().front();
 
-        // Couleur selon la taille
-        switch (ast->getSize()) {
-        case LARGE:
-            aPainter->setPen(Qt::red);
-            aPainter->setBrush(Qt::red);
-            break;
-        case MEDIUM:
-            aPainter->setPen(Qt::blue);
-            aPainter->setBrush(Qt::blue);
-            break;
-        case SMALL:
-            aPainter->setPen(Qt::green);
-            aPainter->setBrush(Qt::green);
-            break;
+        for (asteroid* ast : *asteroidList)
+        {
+            if (!ast) continue; // pour eviter les crashs
+
+            // Couleur selon la taille
+            switch (ast->getSize()) {
+            case LARGE:
+                aPainter->setPen(Qt::red);
+                aPainter->setBrush(Qt::red);
+                break;
+            case MEDIUM:
+                aPainter->setPen(Qt::blue);
+                aPainter->setBrush(Qt::blue);
+                break;
+            case SMALL:
+                aPainter->setPen(Qt::green);
+                aPainter->setBrush(Qt::green);
+                break;
+            }
+
+            QRectF r = ast->getQRectF();
+
+            aPainter->drawEllipse(r);
         }
-
-        QRectF r = ast->getQRectF();
-
-        aPainter->drawEllipse(r);
     }
 }
 
