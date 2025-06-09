@@ -268,16 +268,18 @@ void Game::setupLevel(int level)
         frstWave->push_back(new asteroid(SMALL,  QPointF(10, 0), 1));
 
         sndWave->push_back(new asteroid(SMALL,  QPointF(60, 0), 1));
-        sndWave->push_back(new asteroid(SMALL,  QPointF(110, 0), 1));
+        sndWave->push_back(new asteroid(SMALL,  QPointF(110, 0), -1));
         sndWave->push_back(new asteroid(SMALL,  QPointF(160, 0), 1));
 
         trdWave->push_back(new asteroid(SMALL,  QPointF(210, 0), -1));
-        trdWave->push_back(new asteroid(SMALL,  QPointF(260, 0), -1));
+        trdWave->push_back(new asteroid(MEDIUM,  QPointF(260, 0), 1));
         trdWave->push_back(new asteroid(SMALL,  QPointF(310, 0), -1));
 
         itsAsteroidVector.push_back(frstWave);
         itsAsteroidVector.push_back(sndWave);
         itsAsteroidVector.push_back(trdWave);
+
+        isCheckColision = true;
         break;
     }
     case 2:
@@ -287,15 +289,16 @@ void Game::setupLevel(int level)
         std::list<asteroid *>* sndWave = new std::list<asteroid *>;
         std::list<asteroid *>* trdWave = new std::list<asteroid *>;
 
-        frstWave->push_back(new asteroid(SMALL,  QPointF(10, 0), 1));
+        frstWave->push_back(new asteroid(MEDIUM,  QPointF(10, 0), 1));
+        frstWave->push_back(new asteroid(MEDIUM,  QPointF(10, 0), 1));
 
-        sndWave->push_back(new asteroid(SMALL,  QPointF(60, 0), 1));
-        sndWave->push_back(new asteroid(SMALL,  QPointF(110, 0), 1));
+        sndWave->push_back(new asteroid(MEDIUM,  QPointF(60, 0), 1));
+        sndWave->push_back(new asteroid(LARGE,  QPointF(110, 0), 1));
         sndWave->push_back(new asteroid(SMALL,  QPointF(160, 0), 1));
 
-        trdWave->push_back(new asteroid(SMALL,  QPointF(210, 0), -1));
-        trdWave->push_back(new asteroid(SMALL,  QPointF(260, 0), -1));
-        trdWave->push_back(new asteroid(SMALL,  QPointF(310, 0), -1));
+        trdWave->push_back(new asteroid(LARGE,  QPointF(210, 0), -1));
+        trdWave->push_back(new asteroid(MEDIUM,  QPointF(260, 0), -1));
+        trdWave->push_back(new asteroid(MEDIUM,  QPointF(310, 0), -1));
 
         itsAsteroidVector.push_back(frstWave);
         itsAsteroidVector.push_back(sndWave);
