@@ -69,6 +69,10 @@ private:
     QPixmap shipImage;
 
     void drawAsteroid(QPainter * aPainter);
+    QPixmap largeAsteroidTexture;
+    QPixmap mediumAsteroidTexture;
+    QPixmap smallAsteroidTexture;
+
     void drawExplosions(QPainter * aPainter);
     std::list<std::pair<QPointF, QMovie*>> activeExplosions;
 

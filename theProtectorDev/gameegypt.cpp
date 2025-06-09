@@ -33,6 +33,15 @@ gameEgypt::gameEgypt(QWidget *parent)
         qWarning() << "ERREUR: L'image du vaisseau 'ship.png' n'a pas pu être chargée.";
     }
 
+    largeAsteroidTexture.load(":/images/images/asteroid_large.png");
+    mediumAsteroidTexture.load(":/images/images/asteroid_medium.png");
+    smallAsteroidTexture.load(":/images/images/asteroid_small.png");
+
+    // On peut ajouter des vérifications si on veut être prudent
+    if (largeAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture large asteroide";
+    if (mediumAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture medium asteroide";
+    if (smallAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture small asteroide";
+
 }
 
 void gameEgypt::startGame(int lvl)
@@ -181,51 +190,53 @@ void gameEgypt::drawLevel(QPainter * aPainter)
 
 void gameEgypt::drawAsteroid(QPainter* aPainter)
 {
-    if (!itsGame->getItsAsteroids().empty())
+    if (itsGame->getItsAsteroids().empty()) return; // si pas d'asteroid a dessiner ne rien faire optimisation
+
+    const std::list<asteroid*>* asteroidList = itsGame->getItsAsteroids().front();
+    for (asteroid* ast : *asteroidList)
     {
-        const std::list<asteroid*>* asteroidList = itsGame->getItsAsteroids().front();
-
-        for (asteroid* ast : *asteroidList)
-        {
-            if (!ast) continue; // pour eviter les crashs
-
-            QFont font = aPainter->font();
-            font.setBold(true); // On met en gras
-
-            // couleur et la taille de la police selon la taille de l'astéroïde
-            switch (ast->getSize()) {
-            case LARGE:
-                aPainter->setPen(Qt::red);
-                aPainter->setBrush(Qt::red);
-                font.setPointSize(22);
-                break;
-            case MEDIUM:
-                aPainter->setPen(Qt::blue);
-                aPainter->setBrush(Qt::blue);
-                font.setPointSize(18);
-                break;
-            case SMALL:
-                aPainter->setPen(Qt::green);
-                aPainter->setBrush(Qt::green);
-                font.setPointSize(14);
-                break;
-            }
-
-            // dessin de l'ellipse de l'astéroïde
-            QRectF r = ast->getQRectF();
-            aPainter->drawEllipse(r);
+        if (!ast) continue; // pour ne pas crash en essayant de chercher les caracteristique d'un asteroides qui n'est plus pointé
 
 
-
-            aPainter->setFont(font);
-            // texte blanc
-            aPainter->setPen(Qt::white);
-
-            QString healthText = QString::number(ast->getHealth());
-
-            // On dessine le texte par dessus
-            aPainter->drawText(r, Qt::AlignCenter, healthText);
+        QPixmap selectedTexture;
+        switch (ast->getSize()) {
+        case LARGE:  selectedTexture = largeAsteroidTexture;  break;
+        case MEDIUM: selectedTexture = mediumAsteroidTexture; break;
+        case SMALL:  selectedTexture = smallAsteroidTexture;  break;
         }
+
+        QRectF r = ast->getQRectF();
+
+        // Dessiner la texture avec la rotation
+        aPainter->save(); //sauvegarde etat actuielle du pinceau
+        aPainter->translate(r.center()); // rotation autour du centre et non en haut a gauche de l'objet, le centre est maintenant le milieu du rectangle
+        aPainter->rotate(ast->getAngle()); // rotation par rapport a la valeur de rotation de l'asteroid
+        QRectF centeredRect(-r.width() / 2, -r.height() / 2, r.width(), r.height()); // Crée un nouveau rectangle qui a la même taille que l'astéroïde, mais qui est centré sur la nouvelle origine
+
+        if (!selectedTexture.isNull()) {
+            // Si la texture est valide, on la dessine
+            aPainter->drawPixmap(centeredRect.toRect(), selectedTexture);
+        } else {
+            // en cas de problème, on dessine une ellipse grise pour voir l'astéroïde quand même
+            aPainter->setBrush(Qt::gray);
+            aPainter->setPen(Qt::darkGray);
+            aPainter->drawEllipse(centeredRect);
+        }
+        aPainter->restore();
+
+        //  Dessiner les points de vie
+        QFont font = aPainter->font();
+        font.setBold(true);
+        switch (ast->getSize()) {
+        case LARGE:  font.setPointSize(16); break;
+        case MEDIUM: font.setPointSize(12); break;
+        case SMALL:  font.setPointSize(9);  break;
+        }
+
+        aPainter->setFont(font);
+        aPainter->setPen(Qt::white);
+        QString healthText = QString::number(ast->getHealth());
+        aPainter->drawText(r, Qt::AlignCenter, healthText);
     }
 }
 

@@ -46,46 +46,53 @@ asteroid::asteroid(AsteroidSize size, QPointF pos, int direction, bool randomSpa
 
 
 void asteroid::updateAsteroid() {
-    // La gravité s'applique toujours (accélère vers le bas)
+
+    // 1. GESTION DE LA ROTATION
+    // Met à jour l'angle à chaque frame en utilisant la vitesse de rotation actuelle
+    this->angle += this->rotationSpeed;
+
+
+    // 2. GESTION DU DÉPLACEMENT
     ySpeed += gravity;
 
-    // Déplacer l'astéroïde en X et Y
+    // Déplace l'astéroïde en utilisant ses vitesses actuelles
     itsAsteroid.moveLeft(itsAsteroid.left() + xSpeed);
     itsAsteroid.moveTop(itsAsteroid.top() + ySpeed);
 
+
+    // 3. GESTION DES COLLISIONS AVEC LES BORDS DE L'ÉCRAN
     // Collision avec les murs gauche et droit
     if (itsAsteroid.left() <= 0) {
         itsAsteroid.moveLeft(0);
-        xSpeed = -xSpeed;
+        xSpeed = -xSpeed; // Inverse la vitesse horizontale
     }
     else if (itsAsteroid.right() >= WeightLvl) {
         itsAsteroid.moveRight(WeightLvl);
-        xSpeed = -xSpeed;
+        xSpeed = -xSpeed; // Inverse la vitesse horizontale
     }
 
     // Collision avec le sol
     if (itsAsteroid.bottom() >= GroundLvl) {
-        itsAsteroid.moveBottom(GroundLvl);
+        itsAsteroid.moveBottom(GroundLvl); // Repositionne l'astéroïde sur le sol
+
+        // declanchement de la rotation lors du rebond
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_real_distribution<qreal> dis(2.0, 5.0); // Vitesse de rotation aléatoire
+        // La rotation est dans le sens du mouvement horizontal
+        this->rotationSpeed = dis(gen) * (this->xSpeed > 0 ? 1.0 : -1.0);
 
         // Calculer si on peut encore atteindre la hauteur cible
         float vitesseNecessaire = sqrt(2 * gravity * reboundHeight);
 
         if (abs(ySpeed) > vitesseNecessaire) {
-            // Rebond normal avec amortissement
+            // Rebond normal avec une perte d'énergie (amortissement)
             ySpeed = -ySpeed * bounceFactor;
         } else {
-            // Rebond parfait vers la hauteur cible
+            // Rebond parfait pour garantir une certaine hauteur de rebond
             ySpeed = -vitesseNecessaire;
         }
-
-
     }
-
-    // Collision avec le plafond (optionnel)
-    // if (itsAsteroid.top() <= HeightLvl) {
-    //     itsAsteroid.moveTop(HeightLvl);
-    //     ySpeed = abs(ySpeed) * bounceFactor;  // Rebond vers le bas
-    // }
 }
 
 
@@ -112,4 +119,10 @@ QRectF asteroid::getQRectF()
 
 int asteroid::getHealth() const {
     return health;
+}
+
+
+qreal asteroid::getAngle() const
+{
+    return this->angle;
 }

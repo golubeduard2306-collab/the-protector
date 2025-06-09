@@ -8,5 +8,8 @@
         <file>images/backEgyptGame.jpg</file>
         <file>images/explosion.gif</file>
         <file>images/ship.png</file>
+        <file>images/asteroid_large.png</file>
+        <file>images/asteroid_medium.png</file>
+        <file>images/asteroid_small.png</file>
     </qresource>
 </RCC>

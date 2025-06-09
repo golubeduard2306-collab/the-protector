@@ -31,6 +31,11 @@ private:
     int size;
     int level;
     int itsDirection;
+
+
+    qreal angle;
+    qreal rotationSpeed;
+
     QPointF position;
     QPointF velocity;
     QRectF itsRect;
@@ -59,6 +64,7 @@ public:
     QRectF getQRectF();
     AsteroidSize getSize() const { return itsSize; }
     int getHealth() const;
+    qreal getAngle() const;
 
 
 
