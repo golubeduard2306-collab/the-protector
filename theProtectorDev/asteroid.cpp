@@ -8,9 +8,9 @@ asteroid::asteroid(AsteroidSize size, QPointF pos, int direction, bool randomSpa
     qDebug() << position;
     QSizeF sizePx;
     switch (size) {
-    case SMALL:  sizePx = QSizeF(40, 40); health = 10; break;
-    case MEDIUM: sizePx = QSizeF(75, 75); health = 20; break;
-    case LARGE:  sizePx = QSizeF(100, 100); health = 35; break;
+    case SMALL:  sizePx = QSizeF(40, 40); health = 10; reboundHeight = 330 ;break;
+    case MEDIUM: sizePx = QSizeF(75, 75); health = 20; reboundHeight = 375 ;break;
+    case LARGE:  sizePx = QSizeF(100, 100); health = 35; reboundHeight = 450 ;break;
     }
 
 
@@ -86,10 +86,10 @@ void asteroid::updateAsteroid() {
         float vitesseNecessaire = sqrt(2 * gravity * reboundHeight);
 
         if (abs(ySpeed) > vitesseNecessaire) {
-            // Rebond normal avec une perte d'énergie (amortissement)
+            // Rebond normal si la vitesse est suffisante
             ySpeed = -ySpeed * bounceFactor;
         } else {
-            // Rebond parfait pour garantir une certaine hauteur de rebond
+            // Sinon, on garantit un rebond à une hauteur minimale
             ySpeed = -vitesseNecessaire;
         }
     }
