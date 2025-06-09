@@ -3,7 +3,7 @@
 Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level)
 {
-    itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 30, 40, 20, itsLevelWidth);
+    itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 80, 80, 80, itsLevelWidth);
     itsGun = new MachineGun(5, 1, 0, itsShip);
     // Set up the game loop timer
     itsShipTimer = new QTimer(this);
@@ -24,6 +24,7 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     itsBulletTimer = new QTimer(this);
     connect(itsBulletTimer, &QTimer::timeout, this, &Game::gameloopBullet);
     itsBulletTimer->start(10);
+
 }
 
 Game::~Game()
@@ -58,6 +59,7 @@ MachineGun* Game::getItsGun()
 const std::list<std::list<asteroid *>*>& Game::getItsAsteroids() const {
     return itsAsteroidVector;
 }
+
 TitanBoss* Game::getItsTitanBoss()
 {
     return itsTitanBoss;
@@ -167,7 +169,7 @@ void Game::checkCollision()
     for (size_t i = 0; i < bullets.size(); ++i)
     {
         bullet* b = bullets[i];
-        // si une balle une balle est supprimé on passe au suivant pour pas crash
+        // si une balle est supprimé on passe au suivant pour pas crash
         if (b == nullptr) {
             continue;
         }
@@ -190,6 +192,8 @@ void Game::checkCollision()
                         emit signalAsteroidDestroyed();
 
                         QPointF pos = ast->getQRectF().center();
+
+                        emit explosionAt(pos);
 
                         if (ast->getSize() == LARGE) {
                             itsAsteroidVector.front()->push_back(new asteroid(MEDIUM, pos + QPointF(-10, 0), -1, false));
@@ -266,6 +270,8 @@ void Game::setupLevel(int level)
         std::list<asteroid *>* trdWave = new std::list<asteroid *>;
 
         frstWave->push_back(new asteroid(SMALL,  QPointF(10, 0), 1));
+        frstWave->push_back(new asteroid(MEDIUM,  QPointF(50, 0), 1));
+
 
         sndWave->push_back(new asteroid(SMALL,  QPointF(60, 0), 1));
         sndWave->push_back(new asteroid(SMALL,  QPointF(110, 0), 1));
@@ -406,13 +412,6 @@ void Game::setPaused(bool paused)
         }
     }
 }
-
-
-
-
-
-
-
 
 
 

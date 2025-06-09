@@ -109,3 +109,7 @@ QRectF asteroid::getQRectF()
 {
     return itsAsteroid;
 }
+
+int asteroid::getHealth() const {
+    return health;
+}

@@ -27,6 +27,12 @@ gameEgypt::gameEgypt(QWidget *parent)
         setPalette(palette); // Applique cette palette à ton widget gameEgypt
     }
     // --- Fin de la configuration de l'arrière-plan ---
+
+    shipImage.load(":/images/images/ship.png");
+    if (shipImage.isNull()) {
+        qWarning() << "ERREUR: L'image du vaisseau 'ship.png' n'a pas pu être chargée.";
+    }
+
 }
 
 void gameEgypt::startGame(int lvl)
@@ -46,6 +52,8 @@ void gameEgypt::startGame(int lvl)
     connect(itsGame, &Game::signalNewLevel, this, [this]() {qDebug("Signal");++itsLevel;});
 
     connect(itsGame, &Game::signalVictory, this, [this]() {emit signalWin();});
+
+    connect(itsGame, &Game::explosionAt, this, &gameEgypt::onExplosion); //pour les explosions
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
@@ -122,16 +130,26 @@ void gameEgypt::paintEvent(QPaintEvent *event)
     {
         drawTitanBoss(&painter);
     }
+
+    drawExplosions(&painter);
 }
 
 
 
-void gameEgypt::drawShip(QPainter * aPainter)
+void gameEgypt::drawShip(QPainter* aPainter)
 {
-    aPainter->setPen(Qt::blue);
-    aPainter->setBrush(Qt::SolidPattern);
+    // S'il n'y a pas d'image, on ne dessine rien pour éviter un crash
+    if (shipImage.isNull()) {
+        return;
+    }
 
-    aPainter->drawRect(itsGame->getItsShip()->getRect());
+    // On récupère le rectangle du vaisseau (position et taille)
+    // Ce rectangle est toujours utilisé pour la logique de collision !
+    QRect shipRect = itsGame->getItsShip()->getRect();
+
+    // On demande au painter de dessiner l'image du vaisseau (shipImage)
+    // en l'ajustant à la taille du rectangle de collision (shipRect).
+    aPainter->drawPixmap(shipRect, shipImage);
 }
 
 void gameEgypt::drawScore(QPainter * aPainter)
@@ -171,25 +189,42 @@ void gameEgypt::drawAsteroid(QPainter* aPainter)
         {
             if (!ast) continue; // pour eviter les crashs
 
-            // Couleur selon la taille
+            QFont font = aPainter->font();
+            font.setBold(true); // On met en gras
+
+            // couleur et la taille de la police selon la taille de l'astéroïde
             switch (ast->getSize()) {
             case LARGE:
                 aPainter->setPen(Qt::red);
                 aPainter->setBrush(Qt::red);
+                font.setPointSize(22);
                 break;
             case MEDIUM:
                 aPainter->setPen(Qt::blue);
                 aPainter->setBrush(Qt::blue);
+                font.setPointSize(18);
                 break;
             case SMALL:
                 aPainter->setPen(Qt::green);
                 aPainter->setBrush(Qt::green);
+                font.setPointSize(14);
                 break;
             }
 
+            // dessin de l'ellipse de l'astéroïde
             QRectF r = ast->getQRectF();
-
             aPainter->drawEllipse(r);
+
+
+
+            aPainter->setFont(font);
+            // texte blanc
+            aPainter->setPen(Qt::white);
+
+            QString healthText = QString::number(ast->getHealth());
+
+            // On dessine le texte par dessus
+            aPainter->drawText(r, Qt::AlignCenter, healthText);
         }
     }
 }
@@ -242,4 +277,63 @@ void gameEgypt::deleteGame()
     qDebug("delete itsGame");
     delete itsTimer;
     qDebug("delete itsTimer");
+}
+
+
+void gameEgypt::onExplosion(QPointF position)
+{
+    // Crée un nouvel objet QMovie avec votre fichier GIF
+    QMovie *explosionMovie = new QMovie(":/images/images/explosion.gif", QByteArray(), this);
+
+    if (!explosionMovie->isValid()) {
+        qWarning() << "Le GIF d'explosion n'est pas valide ou n'a pas été trouvé.";
+        delete explosionMovie;
+        return;
+    }
+
+    explosionMovie->setSpeed(200); //vitesse du gif ici 200%
+
+    // On ajoute le film à notre liste pour qu'il soit dessiné
+    activeExplosions.push_back({position, explosionMovie});
+
+
+    // Après 150 millisecondes on execute ce code
+    QTimer::singleShot(150, this, [this, explosionMovie]() {
+        // On retire l'explosion de notre liste "activeExplosions"
+        activeExplosions.remove_if([explosionMovie](const auto& pair) {
+            return pair.second == explosionMovie;
+        });
+
+        // On supprimer l'objet QMovie
+        explosionMovie->deleteLater();
+    });
+
+
+    explosionMovie->start(); // On lance l'animation du GIF
+}
+
+void gameEgypt::drawExplosions(QPainter* aPainter)
+{
+
+    QSize explosionDisplaySize(200, 150);
+
+
+    // On parcourt la liste des explosions actives
+    for (const auto& pair : activeExplosions) {
+        QPointF pos = pair.first; // récupère la position de l'explosion (un QPointF) et on la stocke dans une variable pos
+        QMovie* movie = pair.second; //récupère l'objet QMovie qui gère l'animation GIF et on le stocke dans une variable movie
+
+        // On récupère l'image actuelle du GIF
+        QPixmap currentFrame = movie->currentPixmap();
+
+
+        // On crée un rectangle dans lequel on va dessiner
+        QRectF destinationRect(QPointF(0, 0), explosionDisplaySize);
+        // On centre ce rectangle sur la position de l'explosion
+        destinationRect.moveCenter(pos);
+
+        // On demande au painter de dessiner l'image (currentFrame)
+        aPainter->drawPixmap(destinationRect, currentFrame, currentFrame.rect());
+
+    }
 }

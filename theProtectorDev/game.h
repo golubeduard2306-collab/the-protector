@@ -10,6 +10,10 @@
 #include "titanboss.h"
 #include "bullet.h"
 #include "machinegun.h"
+#include <QElapsedTimer> // Pour le chronomètre
+#include <utility>       // Pour std::pair
+
+
 
 
 
@@ -36,7 +40,6 @@ private:
     bool isPaused = false;
     bool isCheckColision = true;
     std::list<std::list<asteroid *>*> itsAsteroidVector;
-
 public:
     Game(int LevelWidth, int LevelBottom, int level, QObject *parent = nullptr);
     ~Game();
@@ -48,7 +51,10 @@ public:
     void moveRight(bool itsAction);
     void startShooting();
     void stopShooting();
+
     const std::list<std::list<asteroid *>*>& getItsAsteroids() const;
+
+
     void setupLevel(int level);
     void checkCollision();
     void setPaused(bool paused);
@@ -67,7 +73,9 @@ signals:
 
     void signalNewLevel();
 
-     void signalVictory();
+    void signalVictory();
+
+    void explosionAt(QPointF position);
 
 };
 

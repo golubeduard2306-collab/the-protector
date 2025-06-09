@@ -53,9 +53,12 @@ public:
     bool isDestroyed() const;
     void destroyAsteroid();
     void takeDamage(int damage);
-    void updateAsteroid();    
+    void updateAsteroid();
+
+
     QRectF getQRectF();
     AsteroidSize getSize() const { return itsSize; }
+    int getHealth() const;
 
 
 
