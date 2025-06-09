@@ -178,6 +178,7 @@ void UpgradeMachineGun::onMgFireRateButton1_umg_Clicked() {
     mgFireRateButton1_umg->setIsBuy();
     mgFireRateButton1_umg->setPurchased(true);
     emit upgradeBoughtOnThisPage("Cadence de tir T1 Machine Gun", 30);
+    emit upgradeFireRate(110);
 }
 
 void UpgradeMachineGun::onMgFireRateButton2_umg_Clicked() {
@@ -187,6 +188,7 @@ void UpgradeMachineGun::onMgFireRateButton2_umg_Clicked() {
         emit upgradeBoughtOnThisPage("Cadence de tir T2 Machine Gun", 150);
         mgFireRateButton2_umg->setPurchased(true);
         mgFireRateButton2_umg->setIsBuy();
+        emit upgradeFireRate(100);
     }
     else
     {
@@ -201,6 +203,8 @@ void UpgradeMachineGun::onMgFireRateButton3_umg_Clicked() {
         emit upgradeBoughtOnThisPage("Cadence de tir T3 Machine Gun", 150);
         mgFireRateButton3_umg->setPurchased(true);
         mgFireRateButton3_umg->setIsBuy();
+        emit upgradeFireRate(90);
+
     }
     else
     {
@@ -215,6 +219,8 @@ void UpgradeMachineGun::onMgFireRateButton4_umg_Clicked() {
         emit upgradeBoughtOnThisPage("Cadence de tir T4 Machine Gun", 150);
         mgFireRateButton4_umg->setPurchased(true);
         mgFireRateButton4_umg->setIsBuy();
+        emit upgradeFireRate(80);
+
     }
     else
     {
@@ -229,6 +235,8 @@ void UpgradeMachineGun::onMgFireRateButton5_umg_Clicked() {
         emit upgradeBoughtOnThisPage("Cadence de tir T5 Machine Gun", 150);
         mgFireRateButton5_umg->setPurchased(true);
         mgFireRateButton5_umg->setIsBuy();
+        emit upgradeFireRate(70);
+
     }
     else
     {

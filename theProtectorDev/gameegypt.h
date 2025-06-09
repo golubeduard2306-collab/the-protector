@@ -20,6 +20,7 @@ public:
     void restartGame();
     void deleteGame();
     void setItsSpeed(double speed);
+    void setItsFireRate(int fireRate);
 protected:
     /**
      * @brief Overrides the paint event to draw the GUI components.
@@ -55,6 +56,7 @@ private:
     int itsLevel;
     int score = 0;
     double itsSpeed = 4;
+    int itsFireRate = 120;
     /**
      * @brief Draws the obstacles on the GUI.
      *
@@ -69,8 +71,6 @@ private:
 
 public slots:
     void resumeGame();  // slot pour reprendre le jeu
-
-
 
 };
 

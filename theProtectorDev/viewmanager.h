@@ -53,6 +53,7 @@ private slots:
     void goToMain();
     void goToRetry();
     void increaseSpeed(double speed);
+    void increaseFireRate(int fireRate);
 
 signals:
     void resumeEgyptGame();

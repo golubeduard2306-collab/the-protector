@@ -1,6 +1,6 @@
 #include "game.h"
 
-Game::Game(int LevelWidth, int LevelBottom, int level, int speed, QObject *parent)
+Game::Game(int LevelWidth, int LevelBottom, int level, int speed, int fireRate, QObject *parent)
     : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level), itsMoveSpeed(speed)
 {
     itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 30, 40, 20, itsLevelWidth);
@@ -89,7 +89,7 @@ void Game::moveRight(bool itsAction)
 }
 
 void Game::startShooting() {
-    itsShootTimer->start(80);  // fire rate
+    itsShootTimer->start(120);  // fire rate
 }
 
 void Game::stopShooting() {

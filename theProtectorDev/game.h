@@ -33,12 +33,13 @@ private:
     int itsLevelBottom;
     int itsLevel;
     double itsMoveSpeed;
+    int itsFireRate;
 
     bool isPaused = false;
     std::vector<asteroid *> itsAsteroidVector;
 
 public:
-    Game(int LevelWidth, int LevelBottom, int level, int speed, QObject *parent = nullptr);
+    Game(int LevelWidth, int LevelBottom, int level, int speed, int fireRate, QObject *parent = nullptr);
     ~Game();
     Ship *getItsShip();
     TitanBoss *getItsTitanBoss();
@@ -69,7 +70,7 @@ signals:
 
     void signalNewLevel();
 
-     void signalVictory();
+    void signalVictory();
 
 };
 

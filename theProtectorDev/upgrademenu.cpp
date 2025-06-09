@@ -180,6 +180,7 @@ void UpgradeMenu::setupUi() {
     connect(navigateToShipButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToShipClicked);
     connect(navigateToMachineGunButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToMachineGunClicked);
     connect(upgradeShipPage, &UpgradeShip::upgradeSpeed, this, [this](double speed) {emit newSpeed(speed);} );////////////////////////////////////
+    connect(upgradeMachineGunPage, &UpgradeMachineGun::upgradeFireRate, this, [this](int fireRate) {emit newFireRate(fireRate);} );////////////////////////////////////
 
     onNavigateToShipClicked(); // Afficher la page par défaut et styler le bouton
 }

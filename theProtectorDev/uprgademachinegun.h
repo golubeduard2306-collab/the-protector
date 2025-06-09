@@ -54,6 +54,7 @@ private slots:
 
 signals:
     void upgradeBoughtOnThisPage(const QString& upgradeName, int cost);
+    void upgradeFireRate(int fireRate);
 };
 
 #endif // UPGRADEMACHINEGUN_H

@@ -75,6 +75,7 @@ signals:
     void backToPreviousPage();
     void upgradeReset();
     void newSpeed(double speed);//////////////////////////
+    void newFireRate(int fireRate);
 };
 
 #endif // UPGRADEMENU_H
