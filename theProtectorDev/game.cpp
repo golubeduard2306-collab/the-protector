@@ -1,10 +1,10 @@
 #include "game.h"
 
-Game::Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, QObject *parent)
-    : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level), itsMoveSpeed(speed), itsFireRate(fireRate)
+Game::Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, int damage, int shield, int cannon, QObject *parent)
+    : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level), itsMoveSpeed(speed), itsFireRate(fireRate), itsShield(shield)
 {
     itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 80, 80, 80, itsLevelWidth);
-    itsGun = new MachineGun(5, 5, 0, itsShip);
+    itsGun = new MachineGun(5, damage, 0, itsShip);
     // Set up the game loop timer
     itsShipTimer = new QTimer(this);
     itsAsteroidTimer = new QTimer(this);
@@ -20,11 +20,10 @@ Game::Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRat
     connect(itsLevelUpTimer, &QTimer::timeout, this, [this]() {itsLevel++;setupLevel(itsLevel);itsLevelUpTimer->stop();});
     itsAsteroidTimer->start(20);
     setupLevel(itsLevel);
-
+    itsShip->setItsShield(itsShield);
     itsBulletTimer = new QTimer(this);
     connect(itsBulletTimer, &QTimer::timeout, this, &Game::gameloopBullet);
     itsBulletTimer->start(10);
-
 }
 
 Game::~Game()
@@ -133,63 +132,12 @@ void Game::gameloopAsteroid()
 int Game::getItsLvl()
 {
     return itsLevel;
+}
 void Game::gameloopBullet() {
     itsGun->updateBullets();
     if(isCheckColision)
     {
         checkCollision();
-    }
-}
-
-void Game::gameloopBullet()
-{
-    if (!itsGun) return;
-
-    auto& bullets = const_cast<std::vector<bullet*>&>(itsGun->getBullets());
-    std::vector<asteroid*> newAsteroids;  // pour stocker les fragments à ajouter après la boucle
-
-    for (size_t i = 0; i < bullets.size(); ++i)
-    {
-        bullet* b = bullets[i];
-        if (!b) continue;
-        b->updateBullet();
-        QRect bulletRect = b->getRect();
-
-        for (size_t j = 0; j < itsAsteroidVector.size(); ++j)
-        {
-            asteroid* ast = itsAsteroidVector[j];
-            if (ast->getQRectF().toRect().intersects(bulletRect))
-            {
-                emit signalAsteroidDestroyed();
-
-                // === Préparer les fragments ===
-                QPointF pos = ast->getQRectF().center();
-
-                if (ast->getSize() == LARGE) {
-                    newAsteroids.push_back(new asteroid(MEDIUM, pos + QPointF(-10, 0), -1, false));
-                    newAsteroids.push_back(new asteroid(MEDIUM, pos + QPointF(10, 0), 1, false));
-                } else if (ast->getSize() == MEDIUM) {
-                    newAsteroids.push_back(new asteroid(SMALL, pos + QPointF(-5, 0), -1, false));
-                    newAsteroids.push_back(new asteroid(SMALL, pos + QPointF(5, 0), 1, false));
-                }
-
-                delete b;
-                bullets.erase(bullets.begin() + i);
-                --i;
-
-                delete ast;
-                itsAsteroidVector.erase(itsAsteroidVector.begin() + j);
-                --j;
-
-                break; // sortir de la boucle des astéroïdes
-            }
-        }
-    }
-
-    // === Ajout des fragments après la boucle ===
-    for (asteroid* newAst : newAsteroids)
-    {
-        itsAsteroidVector.push_back(newAst);
     }
 }
 
@@ -255,7 +203,7 @@ void Game::checkCollision()
                             itsAsteroidVector.front()->push_back(new asteroid(MEDIUM, pos + QPointF(10, 0), 1, false));
                         } else if (ast->getSize() == MEDIUM) {
                             itsAsteroidVector.front()->push_back(new asteroid(SMALL, pos + QPointF(-5, 0), -1, false));
-                            itsAsteroidVector.front()->push_back(new asteroid(SMALL, pos + QPointF(5, 0), 1, false));
+                            itsAsteroidVector.front()->push_back(new asteroid(SMALL, pos + QPointF(5, 0 ), 1, false));
                         }
 
                         itsAsteroidVector.front()->remove(ast);
@@ -284,8 +232,15 @@ void Game::checkCollision()
                 if (rectF.toRect().intersects(shipRect)) {
                     qDebug() << "Vaisseau touché par un astéroïde !";
                     // Ajouter ici gestion dégâts du vaisseau
-                    isCheckColision = false;
-                    emit signalShipHit();
+                    if (itsShip->getItsShield()>0)
+                    {
+                        itsShip->setItsShield(itsShip->getItsShield() -1);
+                    }
+                    else
+                    {
+                        isCheckColision = false;
+                        emit signalShipHit();
+                    }
                     break;
                 }
             }
@@ -494,16 +449,4 @@ void Game::randomWave()
         itsAsteroidVector.push_back(list);
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
 

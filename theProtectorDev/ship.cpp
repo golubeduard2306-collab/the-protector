@@ -44,3 +44,13 @@ QRect Ship::getRect()
 {
     return itsShip;
 }
+
+void Ship::setItsShield(int shield)
+{
+    itsShield = shield;
+}
+
+int Ship::getItsShield()
+{
+    return itsShield;
+}

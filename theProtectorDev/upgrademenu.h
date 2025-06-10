@@ -76,6 +76,9 @@ signals:
     void upgradeReset();
     void newSpeed(double speed);//////////////////////////
     void newFireRate(int fireRate);
+    void newDamage(int damage);
+    void newShield(int shield);
+    void newCannon(int cannon);
 };
 
 #endif // UPGRADEMENU_H

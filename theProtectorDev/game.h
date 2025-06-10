@@ -39,12 +39,15 @@ private:
     int itsLevel;
     double itsMoveSpeed;
     int itsFireRate;
+    int itsDamage;
+    int itsShield;
+    int itsCannon;
 
     bool isPaused = false;
     bool isCheckColision = true;
     std::list<std::list<asteroid *>*> itsAsteroidVector;
 public:
-    Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, QObject *parent = nullptr);
+    Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, int damage, int shield, int cannon, QObject *parent = nullptr);
     ~Game();
     Ship *getItsShip();
     TitanBoss *getItsTitanBoss();

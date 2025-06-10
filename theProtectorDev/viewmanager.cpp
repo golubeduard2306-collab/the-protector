@@ -42,6 +42,9 @@ ViewManager::ViewManager(QWidget *parent)
     connect(lostMenuUI, &LostMenuStoryMode::retryLevelRequested, this, &ViewManager::goToRetry);
     connect(upgradeUI, &UpgradeMenu::newSpeed, this, &ViewManager::increaseSpeed);
     connect(upgradeUI, &UpgradeMenu::newFireRate, this, &ViewManager::increaseFireRate);
+    connect(upgradeUI, &UpgradeMenu::newDamage, this, &ViewManager::increaseDamage);
+    connect(upgradeUI, &UpgradeMenu::newShield, this, &ViewManager::increaseShield);
+    connect(upgradeUI, &UpgradeMenu::newCannon, this, &ViewManager::increaseCannon);
 
 }
 
@@ -231,4 +234,19 @@ void ViewManager::increaseSpeed(double speed)
 void ViewManager::increaseFireRate(int fireRate)
 {
     EgyptGameUI->setItsFireRate(fireRate);
+}
+
+void ViewManager::increaseDamage(int damage)
+{
+    EgyptGameUI->setItsDamage(damage);
+}
+
+void ViewManager::increaseShield(int shield)
+{
+    EgyptGameUI->setItsShield(shield);
+}
+
+void ViewManager::increaseCannon(int cannon)
+{
+    EgyptGameUI->setItsCannon(cannon);
 }

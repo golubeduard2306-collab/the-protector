@@ -13,6 +13,7 @@ private:
     int itsLevelWidth;
     bool itsRight = false; ///< Flag indicating whether the avatar is moving right.
     bool itsLeft = false; ///< Flag indicating whether the avatar is moving left.
+    int itsShield = 0;
 
 public:
     Ship(int aX, int aY, int aWidth, int aHeight, int levelWidth);
@@ -33,6 +34,8 @@ public:
      */
     void moveLeft(bool enable);
 
+    void setItsShield(int shield);
+    int getItsShield();
     /**
      * @brief Get the bounding rectangle of the avatar.
      *

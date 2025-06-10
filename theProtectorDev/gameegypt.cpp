@@ -46,7 +46,7 @@ gameEgypt::gameEgypt(QWidget *parent)
 
 void gameEgypt::startGame(int lvl)
 {
-    itsGame = new Game(width(), height(), lvl, itsSpeed, itsFireRate);
+    itsGame = new Game(width(), height(), lvl, itsSpeed, itsFireRate, itsDamage, itsShield, itsCannon);
     itsLevel = lvl;
 
     // connect the signal when a asteroid is destroyed
@@ -85,7 +85,7 @@ void gameEgypt::restartGame()
 
     qDebug() << itsLevel;
 
-    itsGame = new Game(width(), height(), itsLevel, itsSpeed, itsFireRate);
+    itsGame = new Game(width(), height(), itsLevel, itsSpeed, itsFireRate, itsDamage, itsShield, itsCannon );
 
     connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled();});
 
@@ -307,7 +307,6 @@ void gameEgypt::deleteGame()
     qDebug("delete itsTimer");
 }
 
-<<<<<<< HEAD
 void gameEgypt::setItsSpeed(double speed)
 {
     itsSpeed = speed;
@@ -316,7 +315,22 @@ void gameEgypt::setItsSpeed(double speed)
 void gameEgypt::setItsFireRate(int fireRate)
 {
     itsFireRate = fireRate;
-=======
+}
+
+void gameEgypt::setItsDamage(int damage)
+{
+    itsDamage = damage;
+}
+
+void gameEgypt::setItsShield(int shield)
+{
+    itsShield = shield;
+}
+
+void gameEgypt::setItsCannon(int cannon)
+{
+    itsCannon = cannon;
+}
 
 void gameEgypt::onExplosion(QPointF position)
 {
@@ -374,5 +388,5 @@ void gameEgypt::drawExplosions(QPainter* aPainter)
         aPainter->drawPixmap(destinationRect, currentFrame, currentFrame.rect());
 
     }
->>>>>>> DEV
+
 }

@@ -12,6 +12,7 @@ private:
     int itsShootSpeed;
     int itsDamage = 2;
     int itsCanon;
+    int itsNumberCannon;
     Ship* itsShip;
     std::vector<bullet*> itsBullets;
 
@@ -26,6 +27,9 @@ public:
 
     QRect getItsGun() const;
     int getItsDamage();
+
+    void setItsNumberCannon(int numberCannon);
+    int getItsNumberCannon();
 
 };
 

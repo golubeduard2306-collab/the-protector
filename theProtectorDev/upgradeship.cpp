@@ -178,6 +178,7 @@ void UpgradeShip::onShieldTier1_us_Clicked() {
     shieldTier1Button_us->setIsBuy();
     shieldTier1Button_us->setPurchased(true);
     emit upgradeBoughtOnThisPage("Bouclier T1 Vaisseau", 30);
+    emit upgradeShield(1);
 }
 
 void UpgradeShip::onShieldTier2_us_Clicked() {
@@ -187,6 +188,7 @@ void UpgradeShip::onShieldTier2_us_Clicked() {
         emit upgradeBoughtOnThisPage("Bouclier T2 Vaisseau", 150);
         shieldTier2Button_us->setPurchased(true);
         shieldTier2Button_us->setIsBuy();
+        emit upgradeShield(2);
     }
     else
     {
@@ -203,6 +205,7 @@ void UpgradeShip::onShieldTier3_us_Clicked() {
         emit upgradeBoughtOnThisPage("Bouclier T3 Vaisseau", 150);
         shieldTier3Button_us->setPurchased(true);
         shieldTier3Button_us->setIsBuy();
+        emit upgradeShield(3);
     }
     else
     {

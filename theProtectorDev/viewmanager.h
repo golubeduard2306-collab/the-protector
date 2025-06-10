@@ -54,6 +54,9 @@ private slots:
     void goToRetry();
     void increaseSpeed(double speed);
     void increaseFireRate(int fireRate);
+    void increaseDamage(int damage);
+    void increaseShield(int shield);
+    void increaseCannon(int cannon);
 
 signals:
     void resumeEgyptGame();

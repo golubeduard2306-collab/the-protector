@@ -18,15 +18,44 @@ MachineGun::~MachineGun()
 void MachineGun::shoot()
 {
     // On récupère la position du vaisseau
-    QRect shipRect = itsShip->getRect();
-    int bulletX = shipRect.x() + shipRect.width() / 2;  // Milieu du vaisseau
-    int bulletY = shipRect.y();
+    if (itsNumberCannon == 0)
+    {
+        QRect shipRect = itsShip->getRect();
+        int bulletX = shipRect.x() + shipRect.width() / 2;  // Milieu du vaisseau
+        int bulletY = shipRect.y();
 
-    bullet* newBullet = new bullet(bulletX, bulletY);
-    itsBullets.push_back(newBullet);
+        bullet* newBullet = new bullet(bulletX, bulletY);
+        itsBullets.push_back(newBullet);
+    }
+    else if (itsNumberCannon == 1)
+    {
+        QRect shipRect = itsShip->getRect();
+        int bulletX = shipRect.x() + shipRect.width();
+        int bulletY = shipRect.y();
+        int bulletX2 = shipRect.x();
+        int bulletY2 = shipRect.y();
+        bullet* newBullet = new bullet(bulletX, bulletY);
+        itsBullets.push_back(newBullet);
+        bullet* newBullet2 = new bullet(bulletX2, bulletY2);
+        itsBullets.push_back(newBullet2);
+    }
+    else if (itsNumberCannon == 2)
+    {
+        QRect shipRect = itsShip->getRect();
+        int bulletX = shipRect.x() + shipRect.width();
+        int bulletY = shipRect.y();
+        int bulletX2 = shipRect.x();
+        int bulletY2 = shipRect.y();
+        int bulletX3 = shipRect.x() + shipRect.width() / 2;  // Milieu du vaisseau
+        int bulletY3 = shipRect.y();
+        bullet* newBullet = new bullet(bulletX, bulletY);
+        itsBullets.push_back(newBullet);
+        bullet* newBullet2 = new bullet(bulletX2, bulletY2);
+        itsBullets.push_back(newBullet2);
+        bullet* newBullet3 = new bullet(bulletX3, bulletY3);
+        itsBullets.push_back(newBullet3);
+    }
 }
-
-
 
 QRect MachineGun::getItsGun() const
 {
@@ -54,8 +83,17 @@ int MachineGun::getItsDamage()
     return itsDamage;
 }
 
-
 std::vector<bullet*>& MachineGun::getBullets()
 {
     return itsBullets;
+}
+
+void MachineGun::setItsNumberCannon(int numberCannon)
+{
+    itsNumberCannon = numberCannon;
+}
+
+int MachineGun::getItsNumberCannon()
+{
+    return itsNumberCannon;
 }

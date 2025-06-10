@@ -32,7 +32,7 @@ private:
     UpgradeNodeButton *mgFireRateButton5_umg;
     UpgradeNodeButton *mgSecondCannon;
     UpgradeNodeButton *mgThirdCannon;
-    UpgradeNodeButton *mgFourthCannon;
+    //UpgradeNodeButton *mgFourthCannon;
 
 
     void setupPageUI();
@@ -50,11 +50,13 @@ private slots:
     void onMgFireRateButton5_umg_Clicked();
     void onMgSecondCannon_umg_Clicked();
     void onMgThirdCannon_umg_Clicked();
-    void onMgFourthCannon_umg_Clicked();
+    //void onMgFourthCannon_umg_Clicked();
 
 signals:
     void upgradeBoughtOnThisPage(const QString& upgradeName, int cost);
     void upgradeFireRate(int fireRate);
+    void upgradeDamage(int damage);
+    void upgradeCannon(int canon);
 };
 
 #endif // UPGRADEMACHINEGUN_H

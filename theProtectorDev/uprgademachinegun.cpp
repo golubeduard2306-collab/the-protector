@@ -18,8 +18,8 @@ UpgradeMachineGun::UpgradeMachineGun(QWidget *parent)
     mgFireRateButton4_umg(nullptr),
     mgFireRateButton5_umg(nullptr),
     mgSecondCannon(nullptr),
-    mgThirdCannon(nullptr),
-    mgFourthCannon(nullptr)
+    mgThirdCannon(nullptr)
+    //mgFourthCannon(nullptr)
 {
     setStyleSheet("background-color: transparent;");
     setupPageUI();
@@ -107,7 +107,7 @@ QGroupBox* UpgradeMachineGun::createCoreMachineGunUpgradesGroup() {
     column3Layout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
     createNode(&mgSecondCannon, "Cadence de tir 1", "50 J", "Cadence de tir T1", column3Layout, &UpgradeMachineGun::onMgSecondCannon_umg_Clicked);
     createNode(&mgThirdCannon, "Cadence de tir 2", "100 J", "Cadence de tir T2", column3Layout, &UpgradeMachineGun::onMgThirdCannon_umg_Clicked);
-    createNode(&mgFourthCannon, "Cadence de tir 3", "60 B", "Cadence de tir T3", column3Layout, &UpgradeMachineGun::onMgFourthCannon_umg_Clicked);
+    // createNode(&mgFourthCannon, "Cadence de tir 3", "60 B", "Cadence de tir T3", column3Layout, &UpgradeMachineGun::onMgFourthCannon_umg_Clicked);
     column3Layout->addStretch();
     upgradesMainLayout->addWidget(canonGroup,1);
 
@@ -143,6 +143,7 @@ void UpgradeMachineGun::onMgDamageButton1_umg_Clicked() {
     mgDamageButton1_umg->setIsBuy();
     mgDamageButton1_umg->setPurchased(true);
     emit upgradeBoughtOnThisPage("Dégats T1 Machine Gun", 30);
+    emit upgradeDamage(4);
 }
 
 void UpgradeMachineGun::onMgDamageButton2_umg_Clicked() {
@@ -152,6 +153,7 @@ void UpgradeMachineGun::onMgDamageButton2_umg_Clicked() {
         emit upgradeBoughtOnThisPage("Dégats T2 Machine Gun", 150);
         mgDamageButton2_umg->setPurchased(true);
         mgDamageButton2_umg->setIsBuy();
+        emit upgradeDamage(7);
     }
     else
     {
@@ -166,6 +168,7 @@ void UpgradeMachineGun::onMgDamageButton3_umg_Clicked() {
         emit upgradeBoughtOnThisPage("Dégats T3 Machine Gun", 150);
         mgDamageButton3_umg->setPurchased(true);
         mgDamageButton3_umg->setIsBuy();
+        emit upgradeDamage(10);
     }
     else
     {
@@ -249,6 +252,7 @@ void UpgradeMachineGun::onMgSecondCannon_umg_Clicked() {
     mgSecondCannon->setIsBuy();
     mgSecondCannon->setPurchased(true);
     emit upgradeBoughtOnThisPage("Canon T1 Machine Gun", 30);
+    emit upgradeCannon(1);
 }
 
 void UpgradeMachineGun::onMgThirdCannon_umg_Clicked() {
@@ -258,6 +262,7 @@ void UpgradeMachineGun::onMgThirdCannon_umg_Clicked() {
         emit upgradeBoughtOnThisPage("Canon T2 Machine Gun", 150);
         mgThirdCannon->setPurchased(true);
         mgThirdCannon->setIsBuy();
+        emit upgradeCannon(2);
     }
     else
     {
@@ -265,16 +270,17 @@ void UpgradeMachineGun::onMgThirdCannon_umg_Clicked() {
     }
 }
 
-void UpgradeMachineGun::onMgFourthCannon_umg_Clicked() {
-    if (mgThirdCannon->getIsBuy())
-    {
-        qDebug() << "UpgradeMachineGun: Achat d'un quatrième canon";
-        emit upgradeBoughtOnThisPage("Canon T3 Machine Gun", 150);
-        mgFourthCannon->setPurchased(true);
-        mgFourthCannon->setIsBuy();
-    }
-    else
-    {
-        qDebug() << "le troisième canon doit etre acheter avant";
-    }
-}
+// void UpgradeMachineGun::onMgFourthCannon_umg_Clicked() {
+//     if (mgThirdCannon->getIsBuy())
+//     {
+//         qDebug() << "UpgradeMachineGun: Achat d'un quatrième canon";
+//         emit upgradeBoughtOnThisPage("Canon T3 Machine Gun", 150);
+//         mgFourthCannon->setPurchased(true);
+//         mgFourthCannon->setIsBuy();
+//         emit upgradeCannon(3);
+//     }
+//     else
+//     {
+//         qDebug() << "le troisième canon doit etre acheter avant";
+//     }
+// }

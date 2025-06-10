@@ -25,6 +25,9 @@ public:
     void deleteGame();
     void setItsSpeed(double speed);
     void setItsFireRate(int fireRate);
+    void setItsDamage(int damage);
+    void setItsShield(int shield);
+    void setItsCannon(int cannon);
 protected:
     /**
      * @brief Overrides the paint event to draw the GUI components.
@@ -62,6 +65,9 @@ private:
     int score = 0;
     double itsSpeed = 4;
     int itsFireRate = 120;
+    int itsDamage = 2;
+    int itsShield = 0;
+    int itsCannon;
     /**
      * @brief Draws the obstacles on the GUI.
      *
