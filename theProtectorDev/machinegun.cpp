@@ -48,6 +48,13 @@ void MachineGun::updateBullets()
     }
 }
 
+
+int MachineGun::getItsDamage()
+{
+    return itsDamage;
+}
+
+
 std::vector<bullet*>& MachineGun::getBullets()
 {
     return itsBullets;

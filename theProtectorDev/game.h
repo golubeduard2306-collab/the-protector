@@ -5,11 +5,16 @@
 #include <QTimer>
 #include <vector>
 #include <QRandomGenerator> // pour la direction aléatoire
+#include <random>
 #include "ship.h"
 #include "asteroid.h"
 #include "titanboss.h"
 #include "bullet.h"
 #include "machinegun.h"
+#include <QElapsedTimer> // Pour le chronomètre
+#include <utility>       // Pour std::pair
+
+
 
 
 
@@ -36,8 +41,8 @@ private:
     int itsFireRate;
 
     bool isPaused = false;
-    std::vector<asteroid *> itsAsteroidVector;
-
+    bool isCheckColision = true;
+    std::list<std::list<asteroid *>*> itsAsteroidVector;
 public:
     Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, QObject *parent = nullptr);
     ~Game();
@@ -49,13 +54,17 @@ public:
     void moveRight(bool itsAction);
     void startShooting();
     void stopShooting();
-    const std::vector<asteroid *>& getItsAsteroids() const;
+
+    const std::list<std::list<asteroid *>*>& getItsAsteroids() const;
+
+
     void setupLevel(int level);
 
     int getItsLvl();
 
     void checkCollision();
     void setPaused(bool paused);
+    void randomWave();
 
 
 private slots:
@@ -71,6 +80,8 @@ signals:
     void signalNewLevel();
 
     void signalVictory();
+
+    void explosionAt(QPointF position);
 
 };
 

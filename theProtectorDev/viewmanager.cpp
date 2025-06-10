@@ -37,6 +37,7 @@ ViewManager::ViewManager(QWidget *parent)
     connect(pausedUI, &pauseMenu::goToQuitLevel, this, &ViewManager::goToQuitLvl);
     connect(this, &ViewManager::resumeEgyptGame, EgyptGameUI, &gameEgypt::resumeGame);
     connect(EgyptGameUI, &gameEgypt::signalKilled, this, &ViewManager::goToLose);
+    connect(EgyptGameUI, &gameEgypt::signalWin, this, &ViewManager::goToWin);
     connect(lostMenuUI, &LostMenuStoryMode::chooseLevelRequested, this, &ViewManager::goToMain);
     connect(lostMenuUI, &LostMenuStoryMode::retryLevelRequested, this, &ViewManager::goToRetry);
     connect(upgradeUI, &UpgradeMenu::newSpeed, this, &ViewManager::increaseSpeed);
@@ -205,7 +206,7 @@ void ViewManager::goToWin()
 {
     EgyptGameUI->close();
     EgyptGameUI->deleteGame();
-    qDebug("goToLose");
+    qDebug("goToWin");
     winUI->show();
 }
 

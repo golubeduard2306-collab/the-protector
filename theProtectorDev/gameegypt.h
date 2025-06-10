@@ -9,6 +9,10 @@
 #include <QTimer>
 #include "game.h"
 #include "machinegun.h"
+#include <utility> // pour std::pair
+#include <QMovie>
+#include <list>
+
 
 
 class gameEgypt : public QWidget
@@ -49,6 +53,7 @@ protected:
 signals:
     void goToPause();
     void signalKilled();
+    void signalWin();
 
 private:
     Game *itsGame;
@@ -63,7 +68,17 @@ private:
      * @param aPainter The QPainter object used for drawing.
      */
     void drawShip(QPainter * aPainter);
+    QPixmap shipImage;
+
     void drawAsteroid(QPainter * aPainter);
+    QPixmap largeAsteroidTexture;
+    QPixmap mediumAsteroidTexture;
+    QPixmap smallAsteroidTexture;
+
+    void drawExplosions(QPainter * aPainter);
+    std::list<std::pair<QPointF, QMovie*>> activeExplosions;
+
+
     void drawTitanBoss(QPainter * aPainter);
     void drawBullet(QPainter * aPainter);
     void drawScore(QPainter * aPainter);
@@ -71,6 +86,8 @@ private:
 
 public slots:
     void resumeGame();  // slot pour reprendre le jeu
+    void onExplosion(QPointF position);
+
 
 };
 

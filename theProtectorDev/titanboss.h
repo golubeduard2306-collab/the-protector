@@ -18,7 +18,7 @@ private:
     int itsVx = 0;
     double itsGravity = 1;
     int itsMaxHeight = 30;
-    int health = 150;
+    int health = 1;
     bool isClimb = true;
     bool isSeek = false;
 public:
