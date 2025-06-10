@@ -89,14 +89,19 @@ void TitanBoss::setIsSeek(bool seekState)
 
 
 void TitanBoss::takeDamage(int damageAmount) {
+    if (health <= 0) return; // Déjà vaincu
 
-    if (health <= 0) return;
     health -= damageAmount;
     qDebug() << "TitanBoss a pris" << damageAmount << "dégâts. PV restants:" << health;
+
+
+
 
     if (health <= 0) {
         health = 0;
         qDebug() << "TitanBoss VAINCU!";
+        // Gérer la défaite (animation, son, etc.)
+        //setVisible(false); // Le cacher, GameEgypt s'occupera de le supprimer
     }
 }
 
@@ -106,15 +111,4 @@ int TitanBoss::getHealth() const {
 
 bool TitanBoss::isDefeated() const {
     return health <= 0;
-}
-
-bool TitanBoss::getIsHit() const
-{
-    return this->isHit;
-}
-
-
-void TitanBoss::setHitState(bool state)
-{
-    this->isHit = state;
 }

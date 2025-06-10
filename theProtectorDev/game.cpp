@@ -25,8 +25,6 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     connect(itsBulletTimer, &QTimer::timeout, this, &Game::gameloopBullet);
     itsBulletTimer->start(10);
 
-
-    connect(itsAsteroidTimer, &QTimer::timeout, this, &Game::gameloopCrystals);
 }
 
 Game::~Game()
@@ -134,12 +132,6 @@ void Game::gameloopAsteroid()
 
 void Game::gameloopBullet() {
     itsGun->updateBullets();
-
-    if (itsTitanBoss) { // On vérifie que le boss existe
-        itsTitanBoss->setHitState(false);
-    }
-
-
     if(isCheckColision)
     {
         checkCollision();
@@ -204,19 +196,6 @@ void Game::checkCollision()
 
                         emit explosionAt(pos);
 
-
-                        int crystalCount = 1;
-                        CrystalType type;
-                        switch (ast->getSize()) {
-                        case LARGE:  type = RED_CRYSTAL;   crystalCount = 5; break; // Le gros lâche 5 cristaux rouges
-                        case MEDIUM: type = BLUE_CRYSTAL;  crystalCount = 3; break; // Le moyen 3 bleus
-                        case SMALL:  type = GREEN_CRYSTAL; crystalCount = 1; break; // Le petit 1 vert
-                        }
-                        for (int i = 0; i < crystalCount; ++i) {
-                            itsCrystals.push_back(new Crystal(pos, type));
-                        }
-
-
                         if (ast->getSize() == LARGE) {
                             itsAsteroidVector.front()->push_back(new asteroid(MEDIUM, pos + QPointF(-10, 0), -1, false));
                             itsAsteroidVector.front()->push_back(new asteroid(MEDIUM, pos + QPointF(10, 0), 1, false));
@@ -236,34 +215,25 @@ void Game::checkCollision()
         if (itsTitanBoss && bossRect.toRect().intersects(bulletRect) && !itsTitanBoss->getIsClimb())
         {
             itsTitanBoss->takeDamage(1);
-            itsTitanBoss->setHitState(true);
-
             delete b;
             bullets.erase(bullets.begin() + i);
             --i;
         }
     }
 
-
-    // === Collision : vaisseau vs asteroid ===
     if (!itsAsteroidVector.empty())
     {
-        // On parcourt la vague d'astéroïdes active
         for (asteroid* ast : *itsAsteroidVector.front())
         {
-            // On récupère le rectangle de l'astéroïde
             QRectF rectF = ast->getQRectF();
-
-            // On vérifie directement la collision
-            if (rectF.toRect().intersects(shipRect)) {
-                qDebug() << "Vaisseau touché par un astéroïde !";
-
-                // Ajouter ici gestion dégâts du vaisseau
-                isCheckColision = false;
-                emit signalShipHit();
-
-                // On arrête de vérifier les autres astéroïdes pour cette frame
-                break;
+            if (!std::isnan(rectF.x()) && !std::isnan(rectF.y()) && !std::isnan(rectF.width()) && !std::isnan(rectF.height())) {
+                if (rectF.toRect().intersects(shipRect)) {
+                    qDebug() << "Vaisseau touché par un astéroïde !";
+                    // Ajouter ici gestion dégâts du vaisseau
+                    isCheckColision = false;
+                    emit signalShipHit();
+                    break;
+                }
             }
         }
     }
@@ -274,25 +244,6 @@ void Game::checkCollision()
         qDebug() << "Vaisseau touché par le boss !";
         // Ajouter ici gestion dégâts ou mort
         emit signalShipHit();
-    }
-
-    for (auto it = itsCrystals.begin(); it != itsCrystals.end();)// auto a la place de std::list<Crystal*>::iterator it = itsCrystals.begin();/ ) {
-    {
-
-        Crystal* crystal = *it;
-
-        // On vérifie la collision avec le grand rectangle du vaisseau
-        if (crystal->getRect().intersects(shipRect)) {
-
-            qDebug() << "Cristal ramassé !";
-            emit crystalCollected(crystal->getType());
-
-            delete crystal;
-            it = itsCrystals.erase(it);
-
-        } else {
-            ++it;
-        }
     }
 }
 
@@ -320,6 +271,7 @@ void Game::setupLevel(int level)
         std::list<asteroid *>* trdWave = new std::list<asteroid *>;
 
         frstWave->push_back(new asteroid(SMALL,  QPointF(10, 0), 1));
+        frstWave->push_back(new asteroid(MEDIUM,  QPointF(50, 0), 1));
 
 
         sndWave->push_back(new asteroid(SMALL,  QPointF(60, 0), 1));
@@ -489,19 +441,6 @@ void Game::randomWave()
     }
 }
 
-
-void Game::gameloopCrystals()
-{
-    for (Crystal* crystal : itsCrystals) {
-        crystal->updateCrystal();
-    }
-}
-
-
-const std::list<Crystal*>& Game::getItsCrystals() const
-{
-    return itsCrystals;
-}
 
 
 

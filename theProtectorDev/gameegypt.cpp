@@ -42,28 +42,6 @@ gameEgypt::gameEgypt(QWidget *parent)
     if (mediumAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture medium asteroide";
     if (smallAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture small asteroide";
 
-
-
-    baseTitanBoss.load(":/images/images/titanBossBlack.png");
-    damagedTitanBoss.load(":/images/images/titanBossRed.png");
-    invincibleTitanBoss.load(":/images/images/titanBossBlue.png");
-
-    // On peut ajouter des vérifications si on veut être prudent
-    if (baseTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture BaseTitantBoss";
-    if (damagedTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture DamagedTitantBoss";
-    if (invincibleTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture InvincibleTitantBoss";
-
-
-
-    // On peut ajouter des vérifications si on veut être prudent
-    greenCrystalTexture.load(":/images/images/crystal_green.png");
-    blueCrystalTexture.load(":/images/images/crystal_blue.png");
-    redCrystalTexture.load(":/images/images/crystal_red.png");
-
-    if (greenCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_green.png";
-    if (blueCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_blue.png";
-    if (redCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_red.png";
-
 }
 
 void gameEgypt::startGame(int lvl)
@@ -178,7 +156,6 @@ void gameEgypt::paintEvent(QPaintEvent *event)
     }
 
     drawExplosions(&painter);
-    drawCrystals(&painter);
 }
 
 
@@ -281,39 +258,21 @@ void gameEgypt::drawAsteroid(QPainter* aPainter)
 void gameEgypt::drawTitanBoss(QPainter *aPainter)
 {
     TitanBoss* boss = itsGame->getItsTitanBoss();
-    if (!boss) return;
+    if (!boss) return;  // évite le crash si le boss n’existe pas
 
-    QPixmap selectedImage;
-
-    // on vérifie si il est touché
-    if (boss->getIsHit()) {
-        selectedImage = damagedTitanBoss;
+    if(itsGame->getItsTitanBoss()->getIsClimb())
+    {
+        aPainter->setPen(Qt::red);
+        aPainter->setBrush(Qt::red);
     }
-    // on vérifie s'il grimpe.
-    else if (boss->getIsClimb()) {
-        selectedImage = invincibleTitanBoss;
+    else
+    {
+        aPainter->setPen(Qt::blue);
+        aPainter->setBrush(Qt::blue);
     }
-    // sinon il est normal
-    else {
-        selectedImage = baseTitanBoss;
-    }
-
-    // Le reste de la logique de dessin est la même
-    QRectF bossRect = boss->getItsTitanBoss();
-
-    if (!selectedImage.isNull()) {
-        aPainter->drawPixmap(bossRect.toRect(), selectedImage);
-    }
-    else {
-        // Solution de secours si une image manque
-        if (boss->getIsClimb()) {
-            aPainter->setBrush(Qt::red);
-        } else {
-            aPainter->setBrush(Qt::blue);
-        }
-        aPainter->drawEllipse(bossRect);
-    }
+    aPainter->drawEllipse(boss->getItsTitanBoss());
 }
+
 
 void gameEgypt::drawBullet(QPainter* aPainter)
 {
@@ -404,29 +363,5 @@ void gameEgypt::drawExplosions(QPainter* aPainter)
         // On demande au painter de dessiner l'image (currentFrame)
         aPainter->drawPixmap(destinationRect, currentFrame, currentFrame.rect());
 
-    }
-}
-
-void gameEgypt::drawCrystals(QPainter* aPainter)
-{
-    // On récupère la liste des cristaux depuis l'objet Game
-    const auto& crystals = itsGame->getItsCrystals();
-
-    // On parcourt chaque cristal de la liste
-    for (const Crystal* crystal : crystals)
-    {
-        // On choisit la bonne image en fonction du type de cristal
-        QPixmap selectedTexture;
-        switch (crystal->getType()) {
-        case GREEN_CRYSTAL: selectedTexture = greenCrystalTexture; break;
-        case BLUE_CRYSTAL:  selectedTexture = blueCrystalTexture;  break;
-        case RED_CRYSTAL:   selectedTexture = redCrystalTexture;   break;
-            // case GOLD_CRYSTAL: selectedTexture = goldCrystalTexture; break; // Pour plus tard
-        }
-
-        // On dessine l'image du cristal si elle est valide
-        if (!selectedTexture.isNull()) {
-            aPainter->drawPixmap(crystal->getRect().toRect(), selectedTexture);
-        }
     }
 }

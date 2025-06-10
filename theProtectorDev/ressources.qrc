@@ -11,11 +11,5 @@
         <file>images/asteroid_large.png</file>
         <file>images/asteroid_medium.png</file>
         <file>images/asteroid_small.png</file>
-        <file>images/titanBossBlack.png</file>
-        <file>images/titanBossBlue.png</file>
-        <file>images/titanBossRed.png</file>
-        <file>images/crystal_blue.png</file>
-        <file>images/crystal_green.png</file>
-        <file>images/crystal_red.png</file>
     </qresource>
 </RCC>
