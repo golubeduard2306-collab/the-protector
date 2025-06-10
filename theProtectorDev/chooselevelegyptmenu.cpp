@@ -25,6 +25,33 @@ ChooseLevelEgyptMenu::ChooseLevelEgyptMenu(QWidget *parent)
     bossButton = new QPushButton(this);
     backButton = new QPushButton(this);
     upgradeButton = new QPushButton(this);
+    level2Button->setDisabled(true);
+    level3Button->setDisabled(true);
+    level4Button->setDisabled(true);
+    bossButton->setDisabled(true);
+
+    switch (itsLevel) {
+    case 2:
+        level2Button->setDisabled(false);
+        break;
+    case 3:
+        level2Button->setDisabled(false);
+        level3Button->setDisabled(false);
+        break;
+    case 4:
+        level2Button->setDisabled(false);
+        level3Button->setDisabled(false);
+        level4Button->setDisabled(false);
+        break;
+    case 5:
+        level2Button->setDisabled(false);
+        level3Button->setDisabled(false);
+        level4Button->setDisabled(false);
+        bossButton->setDisabled(false);
+        break;
+    default:
+        break;
+    }
 
     // Appel des méthodes de configuration
     setBackground(); // Appel de la méthode pour définir l'arrière-plan
@@ -180,4 +207,34 @@ void ChooseLevelEgyptMenu::onBackClicked() {
 void ChooseLevelEgyptMenu::onUpgradeClicked() {
     qDebug() << "Upgrade button clicked in ChooseLevelEgyptMenu.";
     emit goToUpgradeMenu(); // Émet le signal pour aller au menu d'amélioration
+}
+
+void ChooseLevelEgyptMenu::unlockLevel(int level)
+{
+    if (level > itsLevel)
+    {
+        itsLevel = level;
+        switch (itsLevel) {
+        case 2:
+            level2Button->setDisabled(false);
+            break;
+        case 3:
+            level2Button->setDisabled(false);
+            level3Button->setDisabled(false);
+            break;
+        case 4:
+            level2Button->setDisabled(false);
+            level3Button->setDisabled(false);
+            level4Button->setDisabled(false);
+            break;
+        case 5:
+            level2Button->setDisabled(false);
+            level3Button->setDisabled(false);
+            level4Button->setDisabled(false);
+            bossButton->setDisabled(false);
+            break;
+        default:
+            break;
+        }
+    }
 }

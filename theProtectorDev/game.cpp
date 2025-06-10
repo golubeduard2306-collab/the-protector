@@ -182,7 +182,7 @@ void Game::checkCollision()
             for (asteroid* ast : *itsAsteroidVector.front())
             {
                 if (ast->getQRectF().toRect().intersects(bulletRect)) {
-                    ast->takeDamage(5); // chaque balle inflige 1 dégât
+                    ast->takeDamage(20); // chaque balle inflige 1 dégât
 
                     delete b;
                     bullets.erase(bullets.begin() + i);

@@ -16,6 +16,7 @@ class ChooseWorldMenu : public QWidget
 public:
     ChooseWorldMenu(QWidget *parent = nullptr);
     ~ChooseWorldMenu();
+    void updateUnlockedLevel(int level);
 
 private:
     // NOUVEAU : Membres pour le fond animé
@@ -28,6 +29,8 @@ private:
     QPushButton *itsWorldParis;
     QPushButton *itsBackButton;
     QPushButton *itsUpgrade;
+
+    int unlockedLevel;
 
     QVBoxLayout *mainLayout; // Layout principal pour le contenu (sera dans contentContainer)
     QVBoxLayout *worldsLayout;

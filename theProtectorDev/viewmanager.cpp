@@ -40,6 +40,7 @@ ViewManager::ViewManager(QWidget *parent)
     connect(EgyptGameUI, &gameEgypt::signalWin, this, &ViewManager::goToWin);
     connect(lostMenuUI, &LostMenuStoryMode::chooseLevelRequested, this, &ViewManager::goToMain);
     connect(lostMenuUI, &LostMenuStoryMode::retryLevelRequested, this, &ViewManager::goToRetry);
+    connect(EgyptGameUI, &gameEgypt::signalNextLvlUnlocked, this, &ViewManager::unlockedLevel);
 }
 
 ViewManager::~ViewManager()
@@ -217,4 +218,10 @@ void ViewManager::goToRetry()
     lostMenuUI->close();
     EgyptGameUI->show();
     EgyptGameUI->restartGame();
+}
+
+void ViewManager::unlockedLevel(int lvl)
+{
+    EgyptChoiceUI->unlockLevel(lvl);
+    WorldChoiceUI->updateUnlockedLevel(lvl);
 }

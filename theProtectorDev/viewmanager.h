@@ -50,6 +50,7 @@ private slots:
     void goToWin();
     void goToMain();
     void goToRetry();
+    void unlockedLevel(int lvl);
 
 signals:
     void resumeEgyptGame();
