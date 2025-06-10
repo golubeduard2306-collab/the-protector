@@ -1,8 +1,6 @@
 #ifndef TYPEDEF_H
 #define TYPEDEF_H
 
-#endif // TYPEDEF_H
-
 
 enum AsteroidSize {
     LARGE = 100,
@@ -10,4 +8,11 @@ enum AsteroidSize {
     SMALL = 25
 };
 
+enum CrystalType {
+    GREEN_CRYSTAL,
+    BLUE_CRYSTAL,
+    RED_CRYSTAL,
+    GOLD_CRYSTAL
+};
 
+#endif // TYPEDEF_H
