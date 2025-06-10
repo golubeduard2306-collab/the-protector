@@ -149,8 +149,7 @@ void Game::gameloopTitanBoss()
     if (itsTitanBoss->isDefeated()) {
         itsBossTimer->stop();
         emit signalVictory();
-        delete itsTitanBoss;
-        itsTitanBoss = nullptr;
+        // delete itsTitanBoss;
     }
 }
 

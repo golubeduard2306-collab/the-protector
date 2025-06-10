@@ -227,3 +227,14 @@ void ChooseWorldMenu::updateUnlockedLevel(int level)
         itsWorldEgypt->setText(QString("EGYPT\nSTAGE-1\n%1/5").arg(unlockedLevel));
     }
 }
+
+void ChooseWorldMenu::unlockedWorld(int world)
+{
+    itsWorld = world;
+}
+
+void ChooseWorldMenu::setItsLevel(int level)
+{
+    unlockedLevel = level;
+    itsWorldEgypt->setText(QString("EGYPT\nSTAGE-1\n%1/5").arg(unlockedLevel));
+}

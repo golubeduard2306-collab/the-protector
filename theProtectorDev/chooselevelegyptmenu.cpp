@@ -238,3 +238,36 @@ void ChooseLevelEgyptMenu::unlockLevel(int level)
         }
     }
 }
+
+void ChooseLevelEgyptMenu::setItsLevel(int level)
+{
+    itsLevel = level;
+    switch (itsLevel) {
+    case 2:
+        level2Button->setDisabled(false);
+        level3Button->setDisabled(true);
+        level4Button->setDisabled(true);
+        bossButton->setDisabled(true);
+        break;
+    case 3:
+        level2Button->setDisabled(false);
+        level3Button->setDisabled(false);
+        level4Button->setDisabled(true);
+        bossButton->setDisabled(true);
+        break;
+    case 4:
+        level2Button->setDisabled(false);
+        level3Button->setDisabled(false);
+        level4Button->setDisabled(false);
+        bossButton->setDisabled(true);
+        break;
+    case 5:
+        level2Button->setDisabled(false);
+        level3Button->setDisabled(false);
+        level4Button->setDisabled(false);
+        bossButton->setDisabled(false);
+        break;
+    default:
+        break;
+    }
+}

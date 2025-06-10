@@ -12,4 +12,7 @@
         <file>images/asteroid_medium.png</file>
         <file>images/asteroid_small.png</file>
     </qresource>
+    <qresource prefix="/bdd">
+        <file>saveData.sqlite</file>
+    </qresource>
 </RCC>

@@ -14,6 +14,7 @@ ViewManager::ViewManager(QWidget *parent)
     startMenuUI = new startMenu();
     upgradeUI = new UpgradeMenu();
     winUI = new WinMenu();
+    SaveDatabase = new manageDatabase();
 
     startMenuUI->show();
     connect(startMenuUI, &startMenu::goToPlaySignal, this, &ViewManager::goToPlay);
@@ -85,10 +86,13 @@ void ViewManager::goToSaveMenu()
     parentMenuUI = 4;
 }
 
-void ViewManager::goToChooseWorld()
+void ViewManager::goToChooseWorld(int saveSlot)
 {
     savedUI->close();
     WorldChoiceUI->show();
+    WorldChoiceUI->unlockedWorld(SaveDatabase->getIsData(saveSlot).itsWorld);
+    WorldChoiceUI->setItsLevel(SaveDatabase->getIsData(saveSlot).itsLevel);
+    EgyptChoiceUI->setItsLevel(SaveDatabase->getIsData(saveSlot).itsLevel);
     parentMenuUI = 5;
 }
 
