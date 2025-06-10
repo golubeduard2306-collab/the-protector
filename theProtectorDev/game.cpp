@@ -304,6 +304,8 @@ void Game::setupLevel(int level)
         itsAsteroidVector.push_back(sndWave);
         itsAsteroidVector.push_back(trdWave);
 
+        // randomWave();
+
         isCheckColision = true;
         break;
     }
@@ -407,6 +409,28 @@ void Game::setPaused(bool paused)
             itsBossTimer->start();
             itsBulletTimer->start();
         }
+    }
+}
+
+void Game::randomWave()
+{
+    std::random_device rd;
+    std::mt19937 g(rd());
+
+    std::vector<std::list<asteroid *>*> randomVector(itsAsteroidVector.begin(), itsAsteroidVector.end());
+
+    std::shuffle(randomVector.begin(), randomVector.end(), g);
+
+    for (auto* underList : itsAsteroidVector) {
+        for (asteroid* ast : *underList) {
+            delete ast;
+        }
+        delete underList;
+    }
+
+    for (auto* list : randomVector)
+    {
+        itsAsteroidVector.push_back(list);
     }
 }
 

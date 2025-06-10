@@ -64,6 +64,8 @@ void gameEgypt::restartGame()
         delete itsTimer;
     }
 
+    score = 0;
+
     qDebug() << itsLevel;
 
     itsGame = new Game(width(), height(), itsLevel);
