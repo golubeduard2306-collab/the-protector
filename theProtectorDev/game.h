@@ -39,7 +39,7 @@ private:
     std::vector<asteroid *> itsAsteroidVector;
 
 public:
-    Game(int LevelWidth, int LevelBottom, int level, int speed, int fireRate, QObject *parent = nullptr);
+    Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, QObject *parent = nullptr);
     ~Game();
     Ship *getItsShip();
     TitanBoss *getItsTitanBoss();

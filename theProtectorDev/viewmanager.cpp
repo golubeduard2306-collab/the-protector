@@ -21,7 +21,7 @@ ViewManager::ViewManager(QWidget *parent)
     connect(startMenuUI, &startMenu::quitWindowSignal, this, &ViewManager::goToQuit);
     connect(settingsUI, &settingsMenu::settingsMenuBack, this, &ViewManager::goToBack);
     connect(playedUI, &playMenu::SaveMenu, this, &ViewManager::goToSaveMenu);
-    connect(playedUI, &playMenu::StartMenu, this, &ViewManager::goToBack);/////
+    connect(playedUI, &playMenu::StartMenu, this, &ViewManager::goToBack);
     connect(savedUI, &SaveMenu::backToPreviousPage, this, &ViewManager::goToBack);
     connect(savedUI, &SaveMenu::saveSlotSelected, this, &ViewManager::goToChooseWorld);
     connect(WorldChoiceUI, &ChooseWorldMenu::gameMenuRequested, this, &ViewManager::goToBack);
@@ -35,7 +35,7 @@ ViewManager::ViewManager(QWidget *parent)
     connect(pausedUI, &pauseMenu::goToResumeGame, this, &ViewManager::goToResume);
     connect(pausedUI, &pauseMenu::goToRestartGame, this, &ViewManager::goToRestart);
     connect(pausedUI, &pauseMenu::goToQuitLevel, this, &ViewManager::goToQuitLvl);
-    connect(this, &ViewManager::resumeEgyptGame, EgyptGameUI, &gameEgypt::resumeGame); // pour connecter le reseume entre egypt et paused
+    connect(this, &ViewManager::resumeEgyptGame, EgyptGameUI, &gameEgypt::resumeGame);
     connect(EgyptGameUI, &gameEgypt::signalKilled, this, &ViewManager::goToLose);
     connect(lostMenuUI, &LostMenuStoryMode::chooseLevelRequested, this, &ViewManager::goToMain);
     connect(lostMenuUI, &LostMenuStoryMode::retryLevelRequested, this, &ViewManager::goToRetry);
