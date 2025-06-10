@@ -71,12 +71,27 @@ void gameEgypt::startGame(int lvl)
 
 void gameEgypt::restartGame()
 {
-    delete itsGame;
-    delete itsTimer;
+    if(!itsGame)
+    {
+        delete itsGame;
+    }
+
+    if (!itsTimer)
+    {
+        delete itsTimer;
+    }
+
+    score = 0;
 
     qDebug() << itsLevel;
 
     itsGame = new Game(width(), height(), itsLevel);
+
+    connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled();});
+
+    connect(itsGame, &Game::signalNewLevel, this, [this]() {qDebug("Signal");++itsLevel;});
+
+    connect(itsGame, &Game::signalVictory, this, [this]() {emit signalWin();});
 
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
@@ -171,7 +186,7 @@ void gameEgypt::drawScore(QPainter * aPainter)
 
 void gameEgypt::drawLevel(QPainter * aPainter)
 {
-    if (itsLevel < 4)
+    if (itsLevel <= 4)
     {
     aPainter->setPen(Qt::white);
     aPainter->setFont(QFont("Arial", 16, QFont::Bold));
@@ -285,8 +300,10 @@ void gameEgypt::deleteGame()
 {
     qDebug("deleteGame");
     delete itsGame;
+    itsGame = nullptr;
     qDebug("delete itsGame");
     delete itsTimer;
+    itsTimer = nullptr;
     qDebug("delete itsTimer");
 }
 

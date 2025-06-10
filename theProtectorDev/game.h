@@ -5,6 +5,7 @@
 #include <QTimer>
 #include <vector>
 #include <QRandomGenerator> // pour la direction aléatoire
+#include <random>
 #include "ship.h"
 #include "asteroid.h"
 #include "titanboss.h"
@@ -58,6 +59,7 @@ public:
     void setupLevel(int level);
     void checkCollision();
     void setPaused(bool paused);
+    void randomWave();
 
 
 
