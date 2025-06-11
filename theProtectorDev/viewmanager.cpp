@@ -14,6 +14,8 @@ ViewManager::ViewManager(QWidget *parent)
     startMenuUI = new startMenu();
     upgradeUI = new UpgradeMenu();
     winUI = new WinMenu();
+    SaveDatabase = new manageDatabase();
+
 
     startMenuUI->show();
     connect(startMenuUI, &startMenu::goToPlaySignal, this, &ViewManager::goToPlay);
@@ -46,6 +48,11 @@ ViewManager::ViewManager(QWidget *parent)
     connect(upgradeUI, &UpgradeMenu::newShield, this, &ViewManager::increaseShield);
     connect(upgradeUI, &UpgradeMenu::newCannon, this, &ViewManager::increaseCannon);
 
+    connect(EgyptGameUI, &gameEgypt::signalNextLvlUnlocked, this, &ViewManager::unlockedLevel);
+    connect(winUI, &WinMenu::upgradeMenuRequested, this, &ViewManager::goToUpgradeW);
+    connect(winUI, &WinMenu::quitToMainMenuRequested, this, &ViewManager::goToMainFromWin);
+    connect(settingsUI, &settingsMenu::signalMusicVolume, this, [this](double value){playedUI->getAudioOutput()->setVolume(value/100.0);});
+    connect(settingsUI, &settingsMenu::signalMachinegunVolume, this, [this](double value){EgyptGameUI->getAudioOutput()->setVolume(value/100.0);});
 }
 
 ViewManager::~ViewManager()
@@ -90,10 +97,14 @@ void ViewManager::goToSaveMenu()
     parentMenuUI = 4;
 }
 
-void ViewManager::goToChooseWorld()
+void ViewManager::goToChooseWorld(int Slot)
 {
+    saveSlot = Slot;
     savedUI->close();
     WorldChoiceUI->show();
+    WorldChoiceUI->unlockedWorld(SaveDatabase->getIsData(saveSlot).itsWorld);
+    WorldChoiceUI->setItsLevel(SaveDatabase->getIsData(saveSlot).itsLevel);
+    EgyptChoiceUI->setItsLevel(SaveDatabase->getIsData(saveSlot).itsLevel);
     parentMenuUI = 5;
 }
 
@@ -135,6 +146,8 @@ void ViewManager::goToBack()
     case 5:
         WorldChoiceUI->close();
         savedUI->show();
+        SaveDatabase->saveGame(saveSlot, WorldChoiceUI->getItsWorld(), EgyptChoiceUI->getItsLevel());
+        SaveDatabase->closeDb();
         parentMenuUI = 4;
         break;
     case 6:
@@ -142,6 +155,9 @@ void ViewManager::goToBack()
         WorldChoiceUI->show();
         parentMenuUI = 5;
         break;
+    case 7:
+        upgradeUI->close();
+        winUI->show();
     default:
         break;
     }
@@ -165,6 +181,7 @@ void ViewManager::goToUpgradeE()
 void ViewManager::goToLvl(int lvl)
 {
     EgyptChoiceUI->close();
+    playedUI->getMusic()->stop();
     EgyptGameUI->show();
     EgyptGameUI->startGame(lvl);
 }
@@ -249,4 +266,23 @@ void ViewManager::increaseShield(int shield)
 void ViewManager::increaseCannon(int cannon)
 {
     EgyptGameUI->setItsCannon(cannon);
+}
+void ViewManager::unlockedLevel(int lvl)
+{
+    EgyptChoiceUI->unlockLevel(lvl);
+    WorldChoiceUI->updateUnlockedLevel(lvl);
+}
+
+void ViewManager::goToUpgradeW()
+{
+    winUI->close();
+    upgradeUI->show();
+    parentMenuUI = 7;
+}
+
+void ViewManager::goToMainFromWin()
+{
+    winUI->close();
+    EgyptChoiceUI->show();
+    parentMenuUI = 6;
 }

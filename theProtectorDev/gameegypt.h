@@ -12,6 +12,8 @@
 #include <utility> // pour std::pair
 #include <QMovie>
 #include <list>
+#include <QMediaPlayer>
+#include<QAudioOutput>
 
 
 
@@ -28,6 +30,8 @@ public:
     void setItsDamage(int damage);
     void setItsShield(int shield);
     void setItsCannon(int cannon);
+    QAudioOutput *getAudioOutput();
+    QMediaPlayer *getEgypteMusic();
 protected:
     /**
      * @brief Overrides the paint event to draw the GUI components.
@@ -57,6 +61,9 @@ signals:
     void goToPause();
     void signalKilled();
     void signalWin();
+    void crystalCollected(CrystalType type);
+    void signalNextLvlUnlocked(int lvl);
+
 
 private:
     Game *itsGame;
@@ -81,18 +88,34 @@ private:
     QPixmap mediumAsteroidTexture;
     QPixmap smallAsteroidTexture;
 
+    void drawCrystals(QPainter * aPainter);
+    QPixmap greenCrystalTexture;
+    QPixmap blueCrystalTexture;
+    QPixmap redCrystalTexture;
+
     void drawExplosions(QPainter * aPainter);
     std::list<std::pair<QPointF, QMovie*>> activeExplosions;
 
 
     void drawTitanBoss(QPainter * aPainter);
+    QPixmap baseTitanBoss;
+    QPixmap damagedTitanBoss;
+    QPixmap invincibleTitanBoss;
+
     void drawBullet(QPainter * aPainter);
     void drawScore(QPainter * aPainter);
     void drawLevel(QPainter * aPainter);
+    QMediaPlayer *machinegun;
+    QMediaPlayer *EgypteSond;
+    QAudioOutput *audioOutput;
+    QAudioOutput *audioOutput2;
 
 public slots:
     void resumeGame();  // slot pour reprendre le jeu
     void onExplosion(QPointF position);
+
+
+
 
 
 };

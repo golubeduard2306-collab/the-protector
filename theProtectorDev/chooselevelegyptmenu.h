@@ -13,6 +13,9 @@ class ChooseLevelEgyptMenu : public QWidget
 
 public:
     explicit ChooseLevelEgyptMenu(QWidget *parent = nullptr);
+    void unlockLevel(int level);
+    void setItsLevel(int level);
+    int getItsLevel();
     ~ChooseLevelEgyptMenu();
 
     // void setIsAccess();
@@ -34,6 +37,7 @@ private:
     QHBoxLayout *middleButtonsLayout; // Pour LEVEL 4, BOSS
     QHBoxLayout *bottomNavigationLayout; // Pour BACK, UPGRADE
 
+    int itsLevel = 1;
 
     // Méthodes
     void setupUi();

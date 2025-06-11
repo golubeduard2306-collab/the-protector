@@ -13,12 +13,15 @@
 #include "startmenu.h"
 #include "upgrademenu.h"
 #include "winmenu.h"
+#include "managedatabase.h"
+#include "typeDef.h"
 
 class ViewManager : public QWidget
 {
     Q_OBJECT
 private:
     int parentMenuUI;
+    int saveSlot;
     ChooseLevelEgyptMenu *EgyptChoiceUI;
     ChooseWorldMenu *WorldChoiceUI;
     gameEgypt *EgyptGameUI;
@@ -30,6 +33,7 @@ private:
     startMenu *startMenuUI;
     UpgradeMenu *upgradeUI;
     WinMenu *winUI;
+    manageDatabase *SaveDatabase;
 
     int itsLvlUnlock = 1;
 
@@ -38,7 +42,7 @@ private slots:
     void goToSettings();
     void goToQuit();
     void goToSaveMenu();
-    void goToChooseWorld();
+    void goToChooseWorld(int saveSlot);
     void goToUpgradeCW();
     void goToBack();
     void goToChooseLvlEgypt();
@@ -57,6 +61,9 @@ private slots:
     void increaseDamage(int damage);
     void increaseShield(int shield);
     void increaseCannon(int cannon);
+    void unlockedLevel(int lvl);
+    void goToUpgradeW();
+    void goToMainFromWin();
 
 signals:
     void resumeEgyptGame();

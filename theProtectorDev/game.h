@@ -11,6 +11,8 @@
 #include "titanboss.h"
 #include "bullet.h"
 #include "machinegun.h"
+#include "crystal.h"
+
 #include <QElapsedTimer> // Pour le chronomètre
 #include <utility>       // Pour std::pair
 
@@ -42,12 +44,16 @@ private:
     int itsDamage;
     int itsShield;
     int itsCannon;
+    int itsWorld;
 
     bool isPaused = false;
     bool isCheckColision = true;
     std::list<std::list<asteroid *>*> itsAsteroidVector;
+
+    std::list<Crystal*> itsCrystals;
+
 public:
-    Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, int damage, int shield, int cannon, QObject *parent = nullptr);
+    Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, int damage, int shield, int cannon, int world, QObject *parent = nullptr);
     ~Game();
     Ship *getItsShip();
     TitanBoss *getItsTitanBoss();
@@ -69,6 +75,9 @@ public:
     void setPaused(bool paused);
     void randomWave();
 
+    const std::list<Crystal*>& getItsCrystals() const;
+    void gameloopCrystals();
+
 
 private slots:
     void gameloopShip();
@@ -85,6 +94,8 @@ signals:
     void signalVictory();
 
     void explosionAt(QPointF position);
+
+    void crystalCollected(CrystalType type);
 
 };
 

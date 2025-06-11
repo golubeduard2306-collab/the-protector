@@ -18,11 +18,14 @@ ChooseWorldMenu::ChooseWorldMenu(QWidget *parent)
 
     // Initialisation des autres widgets (avec 'this' comme parent)
     titleLabel = new QLabel("CHOOSE YOUR WORLD", this);
-    itsWorldEgypt = new QPushButton("EGYPT\nSTAGE-1\n5/5", this);
-    itsWorldAlaska = new QPushButton("AMAZONIA\nSTAGE-2\n3/5", this);
+    itsWorldEgypt = new QPushButton("EGYPT\nSTAGE-1\n1/5", this);
+    itsWorldAlaska = new QPushButton("AMAZONIA\nLOCKED", this);
+    itsWorldAlaska->setDisabled(true);
     itsWorldParis = new QPushButton("USA\nLOCKED", this);
+    itsWorldParis->setDisabled(true);
     itsBackButton = new QPushButton("BACK", this);
     itsUpgrade = new QPushButton("UPGRADE", this);
+
 
 
     // --- DÉBUT MODIFICATION MAJEURE POUR LE GIF ET LAYOUT ---
@@ -214,4 +217,42 @@ void ChooseWorldMenu::GoToUpgrade()
 {
     qDebug() << "Slot GoToUpgrade called";
     emit upgradeRequested();
+}
+
+void ChooseWorldMenu::updateUnlockedLevel(int level)
+{
+    if (level > unlockedLevel)
+    {
+        unlockedLevel = level;
+        itsWorldEgypt->setText(QString("EGYPT\nSTAGE-1\n%1/5").arg(unlockedLevel));
+    }
+}
+
+void ChooseWorldMenu::unlockedWorld(int world)
+{
+    itsWorld = world;
+    switch (itsWorld) {
+    case 2:
+        itsWorldAlaska->setDisabled(false);
+        itsWorldParis->setDisabled(true);
+        break;
+    case 3:
+        itsWorldAlaska->setDisabled(false);
+        itsWorldParis->setDisabled(false);
+        break;
+    default:
+        break;
+    }
+}
+
+void ChooseWorldMenu::setItsLevel(int level)
+{
+    unlockedLevel = level;
+    qDebug("called");
+    itsWorldEgypt->setText(QString("EGYPT\nSTAGE-1\n%1/5").arg(unlockedLevel));
+}
+
+int ChooseWorldMenu::getItsWorld()
+{
+    return itsWorld;
 }

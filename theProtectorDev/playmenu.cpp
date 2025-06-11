@@ -53,10 +53,32 @@ playMenu::playMenu(QWidget *parent)
 
 
     setupUi();
+    // Permet d'avoirr le son d'arrière plan
+    music = new QMediaPlayer();
+    music->setSource(QUrl("qrc:/sounds/background.mp3"));
+    audioOutput = new QAudioOutput();
+    music->setAudioOutput(audioOutput);
+    audioOutput->setVolume(0.5);
+    music->setLoops(QMediaPlayer::Infinite);
+    music->play();
+
 }
+
+QAudioOutput* playMenu::getAudioOutput()
+{
+    return audioOutput;
+}
+
+QMediaPlayer* playMenu::getMusic()
+{
+    return music;
+}
+
 
 playMenu::~playMenu()
 {
+    delete music;
+    delete audioOutput;
 }
 
 

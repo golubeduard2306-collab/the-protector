@@ -15,6 +15,7 @@ gameEgypt::gameEgypt(QWidget *parent)
     QString backgroundImagePath = ":/images/images/backEgyptGame.jpg";
     QPixmap backgroundPixmap(backgroundImagePath);
 
+
     if (backgroundPixmap.isNull()) {
         qWarning() << "ERREUR: L'image de fond 'backEgyptGame.jpg' n'a pas pu être chargée. Vérifiez le chemin et le .qrc :" << backgroundImagePath;
     } else {
@@ -42,11 +43,60 @@ gameEgypt::gameEgypt(QWidget *parent)
     if (mediumAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture medium asteroide";
     if (smallAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture small asteroide";
 
+    EgypteSond= new QMediaPlayer(this);
+    EgypteSond->setSource(QUrl("qrc:/sonds/EgypteSond.mp3"));
+    audioOutput2 = new QAudioOutput(this);
+    EgypteSond->setAudioOutput(audioOutput2);
+    audioOutput2->setVolume(0.5);
+    EgypteSond->setLoops(QMediaPlayer::Infinite);
+    EgypteSond->play();
+
+
+    //Permet d'avoir le son du tire
+    machinegun = new QMediaPlayer();
+    audioOutput = new QAudioOutput();
+    machinegun->setAudioOutput(audioOutput);
+    audioOutput->setVolume(0.5);
+    machinegun->setLoops(QMediaPlayer::Infinite);
+    machinegun->setSource(QUrl("qrc:/sounds/machinegun.mp3"));
+}
+
+QMediaPlayer* gameEgypt::getEgypteMusic()
+{
+    return EgypteSond;
+}
+QAudioOutput* gameEgypt::getAudioOutput()
+{
+    return audioOutput;
+
+
+    baseTitanBoss.load(":/images/images/titanBossBlack.png");
+    damagedTitanBoss.load(":/images/images/titanBossRed.png");
+    invincibleTitanBoss.load(":/images/images/titanBossBlue.png");
+
+    // On peut ajouter des vérifications si on veut être prudent
+    if (baseTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture BaseTitantBoss";
+    if (damagedTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture DamagedTitantBoss";
+    if (invincibleTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture InvincibleTitantBoss";
+
+
+
+    // On peut ajouter des vérifications si on veut être prudent
+    greenCrystalTexture.load(":/images/images/crystal_green.png");
+    blueCrystalTexture.load(":/images/images/crystal_blue.png");
+    redCrystalTexture.load(":/images/images/crystal_red.png");
+
+    if (greenCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_green.png";
+    if (blueCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_blue.png";
+    if (redCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_red.png";
+
+
 }
 
 void gameEgypt::startGame(int lvl)
 {
-    itsGame = new Game(width(), height(), lvl, itsSpeed, itsFireRate, itsDamage, itsShield, itsCannon);
+    const int egyptWorldID = 1;
+    itsGame = new Game(width(), height(), lvl, itsSpeed, itsFireRate, itsDamage, itsShield, itsCannon, egyptWorldID);
     itsLevel = lvl;
 
     // connect the signal when a asteroid is destroyed
@@ -56,9 +106,9 @@ void gameEgypt::startGame(int lvl)
         update();  // Forcer le repaint
     });
 
-    connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled();});
+    connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled(); machinegun->stop();});
 
-    connect(itsGame, &Game::signalNewLevel, this, [this]() {qDebug("Signal");++itsLevel;});
+    connect(itsGame, &Game::signalNewLevel, this, [this]() {++itsLevel;emit signalNextLvlUnlocked(itsLevel);});
 
     connect(itsGame, &Game::signalVictory, this, [this]() {emit signalWin();});
 
@@ -82,12 +132,13 @@ void gameEgypt::restartGame()
     }
 
     score = 0;
+    const int egyptWorldID = 1;
 
     qDebug() << itsLevel;
 
-    itsGame = new Game(width(), height(), itsLevel, itsSpeed, itsFireRate, itsDamage, itsShield, itsCannon );
+    itsGame = new Game(width(), height(), itsLevel, itsSpeed, itsFireRate, itsDamage, itsShield, itsCannon, egyptWorldID);
 
-    connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled();});
+    connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled(); machinegun->stop();});
 
     connect(itsGame, &Game::signalNewLevel, this, [this]() {qDebug("Signal");++itsLevel;});
 
@@ -114,7 +165,12 @@ void gameEgypt::keyPressEvent(QKeyEvent *event) {
     }
     if (event->key() == Qt::Key_Space) {
         itsGame->startShooting();
+        machinegun->play();
+        machinegun->setLoops(QMediaPlayer::Infinite);
+
     }
+
+
 }
 
 /**
@@ -134,7 +190,9 @@ void gameEgypt::keyReleaseEvent(QKeyEvent *event)
     }
     if (event->key() == Qt::Key_Space) {
         itsGame->stopShooting();
+        machinegun->stop();
     }
+
 }
 
 
@@ -156,6 +214,7 @@ void gameEgypt::paintEvent(QPaintEvent *event)
     }
 
     drawExplosions(&painter);
+    drawCrystals(&painter);
 }
 
 
@@ -188,10 +247,10 @@ void gameEgypt::drawLevel(QPainter * aPainter)
 {
     if (itsLevel <= 4)
     {
-    aPainter->setPen(Qt::white);
-    aPainter->setFont(QFont("Arial", 16, QFont::Bold));
-    QString levelText = QString("Level: %1").arg(itsLevel);
-    aPainter->drawText(20, 30, levelText);
+        aPainter->setPen(Qt::white);
+        aPainter->setFont(QFont("Arial", 16, QFont::Bold));
+        QString levelText = QString("Level: %1").arg(itsLevel);
+        aPainter->drawText(20, 30, levelText);
     }
     else
     {
@@ -258,21 +317,39 @@ void gameEgypt::drawAsteroid(QPainter* aPainter)
 void gameEgypt::drawTitanBoss(QPainter *aPainter)
 {
     TitanBoss* boss = itsGame->getItsTitanBoss();
-    if (!boss) return;  // évite le crash si le boss n’existe pas
+    if (!boss) return;
 
-    if(itsGame->getItsTitanBoss()->getIsClimb())
-    {
-        aPainter->setPen(Qt::red);
-        aPainter->setBrush(Qt::red);
+    QPixmap selectedImage;
+
+    // on vérifie si il est touché
+    if (boss->getIsHit()) {
+        selectedImage = damagedTitanBoss;
     }
-    else
-    {
-        aPainter->setPen(Qt::blue);
-        aPainter->setBrush(Qt::blue);
+    // on vérifie s'il grimpe.
+    else if (boss->getIsClimb()) {
+        selectedImage = invincibleTitanBoss;
     }
-    aPainter->drawEllipse(boss->getItsTitanBoss());
+    // sinon il est normal
+    else {
+        selectedImage = baseTitanBoss;
+    }
+
+    // Le reste de la logique de dessin est la même
+    QRectF bossRect = boss->getItsTitanBoss();
+
+    if (!selectedImage.isNull()) {
+        aPainter->drawPixmap(bossRect.toRect(), selectedImage);
+    }
+    else {
+        // Solution de secours si une image manque
+        if (boss->getIsClimb()) {
+            aPainter->setBrush(Qt::red);
+        } else {
+            aPainter->setBrush(Qt::blue);
+        }
+        aPainter->drawEllipse(bossRect);
+    }
 }
-
 
 void gameEgypt::drawBullet(QPainter* aPainter)
 {
@@ -390,3 +467,29 @@ void gameEgypt::drawExplosions(QPainter* aPainter)
     }
 
 }
+
+void gameEgypt::drawCrystals(QPainter* aPainter)
+{
+    // On récupère la liste des cristaux depuis l'objet Game
+    const auto& crystals = itsGame->getItsCrystals();
+
+    // On parcourt chaque cristal de la liste
+    for (const Crystal* crystal : crystals)
+    {
+        // On choisit la bonne image en fonction du type de cristal
+        QPixmap selectedTexture;
+        switch (crystal->getType()) {
+        case GREEN_CRYSTAL: selectedTexture = greenCrystalTexture; break;
+        case BLUE_CRYSTAL:  selectedTexture = blueCrystalTexture;  break;
+        case RED_CRYSTAL:   selectedTexture = redCrystalTexture;   break;
+            // case GOLD_CRYSTAL: selectedTexture = goldCrystalTexture; break; // Pour plus tard
+        }
+
+        // On dessine l'image du cristal si elle est valide
+        if (!selectedTexture.isNull()) {
+            aPainter->drawPixmap(crystal->getRect().toRect(), selectedTexture);
+        }
+    }
+}
+
+
