@@ -96,7 +96,7 @@ void gameEgypt::restartGame()
 
     itsGame = new Game(width(), height(), itsLevel);
 
-    connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled();});
+    connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled(); machinegun->stop();});
 
     connect(itsGame, &Game::signalNewLevel, this, [this]() {qDebug("Signal");++itsLevel;});
 
