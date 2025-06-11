@@ -10,7 +10,7 @@ class MachineGun
 {
 private:
     int itsShootSpeed;
-    int itsDamage;
+    int itsDamage = 2;
     int itsCanon;
     Ship* itsShip;
     std::vector<bullet*> itsBullets;
@@ -25,6 +25,8 @@ public:
     std::vector<bullet*>& getBullets(); // pour modifier les asteroides
 
     QRect getItsGun() const;
+    int getItsDamage();
+
 };
 
 #endif // MACHINEGUN_H

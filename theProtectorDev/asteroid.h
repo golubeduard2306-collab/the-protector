@@ -9,6 +9,7 @@
 #include <QBrush>              // Pour la couleur
 #include <QGraphicsScene>
 #include <QGraphicsTextItem>
+#include "machinegun.h"
 
 #include <cmath> // pour sqrt()
 #include <random>

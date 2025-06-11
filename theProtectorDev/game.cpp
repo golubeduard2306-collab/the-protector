@@ -4,7 +4,7 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level)
 {
     itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 80, 80, 80, itsLevelWidth);
-    itsGun = new MachineGun(5, 1, 0, itsShip);
+    itsGun = new MachineGun(5, 5, 0, itsShip);
     // Set up the game loop timer
     itsShipTimer = new QTimer(this);
     itsAsteroidTimer = new QTimer(this);
@@ -181,7 +181,12 @@ void Game::checkCollision()
             for (asteroid* ast : *itsAsteroidVector.front())
             {
                 if (ast->getQRectF().toRect().intersects(bulletRect)) {
+<<<<<<< HEAD
                     ast->takeDamage(20); // chaque balle inflige 1 dégât
+=======
+                    qDebug() << itsGun->getItsDamage();
+                    ast->takeDamage(itsGun->getItsDamage());
+>>>>>>> DEV
 
                     delete b;
                     bullets.erase(bullets.begin() + i);
