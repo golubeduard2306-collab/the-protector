@@ -91,8 +91,9 @@ void ViewManager::goToSaveMenu()
     parentMenuUI = 4;
 }
 
-void ViewManager::goToChooseWorld(int saveSlot)
+void ViewManager::goToChooseWorld(int Slot)
 {
+    saveSlot = Slot;
     savedUI->close();
     WorldChoiceUI->show();
     WorldChoiceUI->unlockedWorld(SaveDatabase->getIsData(saveSlot).itsWorld);

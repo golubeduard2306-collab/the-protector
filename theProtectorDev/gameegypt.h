@@ -56,7 +56,9 @@ signals:
     void goToPause();
     void signalKilled();
     void signalWin();
+    void crystalCollected(CrystalType type);
     void signalNextLvlUnlocked(int lvl);
+
 
 private:
     Game *itsGame;
@@ -76,11 +78,20 @@ private:
     QPixmap mediumAsteroidTexture;
     QPixmap smallAsteroidTexture;
 
+    void drawCrystals(QPainter * aPainter);
+    QPixmap greenCrystalTexture;
+    QPixmap blueCrystalTexture;
+    QPixmap redCrystalTexture;
+
     void drawExplosions(QPainter * aPainter);
     std::list<std::pair<QPointF, QMovie*>> activeExplosions;
 
 
     void drawTitanBoss(QPainter * aPainter);
+    QPixmap baseTitanBoss;
+    QPixmap damagedTitanBoss;
+    QPixmap invincibleTitanBoss;
+
     void drawBullet(QPainter * aPainter);
     void drawScore(QPainter * aPainter);
     void drawLevel(QPainter * aPainter);

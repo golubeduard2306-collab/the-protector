@@ -231,6 +231,18 @@ void ChooseWorldMenu::updateUnlockedLevel(int level)
 void ChooseWorldMenu::unlockedWorld(int world)
 {
     itsWorld = world;
+    switch (itsWorld) {
+    case 2:
+        itsWorldAlaska->setDisabled(false);
+        itsWorldParis->setDisabled(true);
+        break;
+    case 3:
+        itsWorldAlaska->setDisabled(false);
+        itsWorldParis->setDisabled(false);
+        break;
+    default:
+        break;
+    }
 }
 
 void ChooseWorldMenu::setItsLevel(int level)
