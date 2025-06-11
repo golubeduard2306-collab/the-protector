@@ -98,7 +98,7 @@ void Game::startShooting() {
 }
 
 void Game::stopShooting() {
-    itsShootTimer->stop();
+    itsShootTimer->stop(); //possible crsh ici
 }
 
 void Game::gameloopShip()
