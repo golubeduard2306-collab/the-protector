@@ -112,3 +112,15 @@ int TitanBoss::getHealth() const {
 bool TitanBoss::isDefeated() const {
     return health <= 0;
 }
+
+bool TitanBoss::getIsHit() const
+{
+    return this->isHit;
+}
+
+
+void TitanBoss::setHitState(bool state)
+{
+    this->isHit = state;
+}
+

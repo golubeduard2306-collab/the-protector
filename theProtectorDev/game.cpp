@@ -25,6 +25,8 @@ Game::Game(int LevelWidth, int LevelBottom, int level, QObject *parent)
     connect(itsBulletTimer, &QTimer::timeout, this, &Game::gameloopBullet);
     itsBulletTimer->start(10);
 
+
+    connect(itsAsteroidTimer, &QTimer::timeout, this, &Game::gameloopCrystals);
 }
 
 Game::~Game()
@@ -149,10 +151,19 @@ void Game::gameloopTitanBoss()
     if (itsTitanBoss->isDefeated()) {
         itsBossTimer->stop();
         emit signalVictory();
-        delete itsTitanBoss;
+        // delete itsTitanBoss;
         itsTitanBoss = nullptr;
     }
 }
+
+void Game::gameloopCrystals()
+{
+    for (Crystal* crystal : itsCrystals) {
+        crystal->updateCrystal();
+    }
+}
+
+
 
 
 
@@ -166,28 +177,31 @@ void Game::checkCollision()
     QRectF bossRect = itsTitanBoss ? itsTitanBoss->getItsTitanBoss() : QRectF();
 
     // === Collisions : balle vs astéroïdes / boss ===
-    for (size_t i = 0; i < bullets.size(); ++i)
+    for (int i = bullets.size() - 1; i >= 0; --i) // Parcours inverse pour éviter les problèmes d'index
     {
         bullet* b = bullets[i];
         // si une balle est supprimé on passe au suivant pour pas crash
         if (b == nullptr) {
+            bullets.erase(bullets.begin() + i); // Supprimer les balles nulles
             continue;
         }
         b->updateBullet();
         QRect bulletRect = b->getRect();
+
+        bool bulletDestroyed = false; // Flag pour savoir si la balle a été détruite
 
         if(!itsAsteroidVector.empty())
         {
             // --- Balle vs astéroïdes ---
             for (asteroid* ast : *itsAsteroidVector.front())
             {
-                if (ast->getQRectF().toRect().intersects(bulletRect)) {
+                if (ast && ast->getQRectF().toRect().intersects(bulletRect)) { // Vérifier que ast n'est pas null
                     qDebug() << itsGun->getItsDamage();
                     ast->takeDamage(itsGun->getItsDamage());
 
                     delete b;
                     bullets.erase(bullets.begin() + i);
-                    --i;
+                    bulletDestroyed = true;
 
                     if (ast->isDestroyed()) {
                         emit signalAsteroidDestroyed();
@@ -195,6 +209,17 @@ void Game::checkCollision()
                         QPointF pos = ast->getQRectF().center();
 
                         emit explosionAt(pos);
+
+                        int crystalCount = 1;
+                        CrystalType type;
+                        switch (ast->getSize()) {
+                        case LARGE:  type = RED_CRYSTAL;   crystalCount = 5; break; // Le gros lâche 5 cristaux rouges
+                        case MEDIUM: type = BLUE_CRYSTAL;  crystalCount = 3; break; // Le moyen 3 bleus
+                        case SMALL:  type = GREEN_CRYSTAL; crystalCount = 1; break; // Le petit 1 vert
+                        }
+                        for (int j = 0; j < crystalCount; ++j) { // Utiliser j au lieu de i pour éviter le conflit
+                            itsCrystals.push_back(new Crystal(pos, type));
+                        }
 
                         if (ast->getSize() == LARGE) {
                             itsAsteroidVector.front()->push_back(new asteroid(MEDIUM, pos + QPointF(-10, 0), -1, false));
@@ -205,34 +230,47 @@ void Game::checkCollision()
                         }
 
                         itsAsteroidVector.front()->remove(ast);
+                        delete ast; // Important : supprimer l'astéroïde de la mémoire
                     }
                     break; // on sort de la boucle astéroïdes, car cette balle est détruite
                 }
             }
         }
 
-        // --- Balle vs boss ---
-        if (itsTitanBoss && bossRect.toRect().intersects(bulletRect) && !itsTitanBoss->getIsClimb())
+        // --- Balle vs boss --- (seulement si la balle n'a pas été détruite)
+        if (!bulletDestroyed && itsTitanBoss && bossRect.toRect().intersects(bulletRect) && !itsTitanBoss->getIsClimb())
         {
             itsTitanBoss->takeDamage(1);
+            itsTitanBoss->setHitState(true);
+
             delete b;
             bullets.erase(bullets.begin() + i);
-            --i;
+            bulletDestroyed = true;
         }
     }
 
+    // === Collision : Vaisseau vs Astéroïdes ===
     if (!itsAsteroidVector.empty())
     {
         for (asteroid* ast : *itsAsteroidVector.front())
         {
+            if (!ast) continue; // Vérifier que l'astéroïde n'est pas null
+
             QRectF rectF = ast->getQRectF();
-            if (!std::isnan(rectF.x()) && !std::isnan(rectF.y()) && !std::isnan(rectF.width()) && !std::isnan(rectF.height())) {
-                if (rectF.toRect().intersects(shipRect)) {
+
+            if (!std::isnan(rectF.x()) && !std::isnan(rectF.y()) && !std::isnan(rectF.width()) && !std::isnan(rectF.height()))
+            {
+                // Note : Assurez-vous que la variable "shipRect" est bien définie avant cette boucle.
+                if (rectF.toRect().intersects(shipRect))
+                {
                     qDebug() << "Vaisseau touché par un astéroïde !";
+
                     // Ajouter ici gestion dégâts du vaisseau
                     isCheckColision = false;
+
                     emit signalShipHit();
-                    break;
+
+                    return; // SORTIR IMMÉDIATEMENT de checkCollision()
                 }
             }
         }
@@ -244,10 +282,23 @@ void Game::checkCollision()
         qDebug() << "Vaisseau touché par le boss !";
         // Ajouter ici gestion dégâts ou mort
         emit signalShipHit();
+        return; // SORTIR IMMÉDIATEMENT de checkCollision()
+    }
+
+    // === 2. Collision : Vaisseau vs Cristaux ===
+    // On utilise la méthode de boucle sécurisée qui ne crashera pas
+    for (auto it = itsCrystals.begin(); it != itsCrystals.end(); /* pas d'incrément ici */ ) {
+        Crystal* crystal = *it;
+
+        if (crystal && crystal->getRect().intersects(shipRect)) { // On vérifie si crystal n'est pas nul
+            emit crystalCollected(crystal->getType());
+            delete crystal;
+            it = itsCrystals.erase(it); // Méthode sûre pour supprimer et avancer
+        } else {
+            ++it; // On avance seulement si on n'a rien supprimé
+        }
     }
 }
-
-
 
 
 
@@ -443,6 +494,10 @@ void Game::randomWave()
 
 
 
+const std::list<Crystal*>& Game::getItsCrystals() const
+{
+    return itsCrystals;
+}
 
 
 

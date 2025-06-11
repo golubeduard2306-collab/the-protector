@@ -21,12 +21,16 @@ private:
     int health = 1;
     bool isClimb = true;
     bool isSeek = false;
+    bool isHit = false;
 public:
     TitanBoss();
     void updateBossPos(Ship* ship, QTimer* phaseTimer, QTimer* bossTimer);
     bool getIsClimb();
     bool getIsSeek();
+    bool getIsHit() const;
     void setIsSeek(bool seekState);
+    void setHitState(bool state);
+
 
 
 
