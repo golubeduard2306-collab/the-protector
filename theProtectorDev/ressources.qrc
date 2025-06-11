@@ -18,4 +18,7 @@
         <file>images/titanBossBlue.png</file>
         <file>images/titanBossRed.png</file>
     </qresource>
+    <qresource prefix="/bdd">
+        <file>saveData.sqlite</file>
+    </qresource>
 </RCC>
