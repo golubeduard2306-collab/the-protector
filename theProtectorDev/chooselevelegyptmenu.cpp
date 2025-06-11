@@ -91,7 +91,8 @@ void ChooseLevelEgyptMenu::setupUi()
                                "border-radius: 15px;" // Coins arrondis
                                "padding: 15px 25px;"
                                "}"
-                               "QPushButton:hover { background-color: #FFC000; }";
+                               "QPushButton:hover { background-color: #FFC000; }"
+                               "QPushButton:disabled { background-color: rgba(119, 119, 119, 100); color: #cccccc; border-color: #444444; }";
 
     // --- 1. Titre ---
     // mainLayout->addSpacing(90);
@@ -236,6 +237,7 @@ void ChooseLevelEgyptMenu::unlockLevel(int level)
         default:
             break;
         }
+        setupUi();
     }
 }
 
@@ -270,6 +272,7 @@ void ChooseLevelEgyptMenu::setItsLevel(int level)
     default:
         break;
     }
+    setupUi();
 }
 
 int ChooseLevelEgyptMenu::getItsLevel()
