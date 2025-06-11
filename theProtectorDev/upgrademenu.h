@@ -26,6 +26,7 @@ private:
 
 class UpgradeShip;
 class UpgradeMachineGun;
+class UpgradeSniper;
 
 class UpgradeMenu : public QWidget
 {
@@ -52,6 +53,7 @@ private:
     // les boutons seront dans un QVBoxLayout à droite.
     UpgradeNodeButton *navigateToShipButton;    // <<< CHANGÉ DE TYPE
     UpgradeNodeButton *navigateToMachineGunButton; // <<< CHANGÉ DE TYPE
+    UpgradeNodeButton *navigateToSniperButton;
     QList<UpgradeNodeButton*> mainNavigationButtons; // Pour gérer la sélection exclusive
     // --- FIN MODIFICATION ---
 
@@ -61,6 +63,7 @@ private:
     QStackedWidget *pagesStackedWidget;
     UpgradeShip *upgradeShipPage;
     UpgradeMachineGun *upgradeMachineGunPage;
+    UpgradeSniper *upgradeSniperPage;
 
     void setupUi();
     void setBackground();
@@ -70,6 +73,7 @@ private slots:
     void onResetButtonClicked();
     void onNavigateToShipClicked();
     void onNavigateToMachineGunClicked();
+    void onNavigateToSniperClicked();
 
 signals:
     void backToPreviousPage();

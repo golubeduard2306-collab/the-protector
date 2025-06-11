@@ -1,15 +1,16 @@
 #include "upgrademenu.h"
 #include "upgradeship.h"
-#include "uprgademachinegun.h" // Ton nom de fichier
+#include "uprgademachinegun.h"
+#include "upgradesniper.h"
 
 #include <QDebug>
 #include <QPixmap>
 #include <QPalette>
 #include <QFont>
 #include <QStyle>
-#include <QFrame> // Pour la barre de navigation
+#include <QFrame>
 
-// Implémentation de UpgradeNodeButton (RESTE ICI ET INCHANGÉE)
+// Implémentation de UpgradeNodeButton
 UpgradeNodeButton::UpgradeNodeButton(const QString &text, QWidget *parent)
     //: QPushButton(text.replace(" ", "\n"), parent)
 {
@@ -69,11 +70,13 @@ UpgradeMenu::UpgradeMenu(QWidget *parent)
     contentAreaLayout(nullptr), // <<< AJOUT : Initialisation
     navigateToShipButton(nullptr),
     navigateToMachineGunButton(nullptr),
+    navigateToSniperButton(nullptr),
     navigationBarWidget(nullptr), // <<< AJOUT : Initialisation
     navigationBarLayout(nullptr), // <<< AJOUT : Initialisation
     pagesStackedWidget(nullptr),
     upgradeShipPage(nullptr),
-    upgradeMachineGunPage(nullptr)
+    upgradeMachineGunPage(nullptr),
+    upgradeSniperPage(nullptr)
 {
     setFixedSize(960, 540);
     setAutoFillBackground(true);
@@ -137,6 +140,9 @@ void UpgradeMenu::setupUi() {
     upgradeMachineGunPage = new UpgradeMachineGun(pagesStackedWidget);
     pagesStackedWidget->addWidget(upgradeMachineGunPage);
 
+    upgradeSniperPage = new UpgradeSniper(pagesStackedWidget);
+    pagesStackedWidget->addWidget(upgradeSniperPage);
+
     contentAreaLayout->addWidget(pagesStackedWidget, 4); // <<< Facteur d'étirement 4
 
     // 2b. --- Barre de Navigation Verticale (à droite, 1/5 de l'espace) ---
@@ -169,6 +175,11 @@ void UpgradeMenu::setupUi() {
     navigationBarLayout->addWidget(navigateToMachineGunButton, 0, Qt::AlignHCenter);
     mainNavigationButtons.append(navigateToMachineGunButton);
 
+    navigateToSniperButton = new UpgradeNodeButton("M.G.", navigationBarWidget); // Texte court
+    navigateToSniperButton->setToolTip("Améliorations de la Mitrailleuse");
+    navigationBarLayout->addWidget(navigateToSniperButton, 0, Qt::AlignHCenter);
+    mainNavigationButtons.append(navigateToSniperButton);
+
     navigationBarLayout->addStretch(); // Pousse les boutons vers le haut
     navigationBarWidget->setLayout(navigationBarLayout);
 
@@ -179,6 +190,8 @@ void UpgradeMenu::setupUi() {
     connect(resetButton, &QPushButton::clicked, this, &UpgradeMenu::onResetButtonClicked);
     connect(navigateToShipButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToShipClicked);
     connect(navigateToMachineGunButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToMachineGunClicked);
+    connect(navigateToSniperButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToSniperClicked);
+
     connect(upgradeShipPage, &UpgradeShip::upgradeSpeed, this, [this](double speed) {emit newSpeed(speed);} );////////////////////////////////////
     connect(upgradeMachineGunPage, &UpgradeMachineGun::upgradeFireRate, this, [this](int fireRate) {emit newFireRate(fireRate);} );////////////////////////////////////
     connect(upgradeMachineGunPage, &UpgradeMachineGun::upgradeDamage, this, [this](int damage) {emit newDamage(damage);} );////////////////////////////////////
@@ -201,6 +214,8 @@ void UpgradeMenu::onNavigateToShipClicked() {
         navigateToShipButton->setPurchased(true); // Sélectionne le bouton Vaisseau
         navigateToShipButton->setEnabled(false);  // Désactive le bouton actif
         navigateToMachineGunButton->setEnabled(true);
+        navigateToSniperButton->setEnabled(true);
+
     }
     qDebug() << "Navigation vers la page des améliorations du Vaisseau.";
 }
@@ -214,6 +229,23 @@ void UpgradeMenu::onNavigateToMachineGunClicked() {
         navigateToMachineGunButton->setPurchased(true); // Sélectionne le bouton Mitrailleuse
         navigateToShipButton->setEnabled(true);
         navigateToMachineGunButton->setEnabled(false); // Désactive le bouton actif
+        navigateToSniperButton->setEnabled(true);
+
+    }
+    qDebug() << "Navigation vers la page des améliorations de la Mitrailleuse.";
+}
+
+void UpgradeMenu::onNavigateToSniperClicked() {
+    if (pagesStackedWidget && upgradeSniperPage && navigateToShipButton && navigateToSniperButton) {
+        pagesStackedWidget->setCurrentWidget(upgradeSniperPage);
+        for(UpgradeNodeButton* btn : mainNavigationButtons){
+            if(btn) btn->setPurchased(false); // Désélectionne tous
+        }
+        navigateToSniperButton->setPurchased(true); // Sélectionne le bouton Mitrailleuse
+        navigateToShipButton->setEnabled(true);
+        navigateToSniperButton->setEnabled(false); // Désactive le bouton actif
+        navigateToMachineGunButton->setEnabled(true);
+
     }
     qDebug() << "Navigation vers la page des améliorations de la Mitrailleuse.";
 }
