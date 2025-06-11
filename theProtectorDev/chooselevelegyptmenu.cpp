@@ -271,3 +271,8 @@ void ChooseLevelEgyptMenu::setItsLevel(int level)
         break;
     }
 }
+
+int ChooseLevelEgyptMenu::getItsLevel()
+{
+    return itsLevel;
+}

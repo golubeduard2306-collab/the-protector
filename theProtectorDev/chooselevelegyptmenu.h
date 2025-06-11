@@ -15,6 +15,7 @@ public:
     explicit ChooseLevelEgyptMenu(QWidget *parent = nullptr);
     void unlockLevel(int level);
     void setItsLevel(int level);
+    int getItsLevel();
     ~ChooseLevelEgyptMenu();
 
 private:

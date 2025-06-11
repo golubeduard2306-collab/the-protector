@@ -16,6 +16,8 @@ private:
 public:
     manageDatabase();
     dataSave getIsData(QVariant index);
+    void saveGame(int index, int world, int level);
+    void closeDb();
 
 };
 

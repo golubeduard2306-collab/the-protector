@@ -23,7 +23,7 @@ manageDatabase::manageDatabase() {
     }
 
     // Connexion à la base copiée
-    db = QSqlDatabase::addDatabase("QSQLITE");
+    db = QSqlDatabase::addDatabase("QSQLITE", "saveConnection");
     db.setDatabaseName(dbFilePath);
 
     if (!db.open()) {
@@ -36,7 +36,11 @@ manageDatabase::manageDatabase() {
 
 dataSave manageDatabase::getIsData(QVariant index)
 {
-    QSqlQuery query(db);
+    if (!db.open())
+    {
+        db.open();
+    }
+    QSqlQuery query(QSqlDatabase::database("saveConnection"));
     query.prepare("SELECT itsWorld, itsLevel FROM saveData WHERE \"index\" = :id");
     query.bindValue(":id", index);
 
@@ -57,4 +61,28 @@ dataSave manageDatabase::getIsData(QVariant index)
     }
 
     return tempData;
+}
+
+void manageDatabase::saveGame(int index, int world, int level)
+{
+    qDebug() << "Base utilisée :" << db.databaseName();
+    QSqlQuery query(QSqlDatabase::database("saveConnection"));
+    query.prepare("UPDATE saveData SET itsWorld = :world, itsLevel = :level WHERE \"index\" = :id");
+    query.bindValue(":world", world);
+    query.bindValue(":level", level);
+    query.bindValue(":id", index);
+
+    if (!query.exec()) {
+        qDebug() << "Erreur lors de la mise à jour :" << query.lastError().text();
+    } else {
+        qDebug() << "Mise à jour réussie.";
+    }
+}
+
+void manageDatabase::closeDb()
+{
+    if (db.isOpen()) {
+        db.close();
+        qDebug() << "Base de données fermée proprement.";
+    }
 }

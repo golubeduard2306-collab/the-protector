@@ -19,6 +19,7 @@ public:
     void updateUnlockedLevel(int level);
     void unlockedWorld(int world);
     void setItsLevel(int level);
+    int getItsWorld();
 
 private:
     // NOUVEAU : Membres pour le fond animé

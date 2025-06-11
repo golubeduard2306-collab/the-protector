@@ -236,5 +236,11 @@ void ChooseWorldMenu::unlockedWorld(int world)
 void ChooseWorldMenu::setItsLevel(int level)
 {
     unlockedLevel = level;
+    qDebug("called");
     itsWorldEgypt->setText(QString("EGYPT\nSTAGE-1\n%1/5").arg(unlockedLevel));
+}
+
+int ChooseWorldMenu::getItsWorld()
+{
+    return itsWorld;
 }
