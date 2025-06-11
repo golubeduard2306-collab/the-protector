@@ -15,6 +15,7 @@ gameEgypt::gameEgypt(QWidget *parent)
     QString backgroundImagePath = ":/images/images/backEgyptGame.jpg";
     QPixmap backgroundPixmap(backgroundImagePath);
 
+
     if (backgroundPixmap.isNull()) {
         qWarning() << "ERREUR: L'image de fond 'backEgyptGame.jpg' n'a pas pu être chargée. Vérifiez le chemin et le .qrc :" << backgroundImagePath;
     } else {
@@ -42,6 +43,14 @@ gameEgypt::gameEgypt(QWidget *parent)
     if (mediumAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture medium asteroide";
     if (smallAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture small asteroide";
 
+    //Permet d'avoir le son du tire
+    machinegun = new QMediaPlayer();
+    audioOutput = new QAudioOutput();
+    machinegun->setAudioOutput(audioOutput);
+    audioOutput->setVolume(0.5);
+    machinegun->setLoops(QMediaPlayer::Infinite);
+    machinegun->setSource(QUrl("qrc:/sounds/machinegun.mp3"));
+
 }
 
 void gameEgypt::startGame(int lvl)
@@ -56,7 +65,7 @@ void gameEgypt::startGame(int lvl)
         update();  // Forcer le repaint
     });
 
-    connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled();});
+    connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled(); machinegun->stop();});
 
     connect(itsGame, &Game::signalNewLevel, this, [this]() {qDebug("Signal");++itsLevel;});
 
@@ -114,7 +123,12 @@ void gameEgypt::keyPressEvent(QKeyEvent *event) {
     }
     if (event->key() == Qt::Key_Space) {
         itsGame->startShooting();
+        machinegun->play();
+        machinegun->setLoops(QMediaPlayer::Infinite);
+
     }
+
+
 }
 
 /**
@@ -134,7 +148,9 @@ void gameEgypt::keyReleaseEvent(QKeyEvent *event)
     }
     if (event->key() == Qt::Key_Space) {
         itsGame->stopShooting();
+        machinegun->stop();
     }
+
 }
 
 

@@ -8,6 +8,8 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QMovie>
+#include <QMediaPlayer>
+#include <QAudioOutput>
 
 class playMenu : public QWidget
 {
@@ -37,6 +39,9 @@ private:
     // Méthode pour configurer l'interface de cette page
     void setupUi();
 
+    // Permet de jouer le son d'arrière plan
+    QMediaPlayer *music;
+    QAudioOutput *audioOutput;
 private slots:
 
     void goToSaveMenuSignal();

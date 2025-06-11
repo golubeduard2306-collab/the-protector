@@ -12,6 +12,8 @@
 #include <utility> // pour std::pair
 #include <QMovie>
 #include <list>
+#include <QMediaPlayer>
+#include<QAudioOutput>
 
 
 
@@ -81,10 +83,13 @@ private:
     void drawBullet(QPainter * aPainter);
     void drawScore(QPainter * aPainter);
     void drawLevel(QPainter * aPainter);
+    QMediaPlayer *machinegun;
+    QAudioOutput *audioOutput;
 
 public slots:
     void resumeGame();  // slot pour reprendre le jeu
     void onExplosion(QPointF position);
+
 
 
 
