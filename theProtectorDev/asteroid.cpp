@@ -101,9 +101,6 @@ void asteroid::takeDamage(int damage)
     health -= damage;
     qDebug() << "Astéroïde touché ! PV restants :" << this->health;
 
-    // if (this->pv <= 0) {
-    //     destroyAsteroid();
-    // }
 }
 
 bool asteroid::isDestroyed() const {
