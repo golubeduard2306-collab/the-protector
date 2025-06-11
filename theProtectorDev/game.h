@@ -39,6 +39,7 @@ private:
     int itsLevelWidth;
     int itsLevelBottom;
     int itsLevel;
+    int itsWorld;
 
     bool isPaused = false;
     bool isCheckColision = true;
@@ -47,7 +48,7 @@ private:
     std::list<Crystal*> itsCrystals;
 
 public:
-    Game(int LevelWidth, int LevelBottom, int level, QObject *parent = nullptr);
+    Game(int LevelWidth, int LevelBottom, int level, int world, QObject *parent = nullptr);
     ~Game();
     Ship *getItsShip();
     TitanBoss *getItsTitanBoss();

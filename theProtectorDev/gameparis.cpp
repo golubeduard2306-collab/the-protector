@@ -69,7 +69,9 @@ gameParis::gameParis(QWidget *parent)
 
 void gameParis::startGame(int lvl)
 {
-    itsGame = new Game(width(), height(), lvl);
+    const int parisWorldID = 2;
+
+    itsGame = new Game(width(), height(), lvl, parisWorldID);
     itsLevel = lvl;
 
     // connect the signal when a asteroid is destroyed
@@ -105,10 +107,11 @@ void gameParis::restartGame()
     }
 
     score = 0;
+    const int parisWorldID = 3;
 
     qDebug() << itsLevel;
 
-    itsGame = new Game(width(), height(), itsLevel);
+    itsGame = new Game(width(), height(), itsLevel, parisWorldID);
 
     connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled();});
 
