@@ -9,6 +9,12 @@
 #include <QTimer>
 #include "game.h"
 #include "machinegun.h"
+#include <utility> // pour std::pair
+#include <QMovie>
+#include <list>
+#include <QMediaPlayer>
+#include<QAudioOutput>
+
 
 
 class gameEgypt : public QWidget
@@ -18,7 +24,9 @@ public:
     explicit gameEgypt(QWidget *parent = nullptr);
     void startGame(int lvl);
     void restartGame();
-
+    void deleteGame();
+    QAudioOutput *getAudioOutput();
+    QMediaPlayer *getEgypteMusic();
 protected:
     /**
      * @brief Overrides the paint event to draw the GUI components.
@@ -46,20 +54,58 @@ protected:
 
 signals:
     void goToPause();
+    void signalKilled();
+    void signalWin();
+    void crystalCollected(CrystalType type);
+    void signalNextLvlUnlocked(int lvl);
+
 
 private:
     Game *itsGame;
     QTimer *itsTimer;
     int itsLevel;
+    int score = 0;
     /**
      * @brief Draws the obstacles on the GUI.
      *
      * @param aPainter The QPainter object used for drawing.
      */
     void drawShip(QPainter * aPainter);
+    QPixmap shipImage;
+
     void drawAsteroid(QPainter * aPainter);
+    QPixmap largeAsteroidTexture;
+    QPixmap mediumAsteroidTexture;
+    QPixmap smallAsteroidTexture;
+
+    void drawCrystals(QPainter * aPainter);
+    QPixmap greenCrystalTexture;
+    QPixmap blueCrystalTexture;
+    QPixmap redCrystalTexture;
+
+    void drawExplosions(QPainter * aPainter);
+    std::list<std::pair<QPointF, QMovie*>> activeExplosions;
+
+
     void drawTitanBoss(QPainter * aPainter);
+    QPixmap baseTitanBoss;
+    QPixmap damagedTitanBoss;
+    QPixmap invincibleTitanBoss;
+
     void drawBullet(QPainter * aPainter);
+    void drawScore(QPainter * aPainter);
+    void drawLevel(QPainter * aPainter);
+    QMediaPlayer *machinegun;
+    QMediaPlayer *EgypteSond;
+    QAudioOutput *audioOutput;
+    QAudioOutput *audioOutput2;
+
+public slots:
+    void resumeGame();  // slot pour reprendre le jeu
+    void onExplosion(QPointF position);
+
+
+
 
 
 };

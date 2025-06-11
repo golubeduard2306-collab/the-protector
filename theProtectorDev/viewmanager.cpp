@@ -14,6 +14,8 @@ ViewManager::ViewManager(QWidget *parent)
     startMenuUI = new startMenu();
     upgradeUI = new UpgradeMenu();
     winUI = new WinMenu();
+    SaveDatabase = new manageDatabase();
+
 
     startMenuUI->show();
     connect(startMenuUI, &startMenu::goToPlaySignal, this, &ViewManager::goToPlay);
@@ -35,7 +37,16 @@ ViewManager::ViewManager(QWidget *parent)
     connect(pausedUI, &pauseMenu::goToResumeGame, this, &ViewManager::goToResume);
     connect(pausedUI, &pauseMenu::goToRestartGame, this, &ViewManager::goToRestart);
     connect(pausedUI, &pauseMenu::goToQuitLevel, this, &ViewManager::goToQuitLvl);
-
+    connect(this, &ViewManager::resumeEgyptGame, EgyptGameUI, &gameEgypt::resumeGame); // pour connecter le resume entre egypt et paused
+    connect(EgyptGameUI, &gameEgypt::signalKilled, this, &ViewManager::goToLose);
+    connect(EgyptGameUI, &gameEgypt::signalWin, this, &ViewManager::goToWin);
+    connect(lostMenuUI, &LostMenuStoryMode::chooseLevelRequested, this, &ViewManager::goToMain);
+    connect(lostMenuUI, &LostMenuStoryMode::retryLevelRequested, this, &ViewManager::goToRetry);
+    connect(EgyptGameUI, &gameEgypt::signalNextLvlUnlocked, this, &ViewManager::unlockedLevel);
+    connect(winUI, &WinMenu::upgradeMenuRequested, this, &ViewManager::goToUpgradeW);
+    connect(winUI, &WinMenu::quitToMainMenuRequested, this, &ViewManager::goToMainFromWin);
+    connect(settingsUI, &settingsMenu::signalMusicVolume, this, [this](double value){playedUI->getAudioOutput()->setVolume(value/100.0);});
+    connect(settingsUI, &settingsMenu::signalMachinegunVolume, this, [this](double value){EgyptGameUI->getAudioOutput()->setVolume(value/100.0);});
 }
 
 ViewManager::~ViewManager()
@@ -80,10 +91,14 @@ void ViewManager::goToSaveMenu()
     parentMenuUI = 4;
 }
 
-void ViewManager::goToChooseWorld()
+void ViewManager::goToChooseWorld(int Slot)
 {
+    saveSlot = Slot;
     savedUI->close();
     WorldChoiceUI->show();
+    WorldChoiceUI->unlockedWorld(SaveDatabase->getIsData(saveSlot).itsWorld);
+    WorldChoiceUI->setItsLevel(SaveDatabase->getIsData(saveSlot).itsLevel);
+    EgyptChoiceUI->setItsLevel(SaveDatabase->getIsData(saveSlot).itsLevel);
     parentMenuUI = 5;
 }
 
@@ -125,6 +140,8 @@ void ViewManager::goToBack()
     case 5:
         WorldChoiceUI->close();
         savedUI->show();
+        SaveDatabase->saveGame(saveSlot, WorldChoiceUI->getItsWorld(), EgyptChoiceUI->getItsLevel());
+        SaveDatabase->closeDb();
         parentMenuUI = 4;
         break;
     case 6:
@@ -132,6 +149,9 @@ void ViewManager::goToBack()
         WorldChoiceUI->show();
         parentMenuUI = 5;
         break;
+    case 7:
+        upgradeUI->close();
+        winUI->show();
     default:
         break;
     }
@@ -154,6 +174,7 @@ void ViewManager::goToUpgradeE()
 void ViewManager::goToLvl(int lvl)
 {
     EgyptChoiceUI->close();
+    playedUI->getMusic()->stop();
     EgyptGameUI->show();
     EgyptGameUI->startGame(lvl);
 }
@@ -167,6 +188,7 @@ void ViewManager::goToPause()
 void ViewManager::goToResume()
 {
     pausedUI->close();
+    emit resumeEgyptGame();
     EgyptGameUI->show();
 }
 
@@ -180,6 +202,56 @@ void ViewManager::goToRestart()
 void ViewManager::goToQuitLvl()
 {
     pausedUI->close();
+    EgyptChoiceUI->show();
+    parentMenuUI = 6;
+}
+
+
+void ViewManager::goToLose()
+{
+    EgyptGameUI->close();
+    EgyptGameUI->deleteGame();
+    qDebug("goToLose");
+    lostMenuUI->show();
+}
+
+void ViewManager::goToWin()
+{
+    EgyptGameUI->close();
+    EgyptGameUI->deleteGame();
+    qDebug("goToWin");
+    winUI->show();
+}
+
+void ViewManager::goToMain()
+{
+    lostMenuUI->close();
+    EgyptChoiceUI->show();
+}
+
+void ViewManager::goToRetry()
+{
+    lostMenuUI->close();
+    EgyptGameUI->show();
+    EgyptGameUI->restartGame();
+}
+
+void ViewManager::unlockedLevel(int lvl)
+{
+    EgyptChoiceUI->unlockLevel(lvl);
+    WorldChoiceUI->updateUnlockedLevel(lvl);
+}
+
+void ViewManager::goToUpgradeW()
+{
+    winUI->close();
+    upgradeUI->show();
+    parentMenuUI = 7;
+}
+
+void ViewManager::goToMainFromWin()
+{
+    winUI->close();
     EgyptChoiceUI->show();
     parentMenuUI = 6;
 }

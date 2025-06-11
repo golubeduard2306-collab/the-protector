@@ -6,6 +6,24 @@
         <file>images/gifbackstar.gif</file>
         <file>images/gifstartmenu.gif</file>
         <file>images/backEgyptGame.jpg</file>
+        <file>images/explosion.gif</file>
+        <file>images/ship.png</file>
+        <file>images/asteroid_large.png</file>
+        <file>images/asteroid_medium.png</file>
+        <file>images/asteroid_small.png</file>
+        <file>images/crystal_blue.png</file>
+        <file>images/crystal_green.png</file>
+        <file>images/crystal_red.png</file>
+        <file>images/titanBossBlack.png</file>
+        <file>images/titanBossBlue.png</file>
+        <file>images/titanBossRed.png</file>
     </qresource>
-    <qresource prefix="/new/prefix1"/>
+    <qresource prefix="/sounds">
+        <file>background.mp3</file>
+        <file>machinegun.mp3</file>
+        <file>EgypteSond.mp3</file>
+    </qresource>
+    <qresource prefix="/bdd">
+        <file>saveData.sqlite</file>
+    </qresource>
 </RCC>

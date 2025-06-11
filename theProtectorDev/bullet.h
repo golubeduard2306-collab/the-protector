@@ -10,6 +10,7 @@ private:
     int width  = 2;
     int height = 4;
     int itsYSpeed = -20;
+    bool active = true;
 
 
 
@@ -17,6 +18,10 @@ public:
     bullet(int aX, int aY);
     void updateBullet();
     QRect getRect();
+
+    // Ajout pour gestion de collision :
+    void setActive(bool state) { active = state; }
+    bool isActive() const { return active; }
 };
 
 #endif // BULLET_H

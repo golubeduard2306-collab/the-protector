@@ -1,7 +1,11 @@
 #ifndef TYPEDEF_H
 #define TYPEDEF_H
 
-#endif // TYPEDEF_H
+struct dataSave
+{
+    int itsWorld = 1;
+    int itsLevel = 1;
+};
 
 
 enum AsteroidSize {
@@ -9,5 +13,15 @@ enum AsteroidSize {
     MEDIUM = 75,
     SMALL = 25
 };
+
+
+enum CrystalType {
+    GREEN_CRYSTAL,
+    BLUE_CRYSTAL,
+    RED_CRYSTAL,
+    // GOLD_CRYSTAL
+};
+
+#endif // TYPEDEF_H
 
 

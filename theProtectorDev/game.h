@@ -5,11 +5,18 @@
 #include <QTimer>
 #include <vector>
 #include <QRandomGenerator> // pour la direction aléatoire
+#include <random>
 #include "ship.h"
 #include "asteroid.h"
 #include "titanboss.h"
 #include "bullet.h"
 #include "machinegun.h"
+#include "crystal.h"
+
+#include <QElapsedTimer> // Pour le chronomètre
+#include <utility>       // Pour std::pair
+
+
 
 
 
@@ -18,8 +25,9 @@ class Game : public QObject
     Q_OBJECT
 private:
     Ship *itsShip;
-    TitanBoss *itsTitanBoss;
+    TitanBoss *itsTitanBoss = nullptr;
     MachineGun* itsGun;
+    QTimer* itsLevelUpTimer;
     QTimer* itsShipTimer;
     QTimer* itsAsteroidTimer;
     QTimer* itsShootTimer;
@@ -31,10 +39,17 @@ private:
     int itsLevelWidth;
     int itsLevelBottom;
     int itsLevel;
-    std::vector<asteroid *> itsAsteroidVector;
+    int itsWorld;
+
+    bool isPaused = false;
+    bool isCheckColision = true;
+    std::list<std::list<asteroid *>*> itsAsteroidVector;
+
+    std::list<Crystal*> itsCrystals;
 
 public:
-    Game(int LevelWidth, int LevelBottom, int level, QObject *parent = nullptr);
+    Game(int LevelWidth, int LevelBottom, int level, int world, QObject *parent = nullptr);
+    ~Game();
     Ship *getItsShip();
     TitanBoss *getItsTitanBoss();
     MachineGun *getItsGun();
@@ -43,9 +58,17 @@ public:
     void moveRight(bool itsAction);
     void startShooting();
     void stopShooting();
-    const std::vector<asteroid *>& getItsAsteroids() const;
-    void setupLevel(int level);
 
+    const std::list<std::list<asteroid *>*>& getItsAsteroids() const;
+
+
+    void setupLevel(int level);
+    void checkCollision();
+    void setPaused(bool paused);
+    void randomWave();
+
+    const std::list<Crystal*>& getItsCrystals() const;
+    void gameloopCrystals();
 
 
 
@@ -57,6 +80,15 @@ private slots:
 
 signals:
     void signalAsteroidDestroyed();  // Émettre un signal
+    void signalShipHit();         // Signal déclenché en cas de collision vaisseau
+
+    void signalNewLevel();
+
+    void signalVictory();
+
+    void explosionAt(QPointF position);
+
+    void crystalCollected(CrystalType type);
 
 };
 

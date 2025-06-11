@@ -9,6 +9,7 @@
 #include <QBrush>              // Pour la couleur
 #include <QGraphicsScene>
 #include <QGraphicsTextItem>
+#include "machinegun.h"
 
 #include <cmath> // pour sqrt()
 #include <random>
@@ -25,17 +26,23 @@ class asteroid
 private:
     AsteroidSize itsSize;
     QRectF itsAsteroid;
-    int pv;
+    int health;
     int xSpeed;
     int ySpeed;
     int size;
     int level;
     int itsDirection;
+
+
+    qreal angle;
+    qreal rotationSpeed;
+
     QPointF position;
     QPointF velocity;
     QRectF itsRect;
     float bounceFactor = 0.9;
     float mass;
+
 
     const float gravity = 1;
     float reboundHeight = 350;
@@ -48,14 +55,17 @@ public:
     // - initialX, initialY : position de départ
     // - size : taille de l'astéroïde
     // - speedX, speedY : vitesse de déplacement
-    // - hp : points de vie
-    asteroid(AsteroidSize size, QPointF position, int direction = +1, bool randomSpawn = true);
-
+    asteroid(AsteroidSize size, QPointF position, int direction = +1, bool randomSpawn = false);
+    bool isDestroyed() const;
     void destroyAsteroid();
     void takeDamage(int damage);
     void updateAsteroid();
+
+
     QRectF getQRectF();
     AsteroidSize getSize() const { return itsSize; }
+    int getHealth() const;
+    qreal getAngle() const;
 
 
 
