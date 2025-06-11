@@ -18,6 +18,7 @@ public:
     explicit playMenu(QWidget *parent = nullptr); // Constructeur
     ~playMenu(); // Destructeur
     QAudioOutput *getAudioOutput();
+    QMediaPlayer *getMusic();
 
 
 private:

@@ -173,7 +173,7 @@ void ViewManager::goToUpgradeE()
 void ViewManager::goToLvl(int lvl)
 {
     EgyptChoiceUI->close();
-    playedUI->getAudioOutput()->setMuted(true);
+    playedUI->getMusic()->stop();
     EgyptGameUI->show();
     EgyptGameUI->startGame(lvl);
 }

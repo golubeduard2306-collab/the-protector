@@ -26,7 +26,7 @@ public:
     void restartGame();
     void deleteGame();
     QAudioOutput *getAudioOutput();
-
+    QMediaPlayer *getEgypteMusic();
 protected:
     /**
      * @brief Overrides the paint event to draw the GUI components.
@@ -85,7 +85,9 @@ private:
     void drawScore(QPainter * aPainter);
     void drawLevel(QPainter * aPainter);
     QMediaPlayer *machinegun;
+    QMediaPlayer *EgypteSond;
     QAudioOutput *audioOutput;
+    QAudioOutput *audioOutput2;
 
 public slots:
     void resumeGame();  // slot pour reprendre le jeu

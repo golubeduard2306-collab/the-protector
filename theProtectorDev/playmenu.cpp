@@ -69,6 +69,12 @@ QAudioOutput* playMenu::getAudioOutput()
     return audioOutput;
 }
 
+QMediaPlayer* playMenu::getMusic()
+{
+    return music;
+}
+
+
 playMenu::~playMenu()
 {
     delete music;

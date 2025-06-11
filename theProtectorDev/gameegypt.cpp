@@ -43,6 +43,15 @@ gameEgypt::gameEgypt(QWidget *parent)
     if (mediumAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture medium asteroide";
     if (smallAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture small asteroide";
 
+    EgypteSond= new QMediaPlayer(this);
+    EgypteSond->setSource(QUrl("qrc:/sonds/EgypteSond.mp3"));
+    audioOutput2 = new QAudioOutput(this);
+    EgypteSond->setAudioOutput(audioOutput2);
+    audioOutput2->setVolume(0.5);
+    EgypteSond->setLoops(QMediaPlayer::Infinite);
+    EgypteSond->play();
+
+
     //Permet d'avoir le son du tire
     machinegun = new QMediaPlayer();
     audioOutput = new QAudioOutput();
@@ -50,9 +59,12 @@ gameEgypt::gameEgypt(QWidget *parent)
     audioOutput->setVolume(0.5);
     machinegun->setLoops(QMediaPlayer::Infinite);
     machinegun->setSource(QUrl("qrc:/sounds/machinegun.mp3"));
-
 }
 
+QMediaPlayer* gameEgypt::getEgypteMusic()
+{
+    return EgypteSond;
+}
 QAudioOutput* gameEgypt::getAudioOutput()
 {
     return audioOutput;
@@ -60,6 +72,7 @@ QAudioOutput* gameEgypt::getAudioOutput()
 
 void gameEgypt::startGame(int lvl)
 {
+    getEgypteMusic()->play();
     itsGame = new Game(width(), height(), lvl);
     itsLevel = lvl;
 
