@@ -84,7 +84,7 @@ void ChooseLevelAlaskaMenu::setupUi()
 {
     // --- Styles communs pour les boutons de niveau ---
     QString levelButtonStyle = "QPushButton {"
-                               "background-color: #FFD700;" // Couleur jaune/or comme sur l'image
+                               "background-color: #509EFA;" // Couleur jaune/or comme sur l'image
                                "color: black;"
                                "font-size: 24px;"
                                "font-weight: bold;"

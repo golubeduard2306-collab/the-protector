@@ -69,7 +69,8 @@ gameAlaska::gameAlaska(QWidget *parent)
 
 void gameAlaska::startGame(int lvl)
 {
-    itsGame = new Game(width(), height(), lvl);
+    const int alaskaWorldID = 2;
+    itsGame = new Game(width(), height(), lvl,  alaskaWorldID);
     itsLevel = lvl;
 
     // connect the signal when a asteroid is destroyed
@@ -105,10 +106,11 @@ void gameAlaska::restartGame()
     }
 
     score = 0;
+    const int alaskasWorldID = 2;
 
     qDebug() << itsLevel;
 
-    itsGame = new Game(width(), height(), itsLevel);
+    itsGame = new Game(width(), height(), itsLevel, alaskasWorldID);
 
     connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled();});
 
