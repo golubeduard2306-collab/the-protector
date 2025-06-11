@@ -3,6 +3,7 @@
 #include "uprgademachinegun.h"
 #include "upgradesniper.h"
 #include "upgradelaser.h"
+#include "upgradeshotgun.h"
 
 #include <QDebug>
 #include <QPixmap>
@@ -73,13 +74,15 @@ UpgradeMenu::UpgradeMenu(QWidget *parent)
     navigateToMachineGunButton(nullptr),
     navigateToSniperButton(nullptr),
     navigateToLaserButton(nullptr),
+    navigateToShotgunButton(nullptr),
     navigationBarWidget(nullptr), // <<< AJOUT : Initialisation
     navigationBarLayout(nullptr), // <<< AJOUT : Initialisation
     pagesStackedWidget(nullptr),
     upgradeShipPage(nullptr),
     upgradeMachineGunPage(nullptr),
     upgradeSniperPage(nullptr),
-    upgradeLaserPage(nullptr)
+    upgradeLaserPage(nullptr),
+    upgradeShotgunPage(nullptr)
 {
     setFixedSize(960, 540);
     setAutoFillBackground(true);
@@ -149,6 +152,9 @@ void UpgradeMenu::setupUi() {
     upgradeLaserPage = new upgradeLaser(pagesStackedWidget);
     pagesStackedWidget->addWidget(upgradeLaserPage);
 
+    upgradeShotgunPage = new UpgradeShotgun(pagesStackedWidget);
+    pagesStackedWidget->addWidget(upgradeShotgunPage);
+
     contentAreaLayout->addWidget(pagesStackedWidget, 4); // <<< Facteur d'étirement 4
 
     // 2b. --- Barre de Navigation Verticale (à droite, 1/5 de l'espace) ---
@@ -191,6 +197,11 @@ void UpgradeMenu::setupUi() {
     navigationBarLayout->addWidget(navigateToLaserButton, 0, Qt::AlignHCenter);
     mainNavigationButtons.append(navigateToLaserButton);
 
+    navigateToShotgunButton = new UpgradeNodeButton("M.G.", navigationBarWidget); // Texte court
+    navigateToShotgunButton->setToolTip("Améliorations du Shotgun");
+    navigationBarLayout->addWidget(navigateToShotgunButton, 0, Qt::AlignHCenter);
+    mainNavigationButtons.append(navigateToShotgunButton);
+
     navigationBarLayout->addStretch(); // Pousse les boutons vers le haut
     navigationBarWidget->setLayout(navigationBarLayout);
 
@@ -203,6 +214,7 @@ void UpgradeMenu::setupUi() {
     connect(navigateToMachineGunButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToMachineGunClicked);
     connect(navigateToSniperButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToSniperClicked);
     connect(navigateToLaserButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToLaserClicked);
+    connect(navigateToShotgunButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToShotgunClicked);
 
     connect(upgradeShipPage, &UpgradeShip::upgradeSpeed, this, [this](double speed) {emit newSpeed(speed);} );////////////////////////////////////
     connect(upgradeMachineGunPage, &UpgradeMachineGun::upgradeFireRate, this, [this](int fireRate) {emit newFireRate(fireRate);} );////////////////////////////////////
@@ -218,7 +230,7 @@ void UpgradeMenu::onResetButtonClicked() { emit upgradeReset(); }
 
 // --- MODIFICATION : Slots de navigation pour gérer la sélection des UpgradeNodeButton ---
 void UpgradeMenu::onNavigateToShipClicked() {
-    if (pagesStackedWidget && upgradeShipPage && navigateToShipButton && navigateToMachineGunButton && navigateToSniperButton && navigateToLaserButton) {
+    if (pagesStackedWidget && upgradeShipPage && navigateToShipButton && navigateToMachineGunButton && navigateToSniperButton && navigateToLaserButton && navigateToShotgunButton) {
         pagesStackedWidget->setCurrentWidget(upgradeShipPage);
         for(UpgradeNodeButton* btn : mainNavigationButtons){
             if(btn) btn->setPurchased(false); // Désélectionne tous
@@ -228,13 +240,14 @@ void UpgradeMenu::onNavigateToShipClicked() {
         navigateToMachineGunButton->setEnabled(true);
         navigateToSniperButton->setEnabled(true);
         navigateToLaserButton->setEnabled(true);
+        navigateToShotgunButton->setEnabled(true);
 
     }
     qDebug() << "Navigation vers la page des améliorations du Vaisseau.";
 }
 
 void UpgradeMenu::onNavigateToMachineGunClicked() {
-    if (pagesStackedWidget && upgradeMachineGunPage && navigateToShipButton && navigateToMachineGunButton && navigateToSniperButton && navigateToLaserButton) {
+    if (pagesStackedWidget && upgradeMachineGunPage && navigateToShipButton && navigateToMachineGunButton && navigateToSniperButton && navigateToLaserButton && navigateToShotgunButton) {
         pagesStackedWidget->setCurrentWidget(upgradeMachineGunPage);
         for(UpgradeNodeButton* btn : mainNavigationButtons){
             if(btn) btn->setPurchased(false); // Désélectionne tous
@@ -244,14 +257,14 @@ void UpgradeMenu::onNavigateToMachineGunClicked() {
         navigateToMachineGunButton->setEnabled(false); // Désactive le bouton actif
         navigateToSniperButton->setEnabled(true);
         navigateToLaserButton->setEnabled(true);
-
+        navigateToShotgunButton->setEnabled(true);
 
     }
     qDebug() << "Navigation vers la page des améliorations de la Mitrailleuse.";
 }
 
 void UpgradeMenu::onNavigateToSniperClicked() {
-    if (pagesStackedWidget && upgradeSniperPage && navigateToShipButton && navigateToMachineGunButton && navigateToSniperButton && navigateToLaserButton) {
+    if (pagesStackedWidget && upgradeSniperPage && navigateToShipButton && navigateToMachineGunButton && navigateToSniperButton && navigateToLaserButton && navigateToShotgunButton) {
         pagesStackedWidget->setCurrentWidget(upgradeSniperPage);
         for(UpgradeNodeButton* btn : mainNavigationButtons){
             if(btn) btn->setPurchased(false); // Désélectionne tous
@@ -261,12 +274,14 @@ void UpgradeMenu::onNavigateToSniperClicked() {
         navigateToSniperButton->setEnabled(false); // Désactive le bouton actif
         navigateToMachineGunButton->setEnabled(true);
         navigateToLaserButton->setEnabled(true);
+        navigateToShotgunButton->setEnabled(true);
+
     }
     qDebug() << "Navigation vers la page des améliorations du sniper.";
 }
 
 void UpgradeMenu::onNavigateToLaserClicked() {
-    if (pagesStackedWidget && upgradeLaserPage && navigateToShipButton && navigateToMachineGunButton && navigateToSniperButton && navigateToLaserButton) {
+    if (pagesStackedWidget && upgradeLaserPage && navigateToShipButton && navigateToMachineGunButton && navigateToSniperButton && navigateToLaserButton && navigateToShotgunButton) {
         pagesStackedWidget->setCurrentWidget(upgradeLaserPage);
         for(UpgradeNodeButton* btn : mainNavigationButtons){
             if(btn) btn->setPurchased(false); // Désélectionne tous
@@ -276,9 +291,27 @@ void UpgradeMenu::onNavigateToLaserClicked() {
         navigateToLaserButton->setEnabled(false); // Désactive le bouton actif
         navigateToMachineGunButton->setEnabled(true);
         navigateToSniperButton->setEnabled(true);
+        navigateToShotgunButton->setEnabled(true);
 
     }
     qDebug() << "Navigation vers la page des améliorations du laser.";
+}
+
+void UpgradeMenu::onNavigateToShotgunClicked() {
+    if (pagesStackedWidget && upgradeShotgunPage && navigateToShipButton && navigateToMachineGunButton && navigateToSniperButton && navigateToLaserButton && navigateToShotgunButton) {
+        pagesStackedWidget->setCurrentWidget(upgradeShotgunPage);
+        for(UpgradeNodeButton* btn : mainNavigationButtons){
+            if(btn) btn->setPurchased(false); // Désélectionne tous
+        }
+        navigateToShotgunButton->setPurchased(true); // Sélectionne le bouton Mitrailleuse
+        navigateToShipButton->setEnabled(true);
+        navigateToShotgunButton->setEnabled(false); // Désactive le bouton actif
+        navigateToMachineGunButton->setEnabled(true);
+        navigateToSniperButton->setEnabled(true);
+        navigateToLaserButton->setEnabled(true);
+
+    }
+    qDebug() << "Navigation vers la page des améliorations du Shotgun.";
 }
 
 void UpgradeNodeButton::setIsBuy(){

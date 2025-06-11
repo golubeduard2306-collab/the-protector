@@ -63,8 +63,8 @@ QGroupBox* UpgradeMachineGun::createCoreMachineGunUpgradesGroup() {
     QHBoxLayout *upgradesMainLayout = new QHBoxLayout(mgGroup);
 
     QGroupBox *shieldGroup = new QGroupBox("Dégats", mgGroup);
-    shieldGroup->setStyleSheet("QGroupBox { font-size: 12pt; color: #aaffaa; "
-                               "border: 1px solid #558B2F; border-radius: 4px; "
+    shieldGroup->setStyleSheet("QGroupBox { font-size: 12pt; color: #ff3333; "
+                               "border: 1px solid #ff0000; border-radius: 4px; "
                                "margin-top: 1ex; padding: 8px; "
                                "background-color: transparent;"
                                "} QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; padding: 1px 5px;}");
@@ -79,7 +79,7 @@ QGroupBox* UpgradeMachineGun::createCoreMachineGunUpgradesGroup() {
 
     QGroupBox *damageGroup = new QGroupBox("Cadence de tir", mgGroup);
     damageGroup->setStyleSheet("QGroupBox { font-size: 12pt; "
-                               "color: #ffffaa; border: 1px solid #F9A825; "
+                               "color: #4d4dff; border: 1px solid #0000ff; "
                                "border-radius: 4px; "
                                "margin-top: 1ex; "
                                "padding: 8px; "
@@ -100,7 +100,7 @@ QGroupBox* UpgradeMachineGun::createCoreMachineGunUpgradesGroup() {
 
     QGroupBox *canonGroup = new QGroupBox("Nombre de canon", mgGroup);
     canonGroup->setStyleSheet("QGroupBox { font-size: 12pt; "
-                              "color: #6fa8dc; border: 1px solid #2986CC; "
+                              "color: #4dff4d; border: 1px solid #00ff00; "
                               "border-radius: 4px; margin-top: 1ex; padding: 8px; background-color: transparent;} QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; padding: 1px 5px;}");
     QVBoxLayout *column3Layout = new QVBoxLayout(canonGroup);
     column3Layout->setSpacing(10);
