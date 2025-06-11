@@ -88,8 +88,9 @@ void ViewManager::goToSaveMenu()
     parentMenuUI = 4;
 }
 
-void ViewManager::goToChooseWorld(int saveSlot)
+void ViewManager::goToChooseWorld(int Slot)
 {
+    saveSlot = Slot;
     savedUI->close();
     WorldChoiceUI->show();
     WorldChoiceUI->unlockedWorld(SaveDatabase->getIsData(saveSlot).itsWorld);
@@ -136,7 +137,7 @@ void ViewManager::goToBack()
     case 5:
         WorldChoiceUI->close();
         savedUI->show();
-        SaveDatabase->saveGame(1, WorldChoiceUI->getItsWorld(), EgyptChoiceUI->getItsLevel());
+        SaveDatabase->saveGame(saveSlot, WorldChoiceUI->getItsWorld(), EgyptChoiceUI->getItsLevel());
         SaveDatabase->closeDb();
         parentMenuUI = 4;
         break;

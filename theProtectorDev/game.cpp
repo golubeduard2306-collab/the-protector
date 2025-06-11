@@ -103,32 +103,45 @@ void Game::stopShooting() {
 
 void Game::gameloopShip()
 {
-    itsShip->updatePosition();
+    static bool isLoad = false;
+    if(!isLoad)
+    {
+        isLoad = true;
+        itsShip->updatePosition();
+        isLoad = false;
+    }
+
 }
 
 void Game::gameloopAsteroid()
 {
-    if(itsAsteroidVector.empty() && itsLevel < 5)
+    static bool isLoad = false;
+    if(!isLoad)
     {
-        qDebug("Asteroid is empty");
-        itsLevel++;
-        setupLevel(itsLevel);
-        emit signalNewLevel();
-    }
-    else if (itsAsteroidVector.front()->empty())
-    {
-        itsAsteroidVector.pop_front();
-        if(itsAsteroidVector.empty())
+        isLoad = true;
+        if(itsAsteroidVector.empty() && itsLevel < 5)
         {
-            isCheckColision = false;
+            qDebug("Asteroid is empty");
+            itsLevel++;
+            setupLevel(itsLevel);
+            emit signalNewLevel();
         }
-    }
-    else
-    {
-        for (asteroid* ast : *itsAsteroidVector.front())
+        else if (itsAsteroidVector.front()->empty())
         {
-            ast->updateAsteroid();
+            itsAsteroidVector.pop_front();
+            if(itsAsteroidVector.empty())
+            {
+                isCheckColision = false;
+            }
         }
+        else
+        {
+            for (asteroid* ast : *itsAsteroidVector.front())
+            {
+                ast->updateAsteroid();
+            }
+        }
+        isLoad = false;
     }
 }
 
