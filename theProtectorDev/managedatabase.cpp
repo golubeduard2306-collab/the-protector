@@ -66,6 +66,7 @@ dataSave manageDatabase::getIsData(QVariant index)
 void manageDatabase::saveGame(int index, int world, int level)
 {
     qDebug() << "Base utilisée :" << db.databaseName();
+    qDebug() << level;
     QSqlQuery query(QSqlDatabase::database("saveConnection"));
     query.prepare("UPDATE saveData SET itsWorld = :world, itsLevel = :level WHERE \"index\" = :id");
     query.bindValue(":world", world);

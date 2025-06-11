@@ -136,7 +136,7 @@ void ViewManager::goToBack()
     case 5:
         WorldChoiceUI->close();
         savedUI->show();
-        SaveDatabase->saveGame(saveSlot, WorldChoiceUI->getItsWorld(), EgyptChoiceUI->getItsLevel());
+        SaveDatabase->saveGame(1, WorldChoiceUI->getItsWorld(), EgyptChoiceUI->getItsLevel());
         SaveDatabase->closeDb();
         parentMenuUI = 4;
         break;
