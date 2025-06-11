@@ -149,8 +149,7 @@ void Game::gameloopTitanBoss()
     if (itsTitanBoss->isDefeated()) {
         itsBossTimer->stop();
         emit signalVictory();
-        delete itsTitanBoss;
-        itsTitanBoss = nullptr;
+        // delete itsTitanBoss;
     }
 }
 
@@ -182,8 +181,12 @@ void Game::checkCollision()
             for (asteroid* ast : *itsAsteroidVector.front())
             {
                 if (ast->getQRectF().toRect().intersects(bulletRect)) {
+<<<<<<< HEAD
+                    ast->takeDamage(20); // chaque balle inflige 1 dégât
+=======
                     qDebug() << itsGun->getItsDamage();
                     ast->takeDamage(itsGun->getItsDamage());
+>>>>>>> DEV
 
                     delete b;
                     bullets.erase(bullets.begin() + i);

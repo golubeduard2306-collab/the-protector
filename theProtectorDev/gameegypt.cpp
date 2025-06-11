@@ -67,7 +67,7 @@ void gameEgypt::startGame(int lvl)
 
     connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled(); machinegun->stop();});
 
-    connect(itsGame, &Game::signalNewLevel, this, [this]() {qDebug("Signal");++itsLevel;});
+    connect(itsGame, &Game::signalNewLevel, this, [this]() {++itsLevel;emit signalNextLvlUnlocked(itsLevel);});
 
     connect(itsGame, &Game::signalVictory, this, [this]() {emit signalWin();});
 

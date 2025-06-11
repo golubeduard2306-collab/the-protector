@@ -56,6 +56,7 @@ signals:
     void goToPause();
     void signalKilled();
     void signalWin();
+    void signalNextLvlUnlocked(int lvl);
 
 private:
     Game *itsGame;
