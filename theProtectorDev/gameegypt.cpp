@@ -53,6 +53,11 @@ gameEgypt::gameEgypt(QWidget *parent)
 
 }
 
+QAudioOutput* gameEgypt::getAudioOutput()
+{
+    return audioOutput;
+}
+
 void gameEgypt::startGame(int lvl)
 {
     itsGame = new Game(width(), height(), lvl);

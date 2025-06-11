@@ -45,6 +45,8 @@ ViewManager::ViewManager(QWidget *parent)
     connect(EgyptGameUI, &gameEgypt::signalNextLvlUnlocked, this, &ViewManager::unlockedLevel);
     connect(winUI, &WinMenu::upgradeMenuRequested, this, &ViewManager::goToUpgradeW);
     connect(winUI, &WinMenu::quitToMainMenuRequested, this, &ViewManager::goToMainFromWin);
+    connect(settingsUI, &settingsMenu::signalMusicVolume, this, [this](double value){playedUI->getAudioOutput()->setVolume(value/100.0);});
+    connect(settingsUI, &settingsMenu::signalMachinegunVolume, this, [this](double value){EgyptGameUI->getAudioOutput()->setVolume(value/100.0);});
 }
 
 ViewManager::~ViewManager()
@@ -171,6 +173,7 @@ void ViewManager::goToUpgradeE()
 void ViewManager::goToLvl(int lvl)
 {
     EgyptChoiceUI->close();
+    playedUI->getAudioOutput()->setMuted(true);
     EgyptGameUI->show();
     EgyptGameUI->startGame(lvl);
 }

@@ -26,8 +26,11 @@ settingsMenu::settingsMenu(QWidget *parent)
     sfxSlider->setRange(0, 100);
     sfxSlider->setValue(50);
 
-    connect(musicSlider, &QSlider::valueChanged, this, [this](int value) {
-        emit signalMusicVolume(value/100);
+    connect(musicSlider, &QSlider::valueChanged, this, [this](double value) {
+        emit signalMusicVolume(value);
+    });
+    connect(sfxSlider, &QSlider::valueChanged, this, [this](double value) {
+        emit signalMachinegunVolume(value);
     });
 
 

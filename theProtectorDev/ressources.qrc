@@ -15,6 +15,7 @@
     <qresource prefix="/sounds">
         <file>background.mp3</file>
         <file>machinegun.mp3</file>
+    </qresource>
     <qresource prefix="/bdd">
         <file>saveData.sqlite</file>
     </qresource>

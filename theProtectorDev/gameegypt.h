@@ -25,7 +25,7 @@ public:
     void startGame(int lvl);
     void restartGame();
     void deleteGame();
-
+    QAudioOutput *getAudioOutput();
 
 protected:
     /**

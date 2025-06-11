@@ -59,6 +59,7 @@ playMenu::playMenu(QWidget *parent)
     audioOutput = new QAudioOutput();
     music->setAudioOutput(audioOutput);
     audioOutput->setVolume(0.5);
+    music->setLoops(QMediaPlayer::Infinite);
     music->play();
 
 }

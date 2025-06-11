@@ -19,6 +19,7 @@ public:
 signals:
     void settingsMenuBack();
     void signalMusicVolume(double volume);
+    void signalMachinegunVolume(double volume);
 
 private:
     // NOUVEAU : Membres pour le fond animé
