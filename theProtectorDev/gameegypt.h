@@ -54,12 +54,9 @@ signals:
     void goToPause();
     void signalKilled();
     void signalWin();
-<<<<<<< HEAD
     void crystalCollected(CrystalType type);
-
-=======
     void signalNextLvlUnlocked(int lvl);
->>>>>>> DEV
+
 
 private:
     Game *itsGame;
