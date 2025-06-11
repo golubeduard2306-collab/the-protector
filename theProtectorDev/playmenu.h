@@ -17,7 +17,7 @@ class playMenu : public QWidget
 public:
     explicit playMenu(QWidget *parent = nullptr); // Constructeur
     ~playMenu(); // Destructeur
-
+    QAudioOutput *getAudioOutput();
 
 
 private:

@@ -21,6 +21,17 @@ settingsMenu::settingsMenu(QWidget *parent)
     musicSlider = new QSlider(Qt::Horizontal, this); // Parenté à 'this', orientation horizontale
     sfxSlider = new QSlider(Qt::Horizontal, this);    // Parenté à 'this', orientation horizontale
 
+    musicSlider->setRange(0, 100);
+    musicSlider->setValue(50);
+    sfxSlider->setRange(0, 100);
+    sfxSlider->setValue(50);
+
+    connect(musicSlider, &QSlider::valueChanged, this, [this](int value) {
+        emit signalMusicVolume(value/100);
+    });
+
+
+
     // Initialise les labels
     titleLabel = new QLabel("SETTINGS", this);
     musicLabel = new QLabel("Music Volume", this);
@@ -62,6 +73,7 @@ settingsMenu::settingsMenu(QWidget *parent)
     setupUi(); // Configure les éléments de l'UI
     applyStyling(); // Applique le style aux éléments
 }
+
 
 // NOUVELLE FONCTION : pour configurer le fond animé (copiée de playMenu)
 void settingsMenu::setupAnimatedBackground(const QString &gifPath)

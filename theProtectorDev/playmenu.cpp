@@ -63,6 +63,11 @@ playMenu::playMenu(QWidget *parent)
 
 }
 
+QAudioOutput* playMenu::getAudioOutput()
+{
+    return audioOutput;
+}
+
 playMenu::~playMenu()
 {
     delete music;

@@ -15,6 +15,7 @@ ViewManager::ViewManager(QWidget *parent)
     upgradeUI = new UpgradeMenu();
     winUI = new WinMenu();
 
+
     startMenuUI->show();
     connect(startMenuUI, &startMenu::goToPlaySignal, this, &ViewManager::goToPlay);
     connect(startMenuUI, &startMenu::goToSettSignal, this, &ViewManager::goToSettings);
