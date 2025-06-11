@@ -27,6 +27,7 @@ private:
 class UpgradeShip;
 class UpgradeMachineGun;
 class UpgradeSniper;
+class upgradeLaser;
 
 class UpgradeMenu : public QWidget
 {
@@ -54,6 +55,7 @@ private:
     UpgradeNodeButton *navigateToShipButton;    // <<< CHANGÉ DE TYPE
     UpgradeNodeButton *navigateToMachineGunButton; // <<< CHANGÉ DE TYPE
     UpgradeNodeButton *navigateToSniperButton;
+    UpgradeNodeButton *navigateToLaserButton;
     QList<UpgradeNodeButton*> mainNavigationButtons; // Pour gérer la sélection exclusive
     // --- FIN MODIFICATION ---
 
@@ -64,6 +66,7 @@ private:
     UpgradeShip *upgradeShipPage;
     UpgradeMachineGun *upgradeMachineGunPage;
     UpgradeSniper *upgradeSniperPage;
+    upgradeLaser *upgradeLaserPage;
 
     void setupUi();
     void setBackground();
@@ -74,6 +77,7 @@ private slots:
     void onNavigateToShipClicked();
     void onNavigateToMachineGunClicked();
     void onNavigateToSniperClicked();
+    void onNavigateToLaserClicked();
 
 signals:
     void backToPreviousPage();
