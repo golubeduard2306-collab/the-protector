@@ -237,7 +237,6 @@ void ChooseLevelEgyptMenu::unlockLevel(int level)
         default:
             break;
         }
-        setupUi();
     }
 }
 
@@ -272,7 +271,6 @@ void ChooseLevelEgyptMenu::setItsLevel(int level)
     default:
         break;
     }
-    setupUi();
 }
 
 int ChooseLevelEgyptMenu::getItsLevel()
