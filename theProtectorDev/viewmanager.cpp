@@ -42,6 +42,8 @@ ViewManager::ViewManager(QWidget *parent)
     connect(EgyptGameUI, &gameEgypt::signalWin, this, &ViewManager::goToWin);
     connect(lostMenuUI, &LostMenuStoryMode::chooseLevelRequested, this, &ViewManager::goToMain);
     connect(lostMenuUI, &LostMenuStoryMode::retryLevelRequested, this, &ViewManager::goToRetry);
+    connect(lostMenuUI, &LostMenuStoryMode::upgradeMenuRequested, this, &ViewManager::goToUpgradeE);
+
     connect(upgradeUI, &UpgradeMenu::newSpeed, this, &ViewManager::increaseSpeed);
     connect(upgradeUI, &UpgradeMenu::newFireRate, this, &ViewManager::increaseFireRate);
     connect(upgradeUI, &UpgradeMenu::newDamage, this, &ViewManager::increaseDamage);

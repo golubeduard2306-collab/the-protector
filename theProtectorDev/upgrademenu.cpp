@@ -13,11 +13,15 @@
 #include <QFrame>
 
 // Implémentation de UpgradeNodeButton
-UpgradeNodeButton::UpgradeNodeButton(const QString &text, QWidget *parent)
-    //: QPushButton(text.replace(" ", "\n"), parent)
+UpgradeNodeButton::UpgradeNodeButton(const QString &iconPath, QWidget *parent)
+    : QPushButton(parent)
 {
     applyStyle();
     this->setProperty("purchased", false);
+    if (!iconPath.isEmpty()) {
+        this->setIcon(QIcon(iconPath));    // Définit l'icône du bouton
+        this->setIconSize(QSize(40, 40));  // Ajuste la taille de l'icône (un peu plus petit que le bouton de 50x50)
+    }
 }
 
 UpgradeNodeButton::UpgradeNodeButton(QWidget *parent)
@@ -34,10 +38,10 @@ void UpgradeNodeButton::applyStyle() {
         "   border: 2px solid #FFFFFF;"
         "   border-radius: 25px;"
         "   background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #505050, stop:1 #303030);"
-        "   color: white;"
-        "   font-size: 9px;"
+        //"   color: white;"
+        //"   font-size: 9px;"
         "   padding: 5px;"
-        "   text-align: center;"
+        //"   text-align: center;"
         "}"
         "UpgradeNodeButton:hover {"
         "   background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #606060, stop:1 #404040);"
@@ -68,6 +72,7 @@ UpgradeMenu::UpgradeMenu(QWidget *parent)
     backButton(new QPushButton("Back", this)),
     resetButton(new QPushButton("Reset", this)),
     mainLayout(new QVBoxLayout(this)),
+    selectCurrentWeaponButton(nullptr),
     headerLayout(nullptr),
     contentAreaLayout(nullptr), // <<< AJOUT : Initialisation
     navigateToShipButton(nullptr),
@@ -177,12 +182,12 @@ void UpgradeMenu::setupUi() {
 
     // Création des boutons de navigation comme des UpgradeNodeButton
     // Utilise des textes courts ou prépare des icônes pour les UpgradeNodeButton
-    navigateToShipButton = new UpgradeNodeButton("VAISS.", navigationBarWidget); // Texte court
+    navigateToShipButton = new UpgradeNodeButton(":/images/images/ship.png", navigationBarWidget);
     navigateToShipButton->setToolTip("Améliorations du Vaisseau");
     navigationBarLayout->addWidget(navigateToShipButton, 0, Qt::AlignHCenter);
     mainNavigationButtons.append(navigateToShipButton);
 
-    navigateToMachineGunButton = new UpgradeNodeButton("M.G.", navigationBarWidget); // Texte court
+    navigateToMachineGunButton = new UpgradeNodeButton(":/images/images/machine-gun.jpg", navigationBarWidget); // Texte court
     navigateToMachineGunButton->setToolTip("Améliorations de la Mitrailleuse");
     navigationBarLayout->addWidget(navigateToMachineGunButton, 0, Qt::AlignHCenter);
     mainNavigationButtons.append(navigateToMachineGunButton);
@@ -203,9 +208,29 @@ void UpgradeMenu::setupUi() {
     mainNavigationButtons.append(navigateToShotgunButton);
 
     navigationBarLayout->addStretch(); // Pousse les boutons vers le haut
+
+    selectCurrentWeaponButton = new QPushButton("SÉLECTIONNER", this);
+    selectCurrentWeaponButton->setStyleSheet(
+        "QPushButton { "
+        "   background-color: #0277bd; " // Un bleu distinctif
+        "   color: white; "
+        "   font-size: 14pt; "
+        "   font-weight: bold; "
+        "   padding: 12px; "
+        //"   margin: 5px 150px; " // Ajoute des marges horizontales pour le centrer
+        "   border-radius: 5px; "
+        "}"
+        "QPushButton:hover { background-color: #0288d1; }"
+        "QPushButton:pressed { background-color: #01579b; }"
+        "QPushButton:disabled { background-color: #546e7a; }" // Style quand il est désactivé
+        );
+    navigationBarLayout->addWidget(selectCurrentWeaponButton);
+
     navigationBarWidget->setLayout(navigationBarLayout);
 
     contentAreaLayout->addWidget(navigationBarWidget, 1); // <<< Facteur d'étirement 1
+
+
 
     // 3. Connexions (restent les mêmes, mais les boutons sont maintenant des UpgradeNodeButton)
     connect(backButton, &QPushButton::clicked, this, &UpgradeMenu::onBackButtonClicked);
@@ -215,6 +240,8 @@ void UpgradeMenu::setupUi() {
     connect(navigateToSniperButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToSniperClicked);
     connect(navigateToLaserButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToLaserClicked);
     connect(navigateToShotgunButton, &UpgradeNodeButton::clicked, this, &UpgradeMenu::onNavigateToShotgunClicked);
+    connect(backButton, &QPushButton::clicked, this, &UpgradeMenu::onBackButtonClicked);
+    connect(selectCurrentWeaponButton, &QPushButton::clicked, this, &UpgradeMenu::onSelectCurrentWeaponClicked); // <<< AJOUTEZ CETTE LIGNE
 
     connect(upgradeShipPage, &UpgradeShip::upgradeSpeed, this, [this](double speed) {emit newSpeed(speed);} );////////////////////////////////////
     connect(upgradeMachineGunPage, &UpgradeMachineGun::upgradeFireRate, this, [this](int fireRate) {emit newFireRate(fireRate);} );////////////////////////////////////
@@ -241,7 +268,8 @@ void UpgradeMenu::onNavigateToShipClicked() {
         navigateToSniperButton->setEnabled(true);
         navigateToLaserButton->setEnabled(true);
         navigateToShotgunButton->setEnabled(true);
-
+        selectCurrentWeaponButton->setEnabled(true); // On active le bouton pour les armes
+        selectCurrentWeaponButton->setText("SÉLECTIONNER");
     }
     qDebug() << "Navigation vers la page des améliorations du Vaisseau.";
 }
@@ -258,7 +286,8 @@ void UpgradeMenu::onNavigateToMachineGunClicked() {
         navigateToSniperButton->setEnabled(true);
         navigateToLaserButton->setEnabled(true);
         navigateToShotgunButton->setEnabled(true);
-
+        selectCurrentWeaponButton->setEnabled(true); // On active le bouton pour les armes
+        selectCurrentWeaponButton->setText("SÉLECTIONNER");
     }
     qDebug() << "Navigation vers la page des améliorations de la Mitrailleuse.";
 }
@@ -275,7 +304,8 @@ void UpgradeMenu::onNavigateToSniperClicked() {
         navigateToMachineGunButton->setEnabled(true);
         navigateToLaserButton->setEnabled(true);
         navigateToShotgunButton->setEnabled(true);
-
+        selectCurrentWeaponButton->setEnabled(true); // On active le bouton pour les armes
+        selectCurrentWeaponButton->setText("SÉLECTIONNER");
     }
     qDebug() << "Navigation vers la page des améliorations du sniper.";
 }
@@ -292,7 +322,8 @@ void UpgradeMenu::onNavigateToLaserClicked() {
         navigateToMachineGunButton->setEnabled(true);
         navigateToSniperButton->setEnabled(true);
         navigateToShotgunButton->setEnabled(true);
-
+        selectCurrentWeaponButton->setEnabled(true); // On active le bouton pour les armes
+        selectCurrentWeaponButton->setText("SÉLECTIONNER");
     }
     qDebug() << "Navigation vers la page des améliorations du laser.";
 }
@@ -309,7 +340,8 @@ void UpgradeMenu::onNavigateToShotgunClicked() {
         navigateToMachineGunButton->setEnabled(true);
         navigateToSniperButton->setEnabled(true);
         navigateToLaserButton->setEnabled(true);
-
+        selectCurrentWeaponButton->setEnabled(true); // On active le bouton pour les armes
+        selectCurrentWeaponButton->setText("SÉLECTIONNER");
     }
     qDebug() << "Navigation vers la page des améliorations du Shotgun.";
 }
@@ -320,4 +352,31 @@ void UpgradeNodeButton::setIsBuy(){
 
 bool UpgradeNodeButton::getIsBuy(){
     return isBuy;
+}
+
+void UpgradeMenu::onSelectCurrentWeaponClicked()
+{
+    if (!pagesStackedWidget) return;
+
+    QWidget* currentPage = pagesStackedWidget->currentWidget();
+    QString weaponName = "Inconnu";
+
+    if (currentPage == upgradeMachineGunPage) {
+        weaponName = "MachineGun";
+    } else if (currentPage == upgradeSniperPage) {
+        weaponName = "Sniper";
+    } else if (currentPage == upgradeLaserPage) {
+        weaponName = "Laser";
+    } else if (currentPage == upgradeShotgunPage) {
+        weaponName = "Shotgun";
+    } else if (currentPage == upgradeShipPage) {
+        qDebug() << "La page du vaisseau ne peut pas être sélectionnée comme arme.";
+        return; // On ne fait rien si c'est la page du vaisseau
+    }
+
+    if (weaponName != "Inconnu") {
+        qDebug() << "Arme sélectionnée : " << weaponName;
+        emit weaponHasBeenSelected(weaponName); // On envoie le signal
+        titleLabel->setText(weaponName.toUpper() + " SÉLECTIONNÉ !");
+    }
 }

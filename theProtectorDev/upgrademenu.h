@@ -14,7 +14,7 @@
 class UpgradeNodeButton : public QPushButton {
     Q_OBJECT
 public:
-    explicit UpgradeNodeButton(const QString &text, QWidget *parent = nullptr);
+    explicit UpgradeNodeButton(const QString &iconPath, QWidget *parent = nullptr);
     explicit UpgradeNodeButton(QWidget *parent = nullptr);
     void setPurchased(bool purchased);
     bool getIsBuy();
@@ -45,6 +45,7 @@ private:
     QPushButton *resetButton;
     QVBoxLayout *mainLayout; // Layout vertical principal
     QHBoxLayout *headerLayout;
+    QPushButton *selectCurrentWeaponButton;
 
     // --- MODIFICATION : Layout pour la zone de contenu principale ---
     QHBoxLayout *contentAreaLayout; // Pour QStackedWidget (gauche) et Barre de Nav (droite)
@@ -82,6 +83,7 @@ private slots:
     void onNavigateToSniperClicked();
     void onNavigateToLaserClicked();
     void onNavigateToShotgunClicked();
+    void onSelectCurrentWeaponClicked();
 
 signals:
     void backToPreviousPage();
@@ -91,6 +93,7 @@ signals:
     void newDamage(int damage);
     void newShield(int shield);
     void newCannon(int cannon);
+    void weaponHasBeenSelected(const QString& weaponName);
 };
 
 #endif // UPGRADEMENU_H

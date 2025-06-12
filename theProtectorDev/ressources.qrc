@@ -17,6 +17,7 @@
         <file>images/titanBossBlack.png</file>
         <file>images/titanBossBlue.png</file>
         <file>images/titanBossRed.png</file>
+        <file>images/machine-gun.jpg</file>
     </qresource>
     <qresource prefix="/sounds">
         <file>background.mp3</file>

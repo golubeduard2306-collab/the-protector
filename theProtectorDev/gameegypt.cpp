@@ -167,7 +167,6 @@ void gameEgypt::keyPressEvent(QKeyEvent *event) {
         itsGame->startShooting();
         machinegun->play();
         machinegun->setLoops(QMediaPlayer::Infinite);
-
     }
 
 

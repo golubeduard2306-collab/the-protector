@@ -2,7 +2,7 @@
 
 
 MachineGun::MachineGun(int shootSpeed, int damage, int canon, Ship* ship)
-    : itsShootSpeed(shootSpeed), itsDamage(damage), itsCanon(canon), itsShip(ship)
+    : itsShootSpeed(shootSpeed), itsDamage(damage), itsNumberCannon(canon), itsShip(ship)
 {
 
 }
