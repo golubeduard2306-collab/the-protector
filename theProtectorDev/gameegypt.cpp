@@ -43,6 +43,26 @@ gameEgypt::gameEgypt(QWidget *parent)
     if (mediumAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture medium asteroide";
     if (smallAsteroidTexture.isNull()) qWarning() << "Erreur chargement texture small asteroide";
 
+    baseTitanBoss.load(":/images/images/titanBossBlack.png");
+    damagedTitanBoss.load(":/images/images/titanBossRed.png");
+    invincibleTitanBoss.load(":/images/images/titanBossBlue.png");
+
+    // On peut ajouter des vérifications si on veut être prudent
+    if (baseTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture BaseTitantBoss";
+    if (damagedTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture DamagedTitantBoss";
+    if (invincibleTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture InvincibleTitantBoss";
+
+
+
+    // On peut ajouter des vérifications si on veut être prudent
+    greenCrystalTexture.load(":/images/images/crystal_green.png");
+    blueCrystalTexture.load(":/images/images/crystal_blue.png");
+    redCrystalTexture.load(":/images/images/crystal_red.png");
+
+    if (greenCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_green.png";
+    if (blueCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_blue.png";
+    if (redCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_red.png";
+
     EgypteSond= new QMediaPlayer(this);
     EgypteSond->setSource(QUrl("qrc:/sonds/EgypteSond.mp3"));
     audioOutput2 = new QAudioOutput(this);
@@ -68,29 +88,6 @@ QMediaPlayer* gameEgypt::getEgypteMusic()
 QAudioOutput* gameEgypt::getAudioOutput()
 {
     return audioOutput;
-
-
-    baseTitanBoss.load(":/images/images/titanBossBlack.png");
-    damagedTitanBoss.load(":/images/images/titanBossRed.png");
-    invincibleTitanBoss.load(":/images/images/titanBossBlue.png");
-
-    // On peut ajouter des vérifications si on veut être prudent
-    if (baseTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture BaseTitantBoss";
-    if (damagedTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture DamagedTitantBoss";
-    if (invincibleTitanBoss.isNull()) qWarning() << "Erreur chargement de la texture InvincibleTitantBoss";
-
-
-
-    // On peut ajouter des vérifications si on veut être prudent
-    greenCrystalTexture.load(":/images/images/crystal_green.png");
-    blueCrystalTexture.load(":/images/images/crystal_blue.png");
-    redCrystalTexture.load(":/images/images/crystal_red.png");
-
-    if (greenCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_green.png";
-    if (blueCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_blue.png";
-    if (redCrystalTexture.isNull()) qWarning() << "Erreur chargement crystal_red.png";
-
-
 }
 
 void gameEgypt::startGame(int lvl)
@@ -488,7 +485,13 @@ void gameEgypt::drawCrystals(QPainter* aPainter)
         // On dessine l'image du cristal si elle est valide
         if (!selectedTexture.isNull()) {
             aPainter->drawPixmap(crystal->getRect().toRect(), selectedTexture);
+        } else {
+            // en cas de problème, on dessine une ellipse grise pour voir l'astéroïde quand même
+            aPainter->setBrush(Qt::gray);
+            aPainter->setPen(Qt::darkGray);
+            aPainter->drawRect(crystal->getRect());
         }
+        aPainter->restore();
     }
 }
 

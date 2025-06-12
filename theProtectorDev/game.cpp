@@ -12,21 +12,22 @@ Game::Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRat
     itsPhaseBossTimer = new QTimer(this);
     itsBossTimer = new QTimer(this);
     itsLevelUpTimer = new QTimer(this);
+    itsCrystalTimer = new QTimer(this);
     connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloopShip()));
     connect(itsAsteroidTimer, SIGNAL(timeout()), this, SLOT(gameloopAsteroid()));
     connect(itsShootTimer, &QTimer::timeout, this, [this]() {itsGun->shoot();});
     connect(itsBossTimer, &QTimer::timeout, this, [this]() {itsTitanBoss->updateBossPos(itsShip, itsPhaseBossTimer, itsBossTimer);});
     connect(itsPhaseBossTimer, SIGNAL(timeout()), this, SLOT(gameloopTitanBoss()));
     connect(itsLevelUpTimer, &QTimer::timeout, this, [this]() {itsLevel++;setupLevel(itsLevel);itsLevelUpTimer->stop();});
+    connect(itsCrystalTimer, &QTimer::timeout, this, &Game::gameloopCrystals);
     itsAsteroidTimer->start(20);
+    itsCrystalTimer->start(20);
     setupLevel(itsLevel);
     itsShip->setItsShield(itsShield);
     itsBulletTimer = new QTimer(this);
     connect(itsBulletTimer, &QTimer::timeout, this, &Game::gameloopBullet);
     itsBulletTimer->start(10);
 
-
-    connect(itsAsteroidTimer, &QTimer::timeout, this, &Game::gameloopCrystals);
 }
 
 Game::~Game()
@@ -306,17 +307,18 @@ void Game::checkCollision()
         return; // SORTIR IMMÉDIATEMENT de checkCollision()
     }
 
-    // === 2. Collision : Vaisseau vs Cristaux ===
-    // On utilise la méthode de boucle sécurisée qui ne crashera pas
-    for (auto it = itsCrystals.begin(); it != itsCrystals.end(); /* pas d'incrément ici */ ) {
-        Crystal* crystal = *it;
+    if (!itsCrystals.empty())
+    {
+        for (auto it = itsCrystals.begin(); it != itsCrystals.end(); /* pas d'incrément ici */ ) {
+            Crystal* crystal = *it;
 
-        if (crystal && crystal->getRect().intersects(shipRect)) { // On vérifie si crystal n'est pas nul
-            emit crystalCollected(crystal->getType());
-            delete crystal;
-            it = itsCrystals.erase(it); // Méthode sûre pour supprimer et avancer
-        } else {
-            ++it; // On avance seulement si on n'a rien supprimé
+            if (crystal && crystal->getRect().intersects(shipRect)) { // On vérifie si crystal n'est pas nul
+                emit crystalCollected(crystal->getType());
+                delete crystal;
+                it = itsCrystals.erase(it); // Méthode sûre pour supprimer et avancer
+            } else {
+                ++it; // On avance seulement si on n'a rien supprimé
+            }
         }
     }
 }

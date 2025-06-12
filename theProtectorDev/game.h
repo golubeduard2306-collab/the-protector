@@ -34,6 +34,7 @@ private:
     QTimer* itsBulletTimer;
     QTimer* itsPhaseBossTimer;
     QTimer* itsBossTimer;
+    QTimer* itsCrystalTimer;
 
 
     int itsLevelWidth;
