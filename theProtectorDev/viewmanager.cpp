@@ -43,6 +43,8 @@ ViewManager::ViewManager(QWidget *parent)
     connect(lostMenuUI, &LostMenuStoryMode::chooseLevelRequested, this, &ViewManager::goToMain);
     connect(lostMenuUI, &LostMenuStoryMode::retryLevelRequested, this, &ViewManager::goToRetry);
     connect(lostMenuUI, &LostMenuStoryMode::upgradeMenuRequested, this, &ViewManager::goToUpgradeE);
+    connect(upgradeUI, &UpgradeMenu::weaponHasBeenSelected, this, &ViewManager::onWeaponSelectedInMenu);
+    connect(this, &ViewManager::weaponSelectedForGame, EgyptGameUI, &gameEgypt::onWeaponChanged);
 
     connect(upgradeUI, &UpgradeMenu::newSpeed, this, &ViewManager::increaseSpeed);
     connect(upgradeUI, &UpgradeMenu::newFireRate, this, &ViewManager::increaseFireRate);
@@ -287,4 +289,11 @@ void ViewManager::goToMainFromWin()
     winUI->close();
     EgyptChoiceUI->show();
     parentMenuUI = 6;
+}
+
+void ViewManager::onWeaponSelectedInMenu(const QString& weaponName)
+{
+    qDebug() << "ViewManager a reçu le signal pour l'arme : " << weaponName;
+    // On relaie le signal pour que les autres classes (comme GameEgypt) puissent l'entendre
+    emit weaponSelectedForGame(weaponName);
 }

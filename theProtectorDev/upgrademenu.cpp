@@ -212,12 +212,11 @@ void UpgradeMenu::setupUi() {
     selectCurrentWeaponButton = new QPushButton("SÉLECTIONNER", this);
     selectCurrentWeaponButton->setStyleSheet(
         "QPushButton { "
-        "   background-color: #0277bd; " // Un bleu distinctif
+        "   background-color: #7777bd; "
         "   color: white; "
         "   font-size: 14pt; "
         "   font-weight: bold; "
         "   padding: 12px; "
-        //"   margin: 5px 150px; " // Ajoute des marges horizontales pour le centrer
         "   border-radius: 5px; "
         "}"
         "QPushButton:hover { background-color: #0288d1; }"

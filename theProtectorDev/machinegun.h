@@ -5,8 +5,9 @@
 #include "bullet.h"
 #include "ship.h"
 #include <QRect>
+#include "weapon.h"
 
-class MachineGun
+class MachineGun: public Weapon
 {
 private:
     int itsShootSpeed;
@@ -26,7 +27,7 @@ public:
     std::vector<bullet*>& getBullets(); // pour modifier les asteroides
 
     QRect getItsGun() const;
-    int getItsDamage();
+    int getItsDamage() const override;
 
     void setItsNumberCannon(int numberCannon);
     int getItsNumberCannon();

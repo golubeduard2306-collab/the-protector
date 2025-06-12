@@ -1,4 +1,10 @@
 #include "gameegypt.h"
+#include "weapon.h"
+#include "ship.h"
+#include "machinegun.h"
+#include "sniper.h"
+// #include "upgradelaser.h"
+// #include "upgradeshotgun.h"
 #include <QDebug>
 #include <QPixmap>   // Pour les images
 #include <QPalette>  // Pour l'arrière-plan
@@ -164,12 +170,14 @@ void gameEgypt::keyPressEvent(QKeyEvent *event) {
         itsGame->moveLeft(true);
     }
     if (event->key() == Qt::Key_Space) {
-        itsGame->startShooting();
-        machinegun->play();
-        machinegun->setLoops(QMediaPlayer::Infinite);
+        // itsGame->startShooting();
+        // machinegun->play();
+        // machinegun->setLoops(QMediaPlayer::Infinite);
+        if(itsGame && itsGame->getItsShip())
+        {
+            itsGame->startShooting();
+        }
     }
-
-
 }
 
 /**
@@ -190,6 +198,10 @@ void gameEgypt::keyReleaseEvent(QKeyEvent *event)
     if (event->key() == Qt::Key_Space) {
         itsGame->stopShooting();
         machinegun->stop();
+        if (itsGame) {
+            itsGame->stopShooting();
+        }
+
     }
 
 }
@@ -355,7 +367,7 @@ void gameEgypt::drawBullet(QPainter* aPainter)
     aPainter->setPen(Qt::red);
     aPainter->setBrush(Qt::red);
 
-    const std::vector<bullet*>& bullets = itsGame->getItsGun()->getBullets();
+    const std::vector<bullet*>& bullets = itsGame->getItsWeapon()->getBullets();
 
     for (bullet* b : bullets)
     {
@@ -491,4 +503,27 @@ void gameEgypt::drawCrystals(QPainter* aPainter)
     }
 }
 
+void gameEgypt::onWeaponChanged(const QString& weaponName)
+{
+    qDebug() << "GameEgypt a reçu l'ordre de changer l'arme pour : " << weaponName;
 
+    if (!itsGame || !itsGame->getItsShip()) return;
+
+    // On utilise le type Weapon* (qui est maintenant connu grâce à l'include)
+    Weapon* newWeapon = nullptr;
+
+    if (weaponName == "MachineGun") {
+        newWeapon = new MachineGun(itsFireRate, itsDamage, itsCannon, itsGame->getItsShip());
+    } else if (weaponName == "Sniper") {
+        newWeapon = new Sniper(itsFireRate, itsDamage, itsCannon, itsGame->getItsShip());
+    }
+    //else if (weaponName == "Laser") {
+    //     //newWeapon = new Laser(); // Assurez-vous d'avoir une classe Laser qui hérite de Weapon
+    // } else if (weaponName == "Shotgun") {
+    //     //newWeapon = new Shotgun(); // Assurez-vous d'avoir une classe Shotgun qui hérite de Weapon
+    // }
+
+    if (newWeapon) {
+        itsGame->setWeapon(newWeapon); // La méthode setWeapon s'occupe de supprimer l'ancienne arme
+    }
+}

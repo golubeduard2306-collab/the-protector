@@ -341,7 +341,7 @@ void gameParis::drawBullet(QPainter* aPainter)
     aPainter->setPen(Qt::red);
     aPainter->setBrush(Qt::red);
 
-    const std::vector<bullet*>& bullets = itsGame->getItsGun()->getBullets();
+    const std::vector<bullet*>& bullets = itsGame->getItsWeapon()->getBullets();
 
     for (bullet* b : bullets)
     {

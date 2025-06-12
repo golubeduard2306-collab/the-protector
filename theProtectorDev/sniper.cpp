@@ -78,7 +78,7 @@ void Sniper::updateBullets()
 }
 
 
-int Sniper::getItsDamage()
+int Sniper::getItsDamage() const
 {
     return itsDamage;
 }

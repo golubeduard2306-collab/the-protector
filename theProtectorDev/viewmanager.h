@@ -64,10 +64,11 @@ private slots:
     void unlockedLevel(int lvl);
     void goToUpgradeW();
     void goToMainFromWin();
+    void onWeaponSelectedInMenu(const QString& weaponName);
 
 signals:
     void resumeEgyptGame();
-
+    void weaponSelectedForGame(const QString& weaponName);
 
 
 public:

@@ -12,11 +12,10 @@
 #include "bullet.h"
 #include "machinegun.h"
 #include "crystal.h"
+#include "weapon.h"
 
 #include <QElapsedTimer> // Pour le chronomètre
 #include <utility>       // Pour std::pair
-
-
 
 
 
@@ -26,7 +25,7 @@ class Game : public QObject
 private:
     Ship *itsShip;
     TitanBoss *itsTitanBoss = nullptr;
-    MachineGun* itsGun;
+    Weapon* itsWeapon;
     QTimer* itsLevelUpTimer;
     QTimer* itsShipTimer;
     QTimer* itsAsteroidTimer;
@@ -57,12 +56,14 @@ public:
     ~Game();
     Ship *getItsShip();
     TitanBoss *getItsTitanBoss();
-    MachineGun *getItsGun();
+    Weapon *getItsWeapon();
 
     void moveLeft(bool itsAction);
     void moveRight(bool itsAction);
     void startShooting();
     void stopShooting();
+
+    void setWeapon(Weapon* newWeapon);
 
     const std::list<std::list<asteroid *>*>& getItsAsteroids() const;
 

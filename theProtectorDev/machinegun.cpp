@@ -78,7 +78,7 @@ void MachineGun::updateBullets()
 }
 
 
-int MachineGun::getItsDamage()
+int MachineGun::getItsDamage() const
 {
     return itsDamage;
 }

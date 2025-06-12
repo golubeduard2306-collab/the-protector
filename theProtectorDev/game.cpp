@@ -4,7 +4,7 @@ Game::Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRat
     : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level), itsMoveSpeed(speed), itsFireRate(fireRate), itsShield(shield), itsCannon(cannon), itsWorld(world)
 {
     itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 80, 80, 80, itsLevelWidth);
-    itsGun = new MachineGun(5, damage, 0, itsShip);
+    itsWeapon  = new MachineGun(5, damage, 0, itsShip);
     // Set up the game loop timer
     itsShipTimer = new QTimer(this);
     itsAsteroidTimer = new QTimer(this);
@@ -14,7 +14,7 @@ Game::Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRat
     itsLevelUpTimer = new QTimer(this);
     connect(itsShipTimer, SIGNAL(timeout()), this, SLOT(gameloopShip()));
     connect(itsAsteroidTimer, SIGNAL(timeout()), this, SLOT(gameloopAsteroid()));
-    connect(itsShootTimer, &QTimer::timeout, this, [this]() {itsGun->shoot();});
+    connect(itsShootTimer, &QTimer::timeout, this, [this]() {if (itsWeapon) itsWeapon->shoot();});
     connect(itsBossTimer, &QTimer::timeout, this, [this]() {itsTitanBoss->updateBossPos(itsShip, itsPhaseBossTimer, itsBossTimer);});
     connect(itsPhaseBossTimer, SIGNAL(timeout()), this, SLOT(gameloopTitanBoss()));
     connect(itsLevelUpTimer, &QTimer::timeout, this, [this]() {itsLevel++;setupLevel(itsLevel);itsLevelUpTimer->stop();});
@@ -45,7 +45,7 @@ Game::~Game()
     delete itsBossTimer;
     delete itsLevelUpTimer;
     delete itsShip;
-    delete itsGun;
+    delete itsWeapon;
 }
 
 Ship* Game::getItsShip()
@@ -53,9 +53,9 @@ Ship* Game::getItsShip()
     return itsShip;
 }
 
-MachineGun* Game::getItsGun()
+Weapon *Game::getItsWeapon()
 {
-    return itsGun;
+    return itsWeapon;
 }
 
 const std::list<std::list<asteroid *>*>& Game::getItsAsteroids() const {
@@ -150,7 +150,7 @@ int Game::getItsLvl()
     return itsLevel;
 }
 void Game::gameloopBullet() {
-    itsGun->updateBullets();
+    itsWeapon->updateBullets();
     if(isCheckColision)
     {
         checkCollision();
@@ -184,9 +184,9 @@ void Game::gameloopCrystals()
 
 void Game::checkCollision()
 {
-    if (!itsGun || !itsShip) return;
+    if (!itsWeapon || !itsShip) return;
 
-    auto& bullets = itsGun->getBullets();
+    auto& bullets = itsWeapon->getBullets();
 
     QRect shipRect = itsShip->getRect();
     QRectF bossRect = itsTitanBoss ? itsTitanBoss->getItsTitanBoss() : QRectF();
@@ -212,8 +212,8 @@ void Game::checkCollision()
             {
                 if (ast && ast->getQRectF().toRect().intersects(bulletRect)) { // Vérifier que ast n'est pas null
 
-                    qDebug() << itsGun->getItsDamage();
-                    ast->takeDamage(itsGun->getItsDamage());
+                    qDebug() << itsWeapon->getItsDamage();
+                    ast->takeDamage(itsWeapon->getItsDamage());
 
                     delete b;
                     bullets.erase(bullets.begin() + i);
@@ -765,7 +765,12 @@ const std::list<Crystal*>& Game::getItsCrystals() const
     return itsCrystals;
 }
 
-
+void Game::setWeapon(Weapon* newWeapon) {
+    if (itsWeapon) {
+        delete itsWeapon;
+    }
+    itsWeapon = newWeapon;
+}
 
 
 

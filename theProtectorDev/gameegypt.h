@@ -113,7 +113,7 @@ private:
 public slots:
     void resumeGame();  // slot pour reprendre le jeu
     void onExplosion(QPointF position);
-
+    void onWeaponChanged(const QString& weaponName);
 
 
 
