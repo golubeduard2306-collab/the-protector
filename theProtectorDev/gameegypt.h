@@ -74,7 +74,7 @@ private:
     int itsFireRate = 120;
     int itsDamage = 2;
     int itsShield = 0;
-    int itsCannon;
+    int itsCannon = 0;
     /**
      * @brief Draws the obstacles on the GUI.
      *

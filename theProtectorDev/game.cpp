@@ -4,7 +4,7 @@ Game::Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRat
     : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level), itsMoveSpeed(speed), itsFireRate(fireRate), itsShield(shield), itsCannon(cannon), itsWorld(world)
 {
     itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 80, 80, 80, itsLevelWidth);
-    itsGun = new MachineGun(5, damage, 0, itsShip);
+    itsGun = new MachineGun(5, damage, itsCannon, itsShip);
     // Set up the game loop timer
     itsShipTimer = new QTimer(this);
     itsAsteroidTimer = new QTimer(this);

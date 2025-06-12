@@ -129,8 +129,7 @@ void ChooseWorldMenu::setupUi()
     // Connexions des signaux et slots
     connect(itsWorldEgypt, &QPushButton::clicked, this, &ChooseWorldMenu::GoToEgyptMenu);
     connect(itsWorldAlaska, &QPushButton::clicked, this, &ChooseWorldMenu::GoToAlaskaMenu);
-    // itsWorldParis est désactivé
-    // connect(itsWorldParis, &QPushButton::clicked, this, &ChooseWorldMenu::GoToParisMenu);
+    connect(itsWorldParis, &QPushButton::clicked, this, &ChooseWorldMenu::GoToParisMenu);
     connect(itsBackButton, &QPushButton::clicked, this, &ChooseWorldMenu::GoToGameMenu);
     connect(itsUpgrade, &QPushButton::clicked, this, &ChooseWorldMenu::GoToUpgrade);
 }

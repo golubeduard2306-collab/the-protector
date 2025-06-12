@@ -17,6 +17,10 @@
         <file>images/titanBossBlack.png</file>
         <file>images/titanBossBlue.png</file>
         <file>images/titanBossRed.png</file>
+        <file>images/backAlaska.jpg</file>
+        <file>images/backAlaskaGame.png</file>
+        <file>images/backParis.jpg</file>
+        <file>images/backParisGame.jpg</file>
     </qresource>
     <qresource prefix="/sounds">
         <file>background.mp3</file>

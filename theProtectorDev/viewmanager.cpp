@@ -4,8 +4,12 @@ ViewManager::ViewManager(QWidget *parent)
     : QWidget(parent)
 {
     EgyptChoiceUI = new ChooseLevelEgyptMenu();
+    AlaskaChoiceUI = new ChooseLevelAlaskaMenu();
+    ParisChoiceUI = new ChooseLevelParisMenu();
     WorldChoiceUI = new ChooseWorldMenu();
     EgyptGameUI = new gameEgypt();
+    AlaskaGameUI = new gameAlaska();
+    ParisGameUI = new gameParis();
     lostMenuUI = new LostMenuStoryMode();
     pausedUI = new pauseMenu();
     playedUI = new playMenu();
@@ -21,45 +25,78 @@ ViewManager::ViewManager(QWidget *parent)
     connect(startMenuUI, &startMenu::goToPlaySignal, this, &ViewManager::goToPlay);
     connect(startMenuUI, &startMenu::goToSettSignal, this, &ViewManager::goToSettings);
     connect(startMenuUI, &startMenu::quitWindowSignal, this, &ViewManager::goToQuit);
+
     connect(settingsUI, &settingsMenu::settingsMenuBack, this, &ViewManager::goToBack);
+    connect(settingsUI, &settingsMenu::signalMusicVolume, this, [this](double value){playedUI->getAudioOutput()->setVolume(value/100.0);});
+    connect(settingsUI, &settingsMenu::signalMachinegunVolume, this, [this](double value){EgyptGameUI->getAudioOutput()->setVolume(value/100.0);});
+
     connect(playedUI, &playMenu::SaveMenu, this, &ViewManager::goToSaveMenu);
     connect(playedUI, &playMenu::StartMenu, this, &ViewManager::goToBack);
+
     connect(savedUI, &SaveMenu::backToPreviousPage, this, &ViewManager::goToBack);
     connect(savedUI, &SaveMenu::saveSlotSelected, this, &ViewManager::goToChooseWorld);
+
     connect(WorldChoiceUI, &ChooseWorldMenu::gameMenuRequested, this, &ViewManager::goToBack);
     connect(WorldChoiceUI, &ChooseWorldMenu::upgradeRequested, this, &ViewManager::goToUpgradeCW);
-    connect(upgradeUI, &UpgradeMenu::backToPreviousPage, this, &ViewManager::goToBack);
     connect(WorldChoiceUI, &ChooseWorldMenu::egyptMenuRequested, this, &ViewManager::goToChooseLvlEgypt);
-    connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::backToWorldSelection, this, &ViewManager::goToBack);
-    connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::goToUpgradeMenu, this, &ViewManager::goToUpgradeE);
-    connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::levelSelected, this, &ViewManager::goToLvl);
-    connect(EgyptGameUI, &gameEgypt::goToPause, this, &ViewManager::goToPause);
-    connect(pausedUI, &pauseMenu::goToResumeGame, this, &ViewManager::goToResume);
-    connect(pausedUI, &pauseMenu::goToRestartGame, this, &ViewManager::goToRestart);
-    connect(pausedUI, &pauseMenu::goToQuitLevel, this, &ViewManager::goToQuitLvl);
-    connect(this, &ViewManager::resumeEgyptGame, EgyptGameUI, &gameEgypt::resumeGame);
-    connect(EgyptGameUI, &gameEgypt::signalKilled, this, &ViewManager::goToLose);
-    connect(EgyptGameUI, &gameEgypt::signalWin, this, &ViewManager::goToWin);
-    connect(lostMenuUI, &LostMenuStoryMode::chooseLevelRequested, this, &ViewManager::goToMain);
-    connect(lostMenuUI, &LostMenuStoryMode::retryLevelRequested, this, &ViewManager::goToRetry);
+    connect(WorldChoiceUI, &ChooseWorldMenu::alaskaMenuRequested, this, &ViewManager::goToChooseLvlAlaska);
+    connect(WorldChoiceUI, &ChooseWorldMenu::parisMenuRequested, this, &ViewManager::goToChooseLvlParis);
+
+    connect(upgradeUI, &UpgradeMenu::backToPreviousPage, this, &ViewManager::goToBack);
     connect(upgradeUI, &UpgradeMenu::newSpeed, this, &ViewManager::increaseSpeed);
     connect(upgradeUI, &UpgradeMenu::newFireRate, this, &ViewManager::increaseFireRate);
     connect(upgradeUI, &UpgradeMenu::newDamage, this, &ViewManager::increaseDamage);
     connect(upgradeUI, &UpgradeMenu::newShield, this, &ViewManager::increaseShield);
     connect(upgradeUI, &UpgradeMenu::newCannon, this, &ViewManager::increaseCannon);
 
+    connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::backToWorldSelection, this, &ViewManager::goToBack);
+    connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::goToUpgradeMenu, this, &ViewManager::goToUpgradeE);
+    connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::levelSelected, this, &ViewManager::goToLvlEgypt);
+
+    connect(AlaskaChoiceUI, &ChooseLevelAlaskaMenu::backToWorldSelection, this, &ViewManager::goToBack);
+    //connect(AlaskaChoiceUI, &ChooseLevelAlaskaMenu::goToUpgradeMenu, this, &ViewManager::goToUpgradeA);
+    connect(AlaskaChoiceUI, &ChooseLevelAlaskaMenu::levelSelected, this, &ViewManager::goToLvlAlaska);
+
+    connect(ParisChoiceUI, &ChooseLevelParisMenu::backToWorldSelection, this, &ViewManager::goToBack);
+    connect(ParisChoiceUI, &ChooseLevelParisMenu::levelSelected, this, &ViewManager::goToLvlParis);
+
+    connect(EgyptGameUI, &gameEgypt::goToPause, this, &ViewManager::goToPause);
+    connect(EgyptGameUI, &gameEgypt::signalKilled, this, &ViewManager::goToLose);
+    connect(EgyptGameUI, &gameEgypt::signalWin, this, &ViewManager::goToWin);
     connect(EgyptGameUI, &gameEgypt::signalNextLvlUnlocked, this, &ViewManager::unlockedLevel);
+
+    connect(AlaskaGameUI, &gameAlaska::goToPause, this, &ViewManager::goToPause);
+    connect(AlaskaGameUI, &gameAlaska::signalKilled, this, &ViewManager::goToLose);
+    //connect(EgyptGameUI, &gameEgypt::signalWin, this, &ViewManager::goToWin);
+
+    connect(ParisGameUI, &gameParis::goToPause, this, &ViewManager::goToPause);
+    connect(ParisGameUI, &gameParis::signalKilled, this, &ViewManager::goToLose);
+
+    connect(pausedUI, &pauseMenu::goToResumeGame, this, &ViewManager::goToResume);
+    connect(pausedUI, &pauseMenu::goToRestartGame, this, &ViewManager::goToRestart);
+    connect(pausedUI, &pauseMenu::goToQuitLevel, this, &ViewManager::goToQuitLvl);
+
+    connect(this, &ViewManager::resumeEgyptGame, EgyptGameUI, &gameEgypt::resumeGame);
+    connect(this, &ViewManager::resumeAlaskaGame, AlaskaGameUI, &gameAlaska::resumeGame);
+    connect(this, &ViewManager::resumeParisGame, ParisGameUI, &gameParis::resumeGame);
+
+    connect(lostMenuUI, &LostMenuStoryMode::chooseLevelRequested, this, &ViewManager::goToMain);
+    connect(lostMenuUI, &LostMenuStoryMode::retryLevelRequested, this, &ViewManager::goToRetry);
+
     connect(winUI, &WinMenu::upgradeMenuRequested, this, &ViewManager::goToUpgradeW);
     connect(winUI, &WinMenu::quitToMainMenuRequested, this, &ViewManager::goToMainFromWin);
-    connect(settingsUI, &settingsMenu::signalMusicVolume, this, [this](double value){playedUI->getAudioOutput()->setVolume(value/100.0);});
-    connect(settingsUI, &settingsMenu::signalMachinegunVolume, this, [this](double value){EgyptGameUI->getAudioOutput()->setVolume(value/100.0);});
+
 }
 
 ViewManager::~ViewManager()
 {
     delete EgyptChoiceUI;
+    delete AlaskaChoiceUI;
+    delete ParisChoiceUI;
     delete WorldChoiceUI;
     delete EgyptGameUI;
+    delete AlaskaGameUI;
+    delete ParisGameUI;
     delete lostMenuUI;
     delete pausedUI;
     delete playedUI;
@@ -158,6 +195,17 @@ void ViewManager::goToBack()
     case 7:
         upgradeUI->close();
         winUI->show();
+        break;
+    case 8:
+        AlaskaChoiceUI->close();
+        WorldChoiceUI->show();
+        parentMenuUI = 5;
+        break;
+    case 9:
+        ParisChoiceUI->close();
+        WorldChoiceUI->show();
+        parentMenuUI = 5;
+        break;
     default:
         break;
     }
@@ -168,7 +216,23 @@ void ViewManager::goToChooseLvlEgypt()
     WorldChoiceUI->close();
     EgyptChoiceUI->show();
     parentMenuUI = 6;
+    worldChoose = 1;
+}
 
+void ViewManager::goToChooseLvlAlaska()
+{
+    WorldChoiceUI->close();
+    AlaskaChoiceUI->show();
+    parentMenuUI = 8;
+    worldChoose = 2;
+}
+
+void ViewManager::goToChooseLvlParis()
+{
+    WorldChoiceUI->close();
+    ParisChoiceUI->show();
+    parentMenuUI = 9;
+    worldChoose = 3;
 }
 
 void ViewManager::goToUpgradeE()
@@ -178,7 +242,7 @@ void ViewManager::goToUpgradeE()
     parentMenuUI = 1;
 }
 
-void ViewManager::goToLvl(int lvl)
+void ViewManager::goToLvlEgypt(int lvl)
 {
     EgyptChoiceUI->close();
     playedUI->getMusic()->stop();
@@ -186,40 +250,125 @@ void ViewManager::goToLvl(int lvl)
     EgyptGameUI->startGame(lvl);
 }
 
+void ViewManager::goToLvlAlaska(int lvl)
+{
+    AlaskaChoiceUI->close();
+    AlaskaGameUI->show();
+    AlaskaGameUI->startGame(lvl);
+}
+
+void ViewManager::goToLvlParis(int lvl)
+{
+    ParisChoiceUI->close();
+    ParisGameUI->show();
+    ParisGameUI->startGame(lvl);
+}
+
 void ViewManager::goToPause()
 {
-    EgyptGameUI->close();
+    switch (worldChoose) {
+    case 1:
+        EgyptGameUI->close();
+        break;
+    case 2:
+        AlaskaGameUI->close();
+        break;
+    case 3:
+        ParisGameUI->close();
+        break;
+    default:
+        break;
+    }
     pausedUI->show();
 }
 
 void ViewManager::goToResume()
 {
     pausedUI->close();
-    emit resumeEgyptGame();
-    EgyptGameUI->show();
+    switch (worldChoose) {
+    case 1:
+        emit resumeEgyptGame();
+        EgyptGameUI->show();
+        break;
+    case 2:
+        emit resumeAlaskaGame();
+        AlaskaGameUI->show();
+        break;
+    case 3:
+        emit resumeParisGame();
+        ParisGameUI->show();
+        break;
+    default:
+        break;
+    }
+
 }
 
 void ViewManager::goToRestart()
 {
     pausedUI->close();
-    EgyptGameUI->show();
-    EgyptGameUI->restartGame();
+    switch (worldChoose) {
+    case 1:
+        EgyptGameUI->show();
+        EgyptGameUI->restartGame();
+        break;
+    case 2:
+        AlaskaGameUI->show();
+        AlaskaGameUI->restartGame();
+        break;
+    case 3:
+        ParisGameUI->show();
+        ParisGameUI->restartGame();
+        break;
+    default:
+        break;
+    }
 }
 
 void ViewManager::goToQuitLvl()
 {
     pausedUI->close();
-    EgyptChoiceUI->show();
-    parentMenuUI = 6;
+    switch (worldChoose) {
+    case 1:
+        EgyptChoiceUI->show();
+        parentMenuUI = 6;
+        break;
+    case 2:
+        AlaskaChoiceUI->show();
+        parentMenuUI = 8;
+        break;
+    case 3:
+        ParisChoiceUI->show();
+        parentMenuUI = 9;
+        break;
+    default:
+        break;
+    }
+
 }
 
 
 void ViewManager::goToLose()
 {
-    EgyptGameUI->close();
-    EgyptGameUI->deleteGame();
-    qDebug("goToLose");
-    lostMenuUI->show();
+    switch (worldChoose) {
+    case 1:
+        EgyptGameUI->close();
+        EgyptGameUI->deleteGame();
+        lostMenuUI->show();
+        break;
+    case 2:
+        AlaskaGameUI->close();
+        AlaskaGameUI->deleteGame();
+        lostMenuUI->show();
+        break;
+    case 3:
+        ParisGameUI->close();
+        ParisGameUI->deleteGame();
+        lostMenuUI->show();
+        break;
+    default:
+        break;
+    }
 }
 
 void ViewManager::goToWin()

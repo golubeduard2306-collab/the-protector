@@ -12,7 +12,7 @@ gameAlaska::gameAlaska(QWidget *parent)
     setAutoFillBackground(true); // Indispensable pour que la QPalette applique le fond
 
     // --- Configuration de l'arrière-plan avec l'image backEgypt ---
-    QString backgroundImagePath = ":/images/images/backAlaskaGame.jpg";
+    QString backgroundImagePath = ":/images/images/backAlaskaGame.png";
     QPixmap backgroundPixmap(backgroundImagePath);
 
     if (backgroundPixmap.isNull()) {

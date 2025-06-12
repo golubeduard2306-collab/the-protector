@@ -92,7 +92,7 @@ void ChooseLevelAlaskaMenu::setupUi()
                                "border-radius: 15px;" // Coins arrondis
                                "padding: 15px 25px;"
                                "}"
-                               "QPushButton:hover { background-color: #FFC000; }"
+                               "QPushButton:hover { background-color: #779EFA; }"
                                "QPushButton:disabled { background-color: rgba(119, 119, 119, 100); color: #cccccc; border-color: #444444; }";
 
     // --- 1. Titre ---
@@ -155,14 +155,14 @@ void ChooseLevelAlaskaMenu::setupUi()
     backButton->setText("BACK");
     backButton->setFixedSize(120, 50); // Taille similaire au bouton "Back" du SaveMenu
     backButton->setStyleSheet("QPushButton {"
-                              "background-color: #FFD700;" // Couleur similaire aux boutons de niveau
+                              "background-color: #509EFA;" // Couleur similaire aux boutons de niveau
                               "color: black;"
                               "font-size: 18px;"
                               "border: none;"
                               "border-radius: 10px;"
                               "padding: 5px 10px;"
                               "}"
-                              "QPushButton:hover { background-color: #FFC000; }");
+                              "QPushButton:hover { background-color: #779EFA; }");
     bottomNavigationLayout->addWidget(backButton, 0, Qt::AlignBottom | Qt::AlignLeft);
 
     bottomNavigationLayout->addStretch(); // Espace entre Back et Upgrade
@@ -170,14 +170,14 @@ void ChooseLevelAlaskaMenu::setupUi()
     upgradeButton->setText("UPGRADE");
     upgradeButton->setFixedSize(120, 50);
     upgradeButton->setStyleSheet("QPushButton {"
-                                 "background-color: #FFD700;" // Couleur similaire
+                                 "background-color: #509EFA;" // Couleur similaire
                                  "color: black;"
                                  "font-size: 18px;"
                                  "border: none;"
                                  "border-radius: 10px;"
                                  "padding: 5px 10px;"
                                  "}"
-                                 "QPushButton:hover { background-color: #FFC000; }");
+                                 "QPushButton:hover { background-color: #779EFA; }");
     bottomNavigationLayout->addWidget(upgradeButton, 0, Qt::AlignBottom | Qt::AlignRight);
     bottomNavigationLayout->addSpacing(20); // Marge à droite
 
