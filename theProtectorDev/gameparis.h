@@ -63,6 +63,12 @@ private:
     QTimer *itsTimer;
     int itsLevel;
     int score = 0;
+    double base_speed = 5.0;
+    int base_fireRate = 200;
+    int base_damage = 5;
+    int base_shield = 0;
+    int base_cannon = 1;
+    const int parisWorldID = 3;
     /**
      * @brief Draws the obstacles on the GUI.
      *

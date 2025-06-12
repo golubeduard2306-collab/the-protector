@@ -77,6 +77,8 @@ private slots:
     void unlockedLevel(int lvl);
     void goToUpgradeW();
     void goToMainFromWin();
+    void goToUpgradeA();
+    void goToUpgradeP();
 
 signals:
     void resumeEgyptGame();

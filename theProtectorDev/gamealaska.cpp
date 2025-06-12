@@ -70,13 +70,6 @@ gameAlaska::gameAlaska(QWidget *parent)
 void gameAlaska::startGame(int lvl)
 {
 
-    double base_speed = 5.0;
-    int base_fireRate = 200;
-    int base_damage = 5;
-    int base_shield = 0;
-    int base_cannon = 1;
-    const int alaskaWorldID = 2;
-
     itsGame = new Game(width(), height(), lvl,
                        base_speed, base_fireRate, base_damage,
                        base_shield, base_cannon, alaskaWorldID);
@@ -118,13 +111,6 @@ void gameAlaska::restartGame()
     score = 0;
 
     qDebug() << itsLevel;
-
-    double base_speed = 5.0;
-    int base_fireRate = 200;
-    int base_damage = 5;
-    int base_shield = 0;
-    int base_cannon = 1;
-    const int alaskaWorldID = 2;
 
     // On appelle le nouveau constructeur
     itsGame = new Game(width(), height(), itsLevel,

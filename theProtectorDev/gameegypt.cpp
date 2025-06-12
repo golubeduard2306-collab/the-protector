@@ -92,7 +92,6 @@ QAudioOutput* gameEgypt::getAudioOutput()
 
 void gameEgypt::startGame(int lvl)
 {
-    const int egyptWorldID = 1;
     itsGame = new Game(width(), height(), lvl, itsSpeed, itsFireRate, itsDamage, itsShield, itsCannon, egyptWorldID);
     itsLevel = lvl;
 
@@ -129,7 +128,6 @@ void gameEgypt::restartGame()
     }
 
     score = 0;
-    const int egyptWorldID = 1;
 
     qDebug() << itsLevel;
 

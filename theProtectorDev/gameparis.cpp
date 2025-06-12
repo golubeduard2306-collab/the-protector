@@ -69,12 +69,6 @@ gameParis::gameParis(QWidget *parent)
 
 void gameParis::startGame(int lvl)
 {
-    double base_speed = 5.0;
-    int base_fireRate = 200;
-    int base_damage = 5;
-    int base_shield = 0;
-    int base_cannon = 1;
-    const int parisWorldID = 3;
 
     itsGame = new Game(width(), height(), lvl,
                        base_speed, base_fireRate, base_damage,
@@ -117,13 +111,6 @@ void gameParis::restartGame()
     score = 0;
 
     qDebug() << itsLevel;
-
-    double base_speed = 5.0;
-    int base_fireRate = 200;
-    int base_damage = 5;
-    int base_shield = 0;
-    int base_cannon = 1;
-    const int parisWorldID = 3;
 
     // Appel du nouveau constructeur
     itsGame = new Game(width(), height(), itsLevel,

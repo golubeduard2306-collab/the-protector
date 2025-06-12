@@ -54,10 +54,11 @@ ViewManager::ViewManager(QWidget *parent)
     connect(EgyptChoiceUI, &ChooseLevelEgyptMenu::levelSelected, this, &ViewManager::goToLvlEgypt);
 
     connect(AlaskaChoiceUI, &ChooseLevelAlaskaMenu::backToWorldSelection, this, &ViewManager::goToBack);
-    //connect(AlaskaChoiceUI, &ChooseLevelAlaskaMenu::goToUpgradeMenu, this, &ViewManager::goToUpgradeA);
+    connect(AlaskaChoiceUI, &ChooseLevelAlaskaMenu::goToUpgradeMenu, this, &ViewManager::goToUpgradeA);
     connect(AlaskaChoiceUI, &ChooseLevelAlaskaMenu::levelSelected, this, &ViewManager::goToLvlAlaska);
 
     connect(ParisChoiceUI, &ChooseLevelParisMenu::backToWorldSelection, this, &ViewManager::goToBack);
+    connect(ParisChoiceUI, &ChooseLevelParisMenu::goToUpgradeMenu, this, &ViewManager::goToUpgradeP);
     connect(ParisChoiceUI, &ChooseLevelParisMenu::levelSelected, this, &ViewManager::goToLvlParis);
 
     connect(EgyptGameUI, &gameEgypt::goToPause, this, &ViewManager::goToPause);
@@ -68,9 +69,11 @@ ViewManager::ViewManager(QWidget *parent)
     connect(AlaskaGameUI, &gameAlaska::goToPause, this, &ViewManager::goToPause);
     connect(AlaskaGameUI, &gameAlaska::signalKilled, this, &ViewManager::goToLose);
     //connect(EgyptGameUI, &gameEgypt::signalWin, this, &ViewManager::goToWin);
+    connect(AlaskaGameUI, &gameAlaska::signalNextLvlUnlocked, this, &ViewManager::unlockedLevel);
 
     connect(ParisGameUI, &gameParis::goToPause, this, &ViewManager::goToPause);
     connect(ParisGameUI, &gameParis::signalKilled, this, &ViewManager::goToLose);
+    connect(ParisGameUI, &gameParis::signalNextLvlUnlocked, this, &ViewManager::unlockedLevel);
 
     connect(pausedUI, &pauseMenu::goToResumeGame, this, &ViewManager::goToResume);
     connect(pausedUI, &pauseMenu::goToRestartGame, this, &ViewManager::goToRestart);
@@ -206,6 +209,16 @@ void ViewManager::goToBack()
         WorldChoiceUI->show();
         parentMenuUI = 5;
         break;
+    case 10:
+        upgradeUI->close();
+        AlaskaChoiceUI->show();
+        parentMenuUI = 8;
+        break;
+    case 11:
+        upgradeUI->close();
+        ParisChoiceUI->show();
+        parentMenuUI = 9;
+        break;
     default:
         break;
     }
@@ -240,6 +253,20 @@ void ViewManager::goToUpgradeE()
     EgyptChoiceUI->close();
     upgradeUI->show();
     parentMenuUI = 1;
+}
+
+void ViewManager::goToUpgradeA()
+{
+    AlaskaChoiceUI->close();
+    upgradeUI->show();
+    parentMenuUI = 10;
+}
+
+void ViewManager::goToUpgradeP()
+{
+    ParisChoiceUI->close();
+    upgradeUI->show();
+    parentMenuUI = 11;
 }
 
 void ViewManager::goToLvlEgypt(int lvl)
@@ -382,14 +409,40 @@ void ViewManager::goToWin()
 void ViewManager::goToMain()
 {
     lostMenuUI->close();
-    EgyptChoiceUI->show();
+    switch (worldChoose) {
+    case 1:
+        EgyptChoiceUI->show();
+        break;
+    case 2:
+        AlaskaChoiceUI->show();
+        break;
+    case 3:
+        ParisChoiceUI->show();
+        break;
+    default:
+        break;
+    }
 }
 
 void ViewManager::goToRetry()
 {
     lostMenuUI->close();
-    EgyptGameUI->show();
-    EgyptGameUI->restartGame();
+    switch (worldChoose) {
+    case 1:
+        EgyptGameUI->show();
+        EgyptGameUI->restartGame();
+        break;
+    case 2:
+        AlaskaGameUI->show();
+        AlaskaGameUI->restartGame();
+        break;
+    case 3:
+        ParisGameUI->show();
+        ParisGameUI->restartGame();
+        break;
+    default:
+        break;
+    }
 }
 
 void ViewManager::increaseSpeed(double speed)
@@ -418,8 +471,20 @@ void ViewManager::increaseCannon(int cannon)
 }
 void ViewManager::unlockedLevel(int lvl)
 {
-    EgyptChoiceUI->unlockLevel(lvl);
-    WorldChoiceUI->updateUnlockedLevel(lvl);
+    switch (worldChoose) {
+    case 1:
+        EgyptChoiceUI->unlockLevel(lvl);
+        WorldChoiceUI->updateUnlockedLevelEgypt(lvl);
+        break;
+    case 2:
+        AlaskaChoiceUI->unlockLevel(lvl);
+        break;
+    case 3:
+        ParisChoiceUI->unlockLevel(lvl);
+        break;
+    default:
+        break;
+    }
 }
 
 void ViewManager::goToUpgradeW()
