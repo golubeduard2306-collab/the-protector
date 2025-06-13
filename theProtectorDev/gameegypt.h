@@ -2,6 +2,7 @@
 #define GAMEEGYPT_H
 
 #include <QWidget>
+#include <QString>
 #include <QTimer>
 #include <QKeyEvent>
 #include <QDebug>
@@ -109,6 +110,8 @@ private:
     QMediaPlayer *EgypteSond;
     QAudioOutput *audioOutput;
     QAudioOutput *audioOutput2;
+
+    QString itsSelectedWeaponName = "MachineGun";
 
 public slots:
     void resumeGame();  // slot pour reprendre le jeu

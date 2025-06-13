@@ -54,3 +54,13 @@ int Ship::getItsShield()
 {
     return itsShield;
 }
+
+void Ship::setItsCannon(int cannon)
+{
+    itsCannon = cannon;
+}
+
+int Ship::getItsCannon() const
+{
+    return itsCannon;
+}

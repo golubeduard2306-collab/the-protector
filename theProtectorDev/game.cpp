@@ -1,11 +1,23 @@
 #include "game.h"
+#include "sniper.h"       // <-- AJOUTEZ CETTE LIGNE
+#include "machinegun.h"   // <-- AJOUTEZ CETTE LIGNE
+#include <QDebug>
 
-Game::Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, int damage, int shield, int cannon, int world, QObject *parent)
+Game::Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, int damage, int shield, int cannon, int world, const QString& initialWeaponName, QObject *parent)
     : QObject{parent}, itsLevelWidth(LevelWidth), itsLevelBottom(LevelBottom), itsLevel(level), itsMoveSpeed(speed), itsFireRate(fireRate), itsShield(shield), itsCannon(cannon), itsWorld(world)
 {
     itsShip = new Ship(itsLevelWidth/2, itsLevelBottom - 80, 80, 80, itsLevelWidth);
-    itsWeapon  = new MachineGun(5, damage, 0, itsShip);
-    // Set up the game loop timer
+    itsShip->setItsCannon(itsCannon);
+    if (initialWeaponName == "Sniper")
+    {
+        itsWeapon = new Sniper(itsCannon, itsShip);
+        qDebug() << "[INFO] Game: Démarrage avec le Sniper.";
+    }
+    else // Par défaut, ou si c'est "MachineGun"
+    {
+        itsWeapon = new MachineGun(itsCannon, itsShip);
+        qDebug() << "[INFO] Game: Démarrage avec la MachineGun.";
+    }
     itsShipTimer = new QTimer(this);
     itsAsteroidTimer = new QTimer(this);
     itsShootTimer = new QTimer(this);
@@ -93,11 +105,17 @@ void Game::moveRight(bool itsAction)
     itsShip->moveRight(itsAction);
 }
 
-void Game::startShooting() {
-    itsShootTimer->start(itsFireRate);  // fire rate
+void Game::startShooting()
+{
+    if (itsWeapon && !itsShootTimer->isActive()) {
+        // Affiche la cadence utilisée au moment où le tir commence
+        qDebug() << "[DEBUG] Game::startShooting: Démarrage du tir avec une cadence de" << itsWeapon->getShootSpeed() << "ms.";
+        itsShootTimer->start(itsWeapon->getShootSpeed());
+    }
 }
 
-void Game::stopShooting() {
+void Game::stopShooting()
+{
     itsShootTimer->stop(); //possible crsh ici
 }
 
@@ -765,17 +783,26 @@ const std::list<Crystal*>& Game::getItsCrystals() const
     return itsCrystals;
 }
 
-void Game::setWeapon(Weapon* newWeapon) {
+void Game::setWeapon(Weapon* newWeapon)
+{
+    qDebug() << "[DEBUG] Game::setWeapon: Fonction appelée.";
     if (itsWeapon) {
+        qDebug() << "[DEBUG] Game::setWeapon: Suppression de l'ancienne arme.";
         delete itsWeapon;
     }
     itsWeapon = newWeapon;
+    // Affiche des informations sur la nouvelle arme pour confirmer que le pointeur a été mis à jour
+    qDebug() << "[DEBUG] Game::setWeapon: Nouvelle arme assignée."
+             << " | Dégâts:" << itsWeapon->getItsDamage()
+             << " | Cadence (ms):" << itsWeapon->getShootSpeed();
+
+
+    // On vérifie si le timer de tir est actif
+    if (itsShootTimer->isActive()) {
+        qDebug() << "[DEBUG] Game::setWeapon: Le timer de tir est actif. Redémarrage avec la nouvelle cadence.";
+        itsShootTimer->stop();
+        itsShootTimer->start(itsWeapon->getShootSpeed());
+    } else {
+        qDebug() << "[DEBUG] Game::setWeapon: Le timer de tir n'est pas actif. La nouvelle cadence sera utilisée au prochain tir.";
+    }
 }
-
-
-
-
-
-
-
-

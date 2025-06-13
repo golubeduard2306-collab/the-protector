@@ -1,10 +1,12 @@
 #include "machinegun.h"
 
 
-MachineGun::MachineGun(int shootSpeed, int damage, int canon, Ship* ship)
-    : itsShootSpeed(shootSpeed), itsDamage(damage), itsNumberCannon(canon), itsShip(ship)
+MachineGun::MachineGun(int canon, Ship* ship)
+    : itsNumberCannon(canon), itsShip(ship)
 {
-
+    // On définit ici les stats de base de la mitrailleuse
+    itsShootSpeed = 120; // Cadence rapide
+    itsDamage = 5;       // Dégâts faibles
 }
 
 MachineGun::~MachineGun()
@@ -25,6 +27,7 @@ void MachineGun::shoot()
         int bulletY = shipRect.y();
 
         bullet* newBullet = new bullet(bulletX, bulletY);
+        newBullet->setDamage(getItsDamage()); //essai pour gérer les dégats
         itsBullets.push_back(newBullet);
     }
     else if (itsNumberCannon == 1)
@@ -35,8 +38,10 @@ void MachineGun::shoot()
         int bulletX2 = shipRect.x();
         int bulletY2 = shipRect.y();
         bullet* newBullet = new bullet(bulletX, bulletY);
+        newBullet->setDamage(getItsDamage());
         itsBullets.push_back(newBullet);
         bullet* newBullet2 = new bullet(bulletX2, bulletY2);
+        newBullet->setDamage(getItsDamage());
         itsBullets.push_back(newBullet2);
     }
     else if (itsNumberCannon == 2)
@@ -49,10 +54,13 @@ void MachineGun::shoot()
         int bulletX3 = shipRect.x() + shipRect.width() / 2;  // Milieu du vaisseau
         int bulletY3 = shipRect.y();
         bullet* newBullet = new bullet(bulletX, bulletY);
+        newBullet->setDamage(getItsDamage());
         itsBullets.push_back(newBullet);
         bullet* newBullet2 = new bullet(bulletX2, bulletY2);
+        newBullet->setDamage(getItsDamage());
         itsBullets.push_back(newBullet2);
         bullet* newBullet3 = new bullet(bulletX3, bulletY3);
+        newBullet->setDamage(getItsDamage());
         itsBullets.push_back(newBullet3);
     }
 }
@@ -78,6 +86,11 @@ void MachineGun::updateBullets()
 }
 
 
+int MachineGun::getShootSpeed() const
+{
+    return itsShootSpeed;
+}
+
 int MachineGun::getItsDamage() const
 {
     return itsDamage;
@@ -97,3 +110,10 @@ int MachineGun::getItsNumberCannon()
 {
     return itsNumberCannon;
 }
+
+const std::vector<bullet*>& MachineGun::getBullets() const
+{
+    return itsBullets;
+}
+
+

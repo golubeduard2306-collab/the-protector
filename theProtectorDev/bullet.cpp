@@ -16,3 +16,13 @@ QRect bullet::getRect()
 {
     return itsBullet;
 }
+
+void bullet::setDamage(int damage) // <-- AJOUTEZ CECI
+{
+    itsDamage = damage;
+}
+
+int bullet::getDamage() const // <-- AJOUTEZ CECI
+{
+    return itsDamage;
+}

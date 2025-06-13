@@ -2,6 +2,7 @@
 #define GAME_H
 
 #include <QObject>
+#include <QString>
 #include <QTimer>
 #include <vector>
 #include <QRandomGenerator> // pour la direction aléatoire
@@ -52,7 +53,7 @@ private:
     std::list<Crystal*> itsCrystals;
 
 public:
-    Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, int damage, int shield, int cannon, int world, QObject *parent = nullptr);
+    Game(int LevelWidth, int LevelBottom, int level, double speed, int fireRate, int damage, int shield, int cannon, int world, const QString& initialWeaponName, QObject *parent = nullptr);
     ~Game();
     Ship *getItsShip();
     TitanBoss *getItsTitanBoss();

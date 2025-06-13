@@ -178,6 +178,7 @@ void ViewManager::goToChooseLvlEgypt()
 void ViewManager::goToUpgradeE()
 {
     EgyptChoiceUI->close();
+    lostMenuUI->close();
     upgradeUI->show();
     parentMenuUI = 1;
 }
@@ -294,6 +295,5 @@ void ViewManager::goToMainFromWin()
 void ViewManager::onWeaponSelectedInMenu(const QString& weaponName)
 {
     qDebug() << "ViewManager a reçu le signal pour l'arme : " << weaponName;
-    // On relaie le signal pour que les autres classes (comme GameEgypt) puissent l'entendre
     emit weaponSelectedForGame(weaponName);
 }

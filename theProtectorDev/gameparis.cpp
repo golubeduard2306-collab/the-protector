@@ -1,4 +1,7 @@
 #include "gameparis.h"
+#include "weapon.h"
+#include "sniper.h"
+#include "machinegun.h"
 
 #include <QDebug>
 #include <QPixmap>   // Pour les images
@@ -78,7 +81,8 @@ void gameParis::startGame(int lvl)
 
     itsGame = new Game(width(), height(), lvl,
                        base_speed, base_fireRate, base_damage,
-                       base_shield, base_cannon, parisWorldID);
+                       base_shield, base_cannon, parisWorldID,
+                       itsSelectedWeaponName, this);
 
     itsLevel = lvl;
 
@@ -128,7 +132,8 @@ void gameParis::restartGame()
     // Appel du nouveau constructeur
     itsGame = new Game(width(), height(), itsLevel,
                        base_speed, base_fireRate, base_damage,
-                       base_shield, base_cannon, parisWorldID);
+                       base_shield, base_cannon, parisWorldID,
+                       itsSelectedWeaponName, this);
 
     connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled();});
 
@@ -452,4 +457,26 @@ void gameParis::drawCrystals(QPainter* aPainter)
     }
 }
 
+void gameParis::onWeaponChanged(const QString& weaponName)
+{
+    // 1. On mémorise le choix pour la prochaine partie.
+    itsSelectedWeaponName = weaponName;
 
+    // 2. Si une partie est DÉJÀ en cours, on change l'arme immédiatement.
+    if (itsGame)
+    {
+        Weapon* newWeapon = nullptr;
+        int currentCannon = itsGame->getItsShip() ? itsGame->getItsShip()->getItsCannon() : 1; // Sécurité
+
+        if (weaponName == "MachineGun") {
+            newWeapon = new MachineGun(currentCannon, itsGame->getItsShip());
+        }
+        else if (weaponName == "Sniper") {
+            newWeapon = new Sniper(currentCannon, itsGame->getItsShip());
+        }
+
+        if (newWeapon) {
+            itsGame->setWeapon(newWeapon);
+        }
+    }
+}

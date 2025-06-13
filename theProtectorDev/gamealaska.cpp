@@ -1,4 +1,7 @@
 #include "gamealaska.h"
+#include "weapon.h"
+#include "sniper.h"
+#include "machinegun.h"
 #include <QDebug>
 #include <QPixmap>   // Pour les images
 #include <QPalette>  // Pour l'arrière-plan
@@ -79,7 +82,8 @@ void gameAlaska::startGame(int lvl)
 
     itsGame = new Game(width(), height(), lvl,
                        base_speed, base_fireRate, base_damage,
-                       base_shield, base_cannon, alaskaWorldID);
+                       base_shield, base_cannon, alaskaWorldID,
+                       itsSelectedWeaponName, this);
 
     itsLevel = lvl;
 
@@ -129,7 +133,8 @@ void gameAlaska::restartGame()
     // On appelle le nouveau constructeur
     itsGame = new Game(width(), height(), itsLevel,
                        base_speed, base_fireRate, base_damage,
-                       base_shield, base_cannon, alaskaWorldID);
+                       base_shield, base_cannon, alaskaWorldID,
+                       itsSelectedWeaponName, this);
 
     connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled();});
 
@@ -453,5 +458,31 @@ void gameAlaska::drawCrystals(QPainter* aPainter)
     }
 }
 
+void gameAlaska::onWeaponChanged(const QString& weaponName)
+{
+    // 1. On mémorise le choix pour la prochaine partie.
+    itsSelectedWeaponName = weaponName;
+    qDebug() << "[INFO] Alaska: Arme" << weaponName << "sélectionnée.";
 
+
+    // 2. Si une partie est DÉJÀ en cours, on change l'arme immédiatement.
+    if (itsGame)
+    {
+        qDebug() << "[INFO] Alaska: Partie en cours, changement d'arme en direct.";
+        Weapon* newWeapon = nullptr;
+        // On récupère le nombre de canons du vaisseau actuel
+        int currentCannon = itsGame->getItsShip() ? itsGame->getItsShip()->getItsCannon() : 1;
+
+        if (weaponName == "MachineGun") {
+            newWeapon = new MachineGun(currentCannon, itsGame->getItsShip());
+        }
+        else if (weaponName == "Sniper") {
+            newWeapon = new Sniper(currentCannon, itsGame->getItsShip());
+        }
+
+        if (newWeapon) {
+            itsGame->setWeapon(newWeapon);
+        }
+    }
+}
 

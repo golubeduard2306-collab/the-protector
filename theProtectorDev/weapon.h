@@ -17,6 +17,7 @@ public:
     virtual std::vector<bullet*>& getBullets() = 0;
 
     virtual int getItsDamage() const = 0;
+    virtual int getShootSpeed() const = 0;
 
 };
 

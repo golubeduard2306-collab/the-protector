@@ -102,7 +102,9 @@ QAudioOutput* gameEgypt::getAudioOutput()
 void gameEgypt::startGame(int lvl)
 {
     const int egyptWorldID = 1;
-    itsGame = new Game(width(), height(), lvl, itsSpeed, itsFireRate, itsDamage, itsShield, itsCannon, egyptWorldID);
+    itsGame = new Game(width(), height(), lvl, itsSpeed, itsFireRate, itsDamage,
+                       itsShield, itsCannon, egyptWorldID,
+                       itsSelectedWeaponName, this);
     itsLevel = lvl;
 
     // connect the signal when a asteroid is destroyed
@@ -142,7 +144,9 @@ void gameEgypt::restartGame()
 
     qDebug() << itsLevel;
 
-    itsGame = new Game(width(), height(), itsLevel, itsSpeed, itsFireRate, itsDamage, itsShield, itsCannon, egyptWorldID);
+    itsGame = new Game(width(), height(), itsLevel, itsSpeed, itsFireRate, itsDamage,
+                       itsShield, itsCannon, egyptWorldID,
+                       itsSelectedWeaponName, this);
 
     connect(itsGame, &Game::signalShipHit, this, [this]() {emit signalKilled(); machinegun->stop();});
 
@@ -505,25 +509,31 @@ void gameEgypt::drawCrystals(QPainter* aPainter)
 
 void gameEgypt::onWeaponChanged(const QString& weaponName)
 {
-    qDebug() << "GameEgypt a reçu l'ordre de changer l'arme pour : " << weaponName;
+    qDebug() << "[DEBUG] onWeaponChanged: Ordre de changer pour" << weaponName;
 
-    if (!itsGame || !itsGame->getItsShip()) return;
+    // 1. On mémorise le choix pour la prochaine partie.
+    itsSelectedWeaponName = weaponName;
+    qDebug() << "[INFO] onWeaponChanged: Arme" << weaponName << "sélectionnée.";
 
-    // On utilise le type Weapon* (qui est maintenant connu grâce à l'include)
-    Weapon* newWeapon = nullptr;
+    // 2. Si une partie est DÉJÀ en cours, on change l'arme immédiatement.
+    if (itsGame)
+    {
+        qDebug() << "[INFO] onWeaponChanged: Partie en cours détectée. Changement d'arme en direct.";
+        Weapon* newWeapon = nullptr;
 
-    if (weaponName == "MachineGun") {
-        newWeapon = new MachineGun(itsFireRate, itsDamage, itsCannon, itsGame->getItsShip());
-    } else if (weaponName == "Sniper") {
-        newWeapon = new Sniper(itsFireRate, itsDamage, itsCannon, itsGame->getItsShip());
+        if (weaponName == "MachineGun") {
+            newWeapon = new MachineGun(itsCannon, itsGame->getItsShip());
+        }
+        else if (weaponName == "Sniper") {
+            newWeapon = new Sniper(itsCannon, itsGame->getItsShip());
+        }
+
+        if (newWeapon) {
+            itsGame->setWeapon(newWeapon);
+        }
     }
-    //else if (weaponName == "Laser") {
-    //     //newWeapon = new Laser(); // Assurez-vous d'avoir une classe Laser qui hérite de Weapon
-    // } else if (weaponName == "Shotgun") {
-    //     //newWeapon = new Shotgun(); // Assurez-vous d'avoir une classe Shotgun qui hérite de Weapon
-    // }
-
-    if (newWeapon) {
-        itsGame->setWeapon(newWeapon); // La méthode setWeapon s'occupe de supprimer l'ancienne arme
+    else
+    {
+        qDebug() << "[INFO] onWeaponChanged: Pas de partie en cours. Le choix sera appliqué au prochain lancement.";
     }
 }

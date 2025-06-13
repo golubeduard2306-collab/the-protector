@@ -18,7 +18,7 @@ private:
     std::vector<bullet*> itsBullets;
 
 public:
-    MachineGun(int shootSpeed, int damage, int canon, Ship* ship);
+    MachineGun(int canon, Ship* ship);
     ~MachineGun();
 
     void shoot();
@@ -28,6 +28,7 @@ public:
 
     QRect getItsGun() const;
     int getItsDamage() const override;
+    int getShootSpeed() const override;
 
     void setItsNumberCannon(int numberCannon);
     int getItsNumberCannon();

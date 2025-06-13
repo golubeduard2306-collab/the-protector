@@ -2,6 +2,7 @@
 #define GAMEPARIS_H
 
 #include <QObject>
+#include <QString>
 #include <QWidget>
 #include <QTimer>
 #include <QKeyEvent>
@@ -94,9 +95,12 @@ private:
     void drawScore(QPainter * aPainter);
     void drawLevel(QPainter * aPainter);
 
+    QString itsSelectedWeaponName = "MachineGun";
+
 public slots:
     void resumeGame();  // slot pour reprendre le jeu
     void onExplosion(QPointF position);
+    void onWeaponChanged(const QString& weaponName);
 
 
 

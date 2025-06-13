@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QWidget>
+#include <QString>
 #include <QTimer>
 #include <QKeyEvent>
 #include <QDebug>
@@ -94,9 +95,12 @@ private:
     void drawScore(QPainter * aPainter);
     void drawLevel(QPainter * aPainter);
 
+    QString itsSelectedWeaponName = "MachineGun";
+
 public slots:
     void resumeGame();  // slot pour reprendre le jeu
     void onExplosion(QPointF position);
+    void onWeaponChanged(const QString& weaponName);
 
 
 

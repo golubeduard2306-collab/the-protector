@@ -14,6 +14,7 @@ private:
     bool itsRight = false; ///< Flag indicating whether the avatar is moving right.
     bool itsLeft = false; ///< Flag indicating whether the avatar is moving left.
     int itsShield = 0;
+    int itsCannon = 0;
 
 public:
     Ship(int aX, int aY, int aWidth, int aHeight, int levelWidth);
@@ -42,6 +43,9 @@ public:
      * @return QRect The bounding rectangle of the avatar.
      */
     QRect getRect();
+
+    void setItsCannon(int cannon);
+    int getItsCannon() const;
 };
 
 #endif // SHIP_H
