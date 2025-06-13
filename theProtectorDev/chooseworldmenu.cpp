@@ -19,9 +19,9 @@ ChooseWorldMenu::ChooseWorldMenu(QWidget *parent)
     // Initialisation des autres widgets (avec 'this' comme parent)
     titleLabel = new QLabel("CHOOSE YOUR WORLD", this);
     itsWorldEgypt = new QPushButton("EGYPT\nSTAGE-1\n1/5", this);
-    itsWorldAlaska = new QPushButton("AMAZONIA\nLOCKED", this);
+    itsWorldAlaska = new QPushButton("ALASKA\nLOCKED", this);
     itsWorldAlaska->setDisabled(true);
-    itsWorldParis = new QPushButton("USA\nLOCKED", this);
+    itsWorldParis = new QPushButton("PARIS\nLOCKED", this);
     itsWorldParis->setDisabled(true);
     itsBackButton = new QPushButton("BACK", this);
     itsUpgrade = new QPushButton("UPGRADE", this);
@@ -129,8 +129,7 @@ void ChooseWorldMenu::setupUi()
     // Connexions des signaux et slots
     connect(itsWorldEgypt, &QPushButton::clicked, this, &ChooseWorldMenu::GoToEgyptMenu);
     connect(itsWorldAlaska, &QPushButton::clicked, this, &ChooseWorldMenu::GoToAlaskaMenu);
-    // itsWorldParis est désactivé
-    // connect(itsWorldParis, &QPushButton::clicked, this, &ChooseWorldMenu::GoToParisMenu);
+    connect(itsWorldParis, &QPushButton::clicked, this, &ChooseWorldMenu::GoToParisMenu);
     connect(itsBackButton, &QPushButton::clicked, this, &ChooseWorldMenu::GoToGameMenu);
     connect(itsUpgrade, &QPushButton::clicked, this, &ChooseWorldMenu::GoToUpgrade);
 }
@@ -219,7 +218,7 @@ void ChooseWorldMenu::GoToUpgrade()
     emit upgradeRequested();
 }
 
-void ChooseWorldMenu::updateUnlockedLevel(int level)
+void ChooseWorldMenu::updateUnlockedLevelEgypt(int level)
 {
     if (level > unlockedLevel)
     {
@@ -233,12 +232,17 @@ void ChooseWorldMenu::unlockedWorld(int world)
     itsWorld = world;
     switch (itsWorld) {
     case 2:
+        itsWorldEgypt->setText(QString("EGYPT\nSTAGE-1\n5/5"));
         itsWorldAlaska->setDisabled(false);
+        itsWorldAlaska->setText(QString("ALASKA\nSTAGE-2\n%1/5").arg(unlockedLevel));
         itsWorldParis->setDisabled(true);
         break;
     case 3:
+        itsWorldEgypt->setText(QString("EGYPT\nSTAGE-1\n5/5"));
         itsWorldAlaska->setDisabled(false);
+        itsWorldEgypt->setText(QString("ALASKA\nSTAGE-2\n5/5"));
         itsWorldParis->setDisabled(false);
+        itsWorldAlaska->setText(QString("PARIS\nSTAGE-3\n%1/5").arg(unlockedLevel));
         break;
     default:
         break;
@@ -248,8 +252,13 @@ void ChooseWorldMenu::unlockedWorld(int world)
 void ChooseWorldMenu::setItsLevel(int level)
 {
     unlockedLevel = level;
-    qDebug("called");
-    itsWorldEgypt->setText(QString("EGYPT\nSTAGE-1\n%1/5").arg(unlockedLevel));
+    switch (itsWorld) {
+    case 1:
+        itsWorldEgypt->setText(QString("EGYPT\nSTAGE-1\n%1/5").arg(unlockedLevel));
+        break;
+    default:
+        break;
+    }
 }
 
 int ChooseWorldMenu::getItsWorld()

@@ -16,7 +16,7 @@ class ChooseWorldMenu : public QWidget
 public:
     ChooseWorldMenu(QWidget *parent = nullptr);
     ~ChooseWorldMenu();
-    void updateUnlockedLevel(int level);
+    void updateUnlockedLevelEgypt(int level);
     void unlockedWorld(int world);
     void setItsLevel(int level);
     int getItsWorld();

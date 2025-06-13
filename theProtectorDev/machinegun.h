@@ -12,8 +12,8 @@ class MachineGun: public Weapon
 private:
     int itsShootSpeed;
     int itsDamage = 2;
-    int itsCanon;
-    int itsNumberCannon;
+    int itsCanon = 0;
+    int itsNumberCannon = 0;
     Ship* itsShip;
     std::vector<bullet*> itsBullets;
 

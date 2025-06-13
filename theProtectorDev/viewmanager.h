@@ -15,6 +15,10 @@
 #include "winmenu.h"
 #include "managedatabase.h"
 #include "typeDef.h"
+#include "chooselevelalaskamenu.h"
+#include "chooselevelparismenu.h"
+#include "gamealaska.h"
+#include "gameparis.h"
 
 class ViewManager : public QWidget
 {
@@ -22,9 +26,14 @@ class ViewManager : public QWidget
 private:
     int parentMenuUI;
     int saveSlot;
+    int worldChoose;
+    ChooseLevelAlaskaMenu *AlaskaChoiceUI;
+    ChooseLevelParisMenu *ParisChoiceUI;
     ChooseLevelEgyptMenu *EgyptChoiceUI;
     ChooseWorldMenu *WorldChoiceUI;
     gameEgypt *EgyptGameUI;
+    gameAlaska *AlaskaGameUI;
+    gameParis *ParisGameUI;
     LostMenuStoryMode *lostMenuUI;
     pauseMenu *pausedUI;
     playMenu *playedUI;
@@ -46,8 +55,12 @@ private slots:
     void goToUpgradeCW();
     void goToBack();
     void goToChooseLvlEgypt();
+    void goToChooseLvlAlaska();
+    void goToChooseLvlParis();
     void goToUpgradeE();
-    void goToLvl(int lvl);
+    void goToLvlEgypt(int lvl);
+    void goToLvlAlaska(int lvl);
+    void goToLvlParis(int lvl);
     void goToPause();
     void goToResume();
     void goToRestart();
@@ -70,6 +83,13 @@ signals:
     void resumeEgyptGame();
     void weaponSelectedForGame(const QString& weaponName);
 
+    void goToUpgradeA();
+    void goToUpgradeP();
+
+    void resumeEgyptGame();
+    void resumeAlaskaGame();
+    void resumeParisGame();
+    
 
 public:
     ViewManager(QWidget *parent = nullptr);

@@ -15,7 +15,7 @@ Crystal::Crystal(QPointF position, CrystalType type)
     qreal xSpeed = dis(gen);
 
     itsRect = QRectF(position, QSizeF(CRYSTAL_SIZE, CRYSTAL_SIZE));
-    itsRect.moveLeft(itsRect.left() + xSpeed);
+    itsRect.moveLeft(itsRect.left() + 3);
 }
 
 // Implémentation de la fonction updateCrystal
